@@ -1,0 +1,128 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+`JAVA_HOME` **must** be set explicitly. The default `java` on PATH is JDK 17, but
+AGP 9 requires JDK 21, and the build fails without this:
+
+```bash
+JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew assembleDebug
+JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew assembleRelease
+JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew lint
+JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew installDebug
+```
+
+SDK location comes from `sdk.dir` in `local.properties` (git-ignored); the
+Android SDK lives at `/opt/android-sdk`.
+
+**There is no test suite yet** — no `src/test` or `src/androidTest` exists. When
+one is added, a single test runs with:
+
+```bash
+./gradlew testDebugUnitTest --tests "com.opentxt.app.SomeTest"
+```
+
+The debug build carries `applicationIdSuffix = ".debug"`, so a debug and a
+release build can be installed side by side.
+
+## Build-file constraints
+
+These are load-bearing and were each discovered by hitting a hard build failure:
+
+- **Never add the `kotlin-android` plugin.** AGP 9 compiles Kotlin itself, and
+  applying it fails the build outright. The `kotlin-compose` plugin *is* applied,
+  and it is also what pins the Kotlin Gradle plugin version.
+- **`compileSdkMinor = 2` is required** alongside `compileSdk = 37`. The AndroidX
+  libraries in use refuse to compile against anything below API 37.1.
+  `targetSdk` is 36, deliberately below `compileSdk`.
+- **`res/mipmap-anydpi-v26/` must keep its `-v26` qualifier.** Lint advises
+  dropping it since minSdk is 26, but AAPT2 then cannot link the launcher icon
+  at all. `app/lint.xml` scopes that one warning away with the reason inline.
+- Dependencies are pinned in `gradle/libs.versions.toml`. Compose uses a BOM, so
+  individual Compose artifacts carry no version.
+
+## Architecture
+
+MVVM with no DI framework: `EditorViewModel` is an `AndroidViewModel(Application,
+SavedStateHandle)` obtained via plain `viewModel()`. The default factory supplies
+the `SavedStateHandle`, so **no custom factory is needed** — don't add one.
+
+One ViewModel is scoped to the Activity. `MainActivity` collects
+`state.themeMode` itself and wraps `EditorScreen` in `OpenTxtTheme`, so the entire
+window — including system bar icon colours — flips theme together rather than the
+theme changing partway down the tree.
+
+### The text buffer has two owners, and they sync one way
+
+This is the subtlest part of the codebase. `EditorState.text` in the ViewModel and
+`TextFieldState` inside `EditorSurface` are deliberately *both* live:
+
+- field → ViewModel: a `snapshotFlow` pushes every committed change up.
+- ViewModel → field: happens **only** when `state.documentId` changes.
+
+`documentId` is bumped whenever text is replaced wholesale — in `newDocument()` and
+`openDocument()` — and is never persisted. If you add a naive
+`LaunchedEffect(state.text) { textFieldState.setTextAndPlaceCursorAtEnd(...) }`,
+the buffer will round-trip through the ViewModel on every keystroke and the cursor
+will fight the user. Route new "replace the document" paths through `documentId`.
+
+### Dirty tracking is a comparison, not a latch
+
+`isDirty` is `text != savedText`, where `savedText` is the content at the last
+successful read or write. Typing back to the saved content therefore clears the
+unsaved warning, which is the intended behaviour. `writeTo` recomputes `isDirty`
+*after* the write completes, because the user may have kept typing while it was
+in flight — don't replace that with an unconditional `isDirty = false`.
+
+### Unsaved-changes flows through a two-slot state machine
+
+`EditorScreen` parks a `PendingAction` in `blockedAction` while the dialog is up,
+and moves it to `actionAfterSave` when the user picks "Save". Saving a document
+that has no URI yet cannot complete synchronously — it launches the
+`CreateDocument` picker and resumes later via the `UiEvent.DocumentSaved` event.
+`UiEvent.SaveFailed` clears `actionAfterSave` so a failed save cannot leave a
+stale action that fires on some later, unrelated save.
+
+`UiEvent` is a `Channel`-backed one-shot stream (messages, saved, failed). These
+must **not** move into `EditorState`, or they would replay on every recomposition.
+
+### Files are never copied into app storage
+
+The SAF `Uri` is the single source of truth. Reads use
+`contentResolver.openInputStream`, writes use
+`contentResolver.openOutputStream(uri, "wt")`. The `"wt"` mode truncates — without
+it, saving a shorter document leaves the tail of the previous content behind.
+The app declares **no** dangerous permissions; access comes from the system picker
+per file, plus a best-effort `takePersistableUriPermission`.
+
+### Incoming intents
+
+`MainActivity` is `singleTask`, so later files arrive via `onNewIntent`, not a new
+Activity. Both paths funnel into a `MutableStateFlow<IncomingFile?>`. `IncomingFile`
+carries a token that increments per delivered intent so that re-sending the *same*
+file still counts as a new request and re-reads it from disk — a plain `Uri` key
+would be silently ignored the second time.
+
+### Persistence
+
+DataStore Preferences holds the theme and nothing else; there is no database.
+`SavedStateHandle` mirrors the document so it survives process death, but text
+above 100 000 characters is deliberately dropped there because `Bundle` is capped
+near 1 MB and exceeding it crashes on the save side. See README.md for the full
+limitation and the intended cache-file fix.
+
+## Localization
+
+`res/values/` is **Portuguese** and is the default; `-en` and `-es` override it.
+Add new strings to all three. Plurals use `<plurals>`, and Spanish requires the
+`many` quantity as well as `one`/`other`.
+
+## Style
+
+- Counting helpers (`countWords`, `countLines`) are file-private top-level
+  functions, single-pass and allocation-free because they run on every keystroke.
+- Prefer `LocalResources.current` over `LocalContext.getString(...)` inside
+  composables — only the former invalidates on a configuration change, and lint
+  fails the build (`abortOnError = true`) if you use the latter.
