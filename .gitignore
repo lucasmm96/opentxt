@@ -1,0 +1,38 @@
+# Gradle
+.gradle/
+build/
+
+# Kotlin compiler session/cache data
+.kotlin/
+
+# Local configuration — holds the machine-specific SDK path
+local.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Build outputs
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Signing material — keys must never be committed
+*.jks
+*.keystore
+
+# Profiling
+*.hprof
+
+# OS
+.DS_Store
+Thumbs.db

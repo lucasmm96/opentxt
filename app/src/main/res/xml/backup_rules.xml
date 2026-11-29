@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Editor content lives in the ViewModel's saved state, never on disk,
+         so there is nothing worth backing up beyond the theme preference. -->
+    <include domain="file" path="datastore" />
+</full-backup-content>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">openTxt</string>
+
+    <!-- TopAppBar actions -->
+    <string name="action_new">New</string>
+    <string name="action_open">Open</string>
+    <string name="action_save">Save</string>
+    <string name="action_theme">Theme</string>
+
+    <!-- Theme picker -->
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">Follow system</string>
+
+    <!-- Editor -->
+    <string name="editor_placeholder">Start typing…</string>
+    <string name="untitled">Untitled</string>
+
+    <!-- Status bar -->
+    <plurals name="status_words">
+        <item quantity="one">%d word</item>
+        <item quantity="other">%d words</item>
+    </plurals>
+    <plurals name="status_chars">
+        <item quantity="one">%d character</item>
+        <item quantity="other">%d characters</item>
+    </plurals>
+    <plurals name="status_lines">
+        <item quantity="one">%d line</item>
+        <item quantity="other">%d lines</item>
+    </plurals>
+
+    <!-- Unsaved-changes dialog -->
+    <string name="dialog_unsaved_title">Unsaved changes</string>
+    <string name="dialog_unsaved_message">You have unsaved changes in “%1$s”. What would you like to do?</string>
+    <string name="dialog_save">Save</string>
+    <string name="dialog_discard">Discard</string>
+    <string name="dialog_cancel">Cancel</string>
+
+    <!-- Feedback -->
+    <string name="error_open_failed">Could not open the file.</string>
+    <string name="error_save_failed">Could not save the file.</string>
+    <string name="msg_saved">File saved.</string>
+    <string name="msg_opened">File opened: %1$s</string>
+</resources>

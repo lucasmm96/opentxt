@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!--
+      Lint suggests dropping the -v26 qualifier because minSdk is already 26,
+      but AAPT2 then fails to link the launcher icon:
+
+          AAPT: error: resource mipmap/ic_launcher not found.
+
+      An <adaptive-icon> must live in a -v26 folder. The warning is scoped to
+      that one folder rather than disabled globally so it still fires for real
+      obsolete SDK checks elsewhere.
+    -->
+    <issue id="ObsoleteSdkInt">
+        <ignore path="src/main/res/mipmap-anydpi-v26" />
+    </issue>
+</lint>

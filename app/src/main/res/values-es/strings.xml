@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">openTxt</string>
+
+    <!-- TopAppBar actions -->
+    <string name="action_new">Nuevo</string>
+    <string name="action_open">Abrir</string>
+    <string name="action_save">Guardar</string>
+    <string name="action_theme">Tema</string>
+
+    <!-- Theme picker -->
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="theme_system">Seguir el sistema</string>
+
+    <!-- Editor -->
+    <string name="editor_placeholder">Empieza a escribir…</string>
+    <string name="untitled">Sin título</string>
+
+    <!-- Status bar -->
+    <plurals name="status_words">
+        <item quantity="one">%d palabra</item>
+        <item quantity="many">%d de palabras</item>
+        <item quantity="other">%d palabras</item>
+    </plurals>
+    <plurals name="status_chars">
+        <item quantity="one">%d carácter</item>
+        <item quantity="many">%d de caracteres</item>
+        <item quantity="other">%d caracteres</item>
+    </plurals>
+    <plurals name="status_lines">
+        <item quantity="one">%d línea</item>
+        <item quantity="many">%d de líneas</item>
+        <item quantity="other">%d líneas</item>
+    </plurals>
+
+    <!-- Unsaved-changes dialog -->
+    <string name="dialog_unsaved_title">Cambios sin guardar</string>
+    <string name="dialog_unsaved_message">Tienes cambios sin guardar en «%1$s». ¿Qué quieres hacer?</string>
+    <string name="dialog_save">Guardar</string>
+    <string name="dialog_discard">Descartar</string>
+    <string name="dialog_cancel">Cancelar</string>
+
+    <!-- Feedback -->
+    <string name="error_open_failed">No se pudo abrir el archivo.</string>
+    <string name="error_save_failed">No se pudo guardar el archivo.</string>
+    <string name="msg_saved">Archivo guardado.</string>
+    <string name="msg_opened">Archivo abierto: %1$s</string>
+</resources>
