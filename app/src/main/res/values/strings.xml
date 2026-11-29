@@ -6,12 +6,33 @@
     <string name="action_new">Novo</string>
     <string name="action_open">Abrir</string>
     <string name="action_save">Salvar</string>
-    <string name="action_theme">Tema</string>
+    <string name="action_more">Mais opções</string>
+    <string name="action_undo">Desfazer</string>
+    <string name="action_redo">Refazer</string>
+    <string name="action_search">Buscar</string>
 
     <!-- Theme picker -->
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Escuro</string>
     <string name="theme_system">Seguir sistema</string>
+
+    <!-- Recents drawer -->
+    <string name="recents_title">Arquivos recentes</string>
+    <string name="recents_empty">Nenhum arquivo recente</string>
+    <string name="recents_remove">Remover da lista</string>
+
+    <!-- Search and replace -->
+    <string name="search_title">Buscar e substituir</string>
+    <string name="search_find_hint">Buscar</string>
+    <string name="search_replace_hint">Substituir por</string>
+    <string name="search_replace_all">Substituir tudo</string>
+    <string name="search_case_sensitive">Diferenciar maiúsculas e minúsculas</string>
+    <string name="search_prompt">Digite algo para buscar</string>
+    <string name="search_no_matches">Nenhuma ocorrência</string>
+    <plurals name="search_matches">
+        <item quantity="one">%d ocorrência</item>
+        <item quantity="other">%d ocorrências</item>
+    </plurals>
 
     <!-- Editor -->
     <string name="editor_placeholder">Comece a digitar…</string>

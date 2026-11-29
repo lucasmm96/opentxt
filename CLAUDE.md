@@ -17,11 +17,11 @@ JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew installDebug
 SDK location comes from `sdk.dir` in `local.properties` (git-ignored); the
 Android SDK lives at `/opt/android-sdk`.
 
-**There is no test suite yet** — no `src/test` or `src/androidTest` exists. When
-one is added, a single test runs with:
+`src/test` holds JVM unit tests for the pure find/replace logic; there are no
+instrumented tests. Run one class with:
 
 ```bash
-./gradlew testDebugUnitTest --tests "com.opentxt.app.SomeTest"
+./gradlew testDebugUnitTest --tests "com.opentxt.app.ui.SearchReplaceTest"
 ```
 
 The debug build carries `applicationIdSuffix = ".debug"`, so a debug and a
@@ -57,7 +57,7 @@ theme changing partway down the tree.
 ### The text buffer has two owners, and they sync one way
 
 This is the subtlest part of the codebase. `EditorState.text` in the ViewModel and
-`TextFieldState` inside `EditorSurface` are deliberately *both* live:
+`TextFieldState` in `EditorScreen` are deliberately *both* live:
 
 - field → ViewModel: a `snapshotFlow` pushes every committed change up.
 - ViewModel → field: happens **only** when `state.documentId` changes.
@@ -67,6 +67,30 @@ This is the subtlest part of the codebase. `EditorState.text` in the ViewModel a
 `LaunchedEffect(state.text) { textFieldState.setTextAndPlaceCursorAtEnd(...) }`,
 the buffer will round-trip through the ViewModel on every keystroke and the cursor
 will fight the user. Route new "replace the document" paths through `documentId`.
+
+The `TextFieldState` is hoisted into `EditorScreen` (not buried in
+`EditorSurface`) precisely so undo/redo, the keyboard shortcuts and replace-all
+can act on it. Anything that rewrites the document should go through
+`textFieldState.edit { }` — that single funnel is what makes the change undoable
+*and* gets `isDirty` and the counters updated for free via the `snapshotFlow`.
+
+### Undo/redo is Compose's, not ours
+
+`TextFieldState.undoState` (`canUndo`, `canRedo`, `undo`, `redo`,
+`clearHistory`) backs the toolbar buttons and the `Ctrl+Z` / `Ctrl+Y` handler.
+Do not build a snapshot list in the ViewModel — it would duplicate this and
+would not capture `edit {}` calls correctly.
+
+`clearHistory()` is called from the `documentId` effect. Remove it and `Ctrl+Z`
+after opening a file walks backwards into the previous document.
+
+### Recent files depend on persistable grants
+
+`PersistableDocumentContracts` re-implements the stock SAF contracts with
+`FLAG_GRANT_PERSISTABLE_URI_PERMISSION`. The stock ones do not request it, so
+`takePersistableUriPermission` has nothing to take and the grant dies with the
+Activity — recents would fail to reopen. If you change how files are picked,
+keep that flag.
 
 ### Dirty tracking is a comparison, not a latch
 
@@ -107,7 +131,12 @@ would be silently ignored the second time.
 
 ### Persistence
 
-DataStore Preferences holds the theme and nothing else; there is no database.
+DataStore Preferences holds the theme and the recent-files list; there is no
+database. There is exactly **one** DataStore, declared in `data/AppDataStore.kt`
+and shared by both repositories — a second `preferencesDataStore` delegate for
+the same file name throws at runtime, so add new repositories against
+`Context.appDataStore` rather than declaring their own.
+
 `SavedStateHandle` mirrors the document so it survives process death, but text
 above 100 000 characters is deliberately dropped there because `Bundle` is capped
 near 1 MB and exceeding it crashes on the save side. See README.md for the full

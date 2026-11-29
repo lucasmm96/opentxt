@@ -3,7 +3,6 @@ package com.opentxt.app.ui
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.PluralsRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -16,15 +15,21 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.Redo
+import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.automirrored.outlined.InsertDriveFile
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.outlined.Brightness6
+import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.Save
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -32,6 +37,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -39,24 +45,37 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEvent
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.isCtrlPressed
+import androidx.compose.ui.input.key.isShiftPressed
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.opentxt.app.R
 import com.opentxt.app.model.ThemeMode
 import com.opentxt.app.ui.theme.EditorTextStyle
+import kotlinx.coroutines.launch
 
 /** Suggested name for a document that has never been saved. */
 private const val DEFAULT_FILE_NAME = "untitled.txt"
@@ -71,7 +90,8 @@ private sealed interface PendingAction {
 
 /**
  * Hosts the editor and owns everything that needs an Activity: the SAF
- * launchers, the back handling and the unsaved-changes dialog.
+ * launchers, the back handling, the recents drawer and the unsaved-changes
+ * dialog.
  */
 @Composable
 fun EditorScreen(
@@ -81,22 +101,47 @@ fun EditorScreen(
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val recentFiles by viewModel.recentFiles.collectAsStateWithLifecycle()
     // LocalResources, not LocalContext.getString: only the former invalidates on
     // a configuration change, so messages pick up a new locale or theme.
     val resources = LocalResources.current
     val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val drawerState = rememberDrawerState(DrawerValue.Closed)
+
+    // The editor buffer lives up here rather than inside EditorSurface because
+    // undo/redo, the keyboard shortcuts and replace-all all need to act on it.
+    val textFieldState = rememberTextFieldState(state.text)
 
     // The action parked behind the unsaved-changes dialog, and the action to run
     // once the "Save" branch of that dialog actually finishes writing.
     var blockedAction by remember { mutableStateOf<PendingAction?>(null) }
     var actionAfterSave by remember { mutableStateOf<PendingAction?>(null) }
+    var searchVisible by rememberSaveable { mutableStateOf(false) }
+
+    // Replacing the buffer wholesale is what "a different document" means.
+    // Clearing history right after stops Ctrl+Z from reaching back into the
+    // file the user just navigated away from.
+    LaunchedEffect(state.documentId) {
+        if (textFieldState.text.toString() != state.text) {
+            textFieldState.setTextAndPlaceCursorAtEnd(state.text)
+        }
+        textFieldState.undoState.clearHistory()
+    }
+
+    // Edits flow one way: field -> ViewModel. Undo, redo and replace-all land on
+    // the buffer rather than on EditorState, so they come back through here and
+    // isDirty and the counters stay correct without any special casing.
+    LaunchedEffect(textFieldState) {
+        snapshotFlow { textFieldState.text.toString() }.collect(viewModel::onTextChange)
+    }
 
     val openLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.OpenDocument(),
+        PersistableDocumentContracts.OpenDocument(),
     ) { uri -> if (uri != null) viewModel.openDocument(uri) }
 
     val createLauncher = rememberLauncherForActivityResult(
-        ActivityResultContracts.CreateDocument("text/plain"),
+        PersistableDocumentContracts.CreateDocument("text/plain"),
     ) { uri ->
         if (uri != null) {
             viewModel.saveAs(uri)
@@ -151,22 +196,58 @@ fun EditorScreen(
         }
     }
 
-    EditorScaffold(
-        state = state,
-        snackbarHostState = snackbarHostState,
-        actions = EditorActions(
-            onTextChange = viewModel::onTextChange,
-            onNew = { request(PendingAction.NewDocument) },
-            onOpen = { request(PendingAction.OpenDocument) },
-            onSave = {
-                if (!viewModel.save()) {
-                    createLauncher.launch(state.displayName ?: DEFAULT_FILE_NAME)
-                }
+    ModalNavigationDrawer(
+        modifier = modifier,
+        drawerState = drawerState,
+        drawerContent = {
+            RecentFilesDrawer(
+                recentFiles = recentFiles,
+                onOpen = { file ->
+                    scope.launch { drawerState.close() }
+                    // Going through request() means a recents tap gets the same
+                    // unsaved-changes prompt as any other way of opening a file.
+                    request(PendingAction.OpenIncoming(file.uri.toUri()))
+                },
+                onRemove = viewModel::removeRecent,
+            )
+        },
+    ) {
+        EditorScaffold(
+            state = state,
+            textFieldState = textFieldState,
+            snackbarHostState = snackbarHostState,
+            actions = EditorActions(
+                onUndo = textFieldState.undoState::undo,
+                onRedo = textFieldState.undoState::redo,
+                onSave = {
+                    if (!viewModel.save()) {
+                        createLauncher.launch(state.displayName ?: DEFAULT_FILE_NAME)
+                    }
+                },
+                onNew = { request(PendingAction.NewDocument) },
+                onOpen = { request(PendingAction.OpenDocument) },
+                onOpenRecents = {
+                    // Prune before showing the list so it never offers a file
+                    // that has since been deleted.
+                    viewModel.pruneMissingRecents()
+                    scope.launch { drawerState.open() }
+                },
+                onSearch = { searchVisible = true },
+                onThemeChange = viewModel::setThemeMode,
+            ),
+            modifier = Modifier.imePadding(),
+        )
+    }
+
+    if (searchVisible) {
+        SearchReplaceSheet(
+            text = state.text,
+            onReplaceAll = { query, replacement, matchCase ->
+                replaceAllInBuffer(textFieldState, query, replacement, matchCase)
             },
-            onThemeChange = viewModel::setThemeMode,
-        ),
-        modifier = modifier.imePadding(),
-    )
+            onDismiss = { searchVisible = false },
+        )
+    }
 
     blockedAction?.let { action ->
         UnsavedChangesDialog(
@@ -189,11 +270,59 @@ fun EditorScreen(
     }
 }
 
+/**
+ * Applies Replace All through the buffer's own edit pipeline, so the change
+ * joins the undo history and flows back to the ViewModel exactly like typed
+ * input would.
+ */
+private fun replaceAllInBuffer(
+    textFieldState: TextFieldState,
+    query: String,
+    replacement: String,
+    matchCase: Boolean,
+) {
+    textFieldState.edit {
+        // `this` is the TextFieldBuffer being edited.
+        val replaced = SearchReplace.replaceAll(
+            text = toString(),
+            query = query,
+            replacement = replacement,
+            matchCase = matchCase,
+        )
+        replace(0, length, replaced)
+    }
+}
+
+/**
+ * Ctrl+Z / Ctrl+Shift+Z / Ctrl+Y. Handled in the capture phase and consumed, so
+ * the text field does not also act on the same press.
+ */
+private fun handleUndoRedoShortcut(event: KeyEvent, textFieldState: TextFieldState): Boolean {
+    if (event.type != KeyEventType.KeyDown || !event.isCtrlPressed) return false
+    val undoState = textFieldState.undoState
+    return when (event.key) {
+        Key.Z -> {
+            if (event.isShiftPressed) undoState.redo() else undoState.undo()
+            true
+        }
+
+        Key.Y -> {
+            undoState.redo()
+            true
+        }
+
+        else -> false
+    }
+}
+
 private class EditorActions(
-    val onTextChange: (String) -> Unit,
+    val onUndo: () -> Unit,
+    val onRedo: () -> Unit,
+    val onSave: () -> Unit,
     val onNew: () -> Unit,
     val onOpen: () -> Unit,
-    val onSave: () -> Unit,
+    val onOpenRecents: () -> Unit,
+    val onSearch: () -> Unit,
     val onThemeChange: (ThemeMode) -> Unit,
 )
 
@@ -201,17 +330,26 @@ private class EditorActions(
 @Composable
 private fun EditorScaffold(
     state: EditorState,
+    textFieldState: TextFieldState,
     snackbarHostState: SnackbarHostState,
     actions: EditorActions,
     modifier: Modifier = Modifier,
 ) {
-    var themeMenuOpen by remember { mutableStateOf(false) }
+    var overflowOpen by remember { mutableStateOf(false) }
 
     Scaffold(
         modifier = modifier,
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
+                navigationIcon = {
+                    IconButton(onClick = actions.onOpenRecents) {
+                        Icon(
+                            imageVector = Icons.Filled.Menu,
+                            contentDescription = stringResource(R.string.recents_title),
+                        )
+                    }
+                },
                 title = {
                     Text(
                         text = state.titleText(),
@@ -221,16 +359,22 @@ private fun EditorScaffold(
                     )
                 },
                 actions = {
-                    IconButton(onClick = actions.onNew) {
+                    IconButton(
+                        onClick = actions.onUndo,
+                        enabled = textFieldState.undoState.canUndo,
+                    ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.InsertDriveFile,
-                            contentDescription = stringResource(R.string.action_new),
+                            imageVector = Icons.AutoMirrored.Filled.Undo,
+                            contentDescription = stringResource(R.string.action_undo),
                         )
                     }
-                    IconButton(onClick = actions.onOpen) {
+                    IconButton(
+                        onClick = actions.onRedo,
+                        enabled = textFieldState.undoState.canRedo,
+                    ) {
                         Icon(
-                            imageVector = Icons.Outlined.FolderOpen,
-                            contentDescription = stringResource(R.string.action_open),
+                            imageVector = Icons.AutoMirrored.Filled.Redo,
+                            contentDescription = stringResource(R.string.action_redo),
                         )
                     }
                     IconButton(onClick = actions.onSave) {
@@ -239,23 +383,56 @@ private fun EditorScaffold(
                             contentDescription = stringResource(R.string.action_save),
                         )
                     }
+                    IconButton(onClick = actions.onSearch) {
+                        Icon(
+                            imageVector = Icons.Outlined.Search,
+                            contentDescription = stringResource(R.string.action_search),
+                        )
+                    }
                     Box {
-                        IconButton(onClick = { themeMenuOpen = true }) {
+                        IconButton(onClick = { overflowOpen = true }) {
                             Icon(
-                                imageVector = Icons.Outlined.Brightness6,
-                                contentDescription = stringResource(R.string.action_theme),
+                                imageVector = Icons.Filled.MoreVert,
+                                contentDescription = stringResource(R.string.action_more),
                             )
                         }
                         DropdownMenu(
-                            expanded = themeMenuOpen,
-                            onDismissRequest = { themeMenuOpen = false },
+                            expanded = overflowOpen,
+                            onDismissRequest = { overflowOpen = false },
                         ) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.action_new)) },
+                                onClick = {
+                                    overflowOpen = false
+                                    actions.onNew()
+                                },
+                                leadingIcon = {
+                                    Icon(
+                                        Icons.AutoMirrored.Outlined.InsertDriveFile,
+                                        contentDescription = null,
+                                    )
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.action_open)) },
+                                onClick = {
+                                    overflowOpen = false
+                                    actions.onOpen()
+                                },
+                                leadingIcon = {
+                                    Icon(
+                                        Icons.Outlined.FolderOpen,
+                                        contentDescription = null,
+                                    )
+                                },
+                            )
+                            HorizontalDivider()
                             ThemeMode.entries.forEach { mode ->
                                 DropdownMenuItem(
                                     text = { Text(stringResource(mode.labelRes())) },
                                     onClick = {
+                                        overflowOpen = false
                                         actions.onThemeChange(mode)
-                                        themeMenuOpen = false
                                     },
                                     leadingIcon = {
                                         if (mode == state.themeMode) {
@@ -272,37 +449,20 @@ private fun EditorScaffold(
         bottomBar = { EditorStatusBar(state) },
     ) { contentPadding ->
         EditorSurface(
-            state = state,
-            onTextChange = actions.onTextChange,
+            textFieldState = textFieldState,
             modifier = Modifier
                 .padding(contentPadding)
-                .fillMaxSize(),
+                .fillMaxSize()
+                .onPreviewKeyEvent { handleUndoRedoShortcut(it, textFieldState) },
         )
     }
 }
 
 @Composable
 private fun EditorSurface(
-    state: EditorState,
-    onTextChange: (String) -> Unit,
+    textFieldState: TextFieldState,
     modifier: Modifier = Modifier,
 ) {
-    val textFieldState = rememberTextFieldState(state.text)
-
-    // Only overwrite the buffer when a *different* document is loaded. Normal
-    // typing must not round-trip through the ViewModel and back, or the cursor
-    // would fight the user on every keystroke.
-    LaunchedEffect(state.documentId) {
-        if (textFieldState.text.toString() != state.text) {
-            textFieldState.setTextAndPlaceCursorAtEnd(state.text)
-        }
-    }
-
-    // Edits flow one way: field -> ViewModel.
-    LaunchedEffect(textFieldState) {
-        snapshotFlow { textFieldState.text.toString() }.collect { onTextChange(it) }
-    }
-
     Box(
         modifier = modifier.background(MaterialTheme.colorScheme.surface),
     ) {

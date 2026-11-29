@@ -5,19 +5,24 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.OpenableColumns
 import androidx.annotation.StringRes
+import androidx.core.net.toUri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.opentxt.app.R
+import com.opentxt.app.data.RecentFilesRepository
 import com.opentxt.app.data.ThemeRepository
+import com.opentxt.app.model.RecentFile
 import com.opentxt.app.model.ThemeMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -77,6 +82,14 @@ class EditorViewModel(
 ) : AndroidViewModel(application) {
 
     private val themeRepository = ThemeRepository(application)
+    private val recentFilesRepository = RecentFilesRepository(application)
+
+    /**
+     * Kept out of [EditorState] on purpose: it changes independently of the
+     * document and the editor would otherwise recompose whenever the list does.
+     */
+    val recentFiles: StateFlow<List<RecentFile>> = recentFilesRepository.recentFiles
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     private val _state = MutableStateFlow(
         EditorState(
@@ -134,12 +147,17 @@ class EditorViewModel(
     /** Reads [uri] and replaces the editor contents with it. */
     fun openDocument(uri: Uri) {
         viewModelScope.launch {
+            // Claim the grant before reading. If the read fails we still want the
+            // permission on record, and if the grant has lapsed this is where we
+            // find out.
+            takePersistablePermission(uri)
             val content = withContext(Dispatchers.IO) { readText(uri) }
             if (content == null) {
                 _events.send(UiEvent.Message(R.string.error_open_failed))
+                // A recents entry pointing at a deleted file should not linger.
+                recentFilesRepository.remove(uri.toString())
                 return@launch
             }
-            takePersistablePermission(uri)
             val name = withContext(Dispatchers.IO) { queryDisplayName(uri) }
             savedText = content
             _state.update { current ->
@@ -151,6 +169,7 @@ class EditorViewModel(
                     documentId = current.documentId + 1,
                 ).withStats()
             }
+            recordRecent(uri, name)
             persist()
             // A provider that reports no display name still opens fine; there is
             // just nothing useful to announce.
@@ -177,6 +196,7 @@ class EditorViewModel(
 
     private fun writeTo(uri: Uri, isSaveAs: Boolean) {
         val snapshot = _state.value.text
+        if (isSaveAs) takePersistablePermission(uri)
         viewModelScope.launch {
             val written = withContext(Dispatchers.IO) { writeText(uri, snapshot) }
             if (!written) {
@@ -198,11 +218,53 @@ class EditorViewModel(
                     isDirty = current.text != snapshot,
                 )
             }
+            // Only a brand-new file joins the recents list; a plain save of an
+            // already-listed document should not reshuffle it.
+            if (isSaveAs) recordRecent(uri, name)
             persist()
             _events.send(UiEvent.DocumentSaved)
             _events.send(UiEvent.Message(R.string.msg_saved))
         }
     }
+
+    // ---------------------------------------------------------------- recents
+
+    fun removeRecent(file: RecentFile) {
+        viewModelScope.launch { recentFilesRepository.remove(file.uri) }
+    }
+
+    /**
+     * Drops entries whose file was deleted or moved, or whose permission grant
+     * has lapsed. Run when the drawer opens rather than on every change, since
+     * it touches the ContentResolver once per entry.
+     */
+    fun pruneMissingRecents() {
+        viewModelScope.launch {
+            val missing = withContext(Dispatchers.IO) {
+                recentFiles.value
+                    .filterNot { isReadable(it.uri.toUri()) }
+                    .map { it.uri }
+                    .toSet()
+            }
+            recentFilesRepository.removeAll(missing)
+        }
+    }
+
+    private suspend fun recordRecent(uri: Uri, name: String?) {
+        recentFilesRepository.record(
+            RecentFile(
+                uri = uri.toString(),
+                name = name.orEmpty(),
+                lastOpened = System.currentTimeMillis(),
+            ),
+        )
+    }
+
+    private fun isReadable(uri: Uri): Boolean = runCatching {
+        val stream = contentResolver().openInputStream(uri) ?: return@runCatching false
+        stream.close()
+        true
+    }.getOrDefault(false)
 
     // ----------------------------------------------------------------- theme
 
