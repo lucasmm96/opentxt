@@ -3,65 +3,65 @@
     <string name="app_name">openTxt</string>
 
     <!-- TopAppBar actions -->
-    <string name="action_new">Novo</string>
-    <string name="action_open">Abrir</string>
-    <string name="action_save">Salvar</string>
-    <string name="action_more">Mais opções</string>
-    <string name="action_undo">Desfazer</string>
-    <string name="action_redo">Refazer</string>
-    <string name="action_search">Buscar</string>
+    <string name="action_new">New</string>
+    <string name="action_open">Open</string>
+    <string name="action_save">Save</string>
+    <string name="action_more">More options</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_redo">Redo</string>
+    <string name="action_search">Search</string>
 
     <!-- Theme picker -->
-    <string name="theme_light">Claro</string>
-    <string name="theme_dark">Escuro</string>
-    <string name="theme_system">Seguir sistema</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">Follow system</string>
 
     <!-- Recents drawer -->
-    <string name="recents_title">Arquivos recentes</string>
-    <string name="recents_empty">Nenhum arquivo recente</string>
-    <string name="recents_remove">Remover da lista</string>
+    <string name="recents_title">Recent files</string>
+    <string name="recents_empty">No recent files</string>
+    <string name="recents_remove">Remove from list</string>
 
     <!-- Search and replace -->
-    <string name="search_title">Buscar e substituir</string>
-    <string name="search_find_hint">Buscar</string>
-    <string name="search_replace_hint">Substituir por</string>
-    <string name="search_replace_all">Substituir tudo</string>
-    <string name="search_case_sensitive">Diferenciar maiúsculas e minúsculas</string>
-    <string name="search_prompt">Digite algo para buscar</string>
-    <string name="search_no_matches">Nenhuma ocorrência</string>
+    <string name="search_title">Find and replace</string>
+    <string name="search_find_hint">Find</string>
+    <string name="search_replace_hint">Replace with</string>
+    <string name="search_replace_all">Replace all</string>
+    <string name="search_case_sensitive">Match case</string>
+    <string name="search_prompt">Type something to find</string>
+    <string name="search_no_matches">No matches</string>
     <plurals name="search_matches">
-        <item quantity="one">%d ocorrência</item>
-        <item quantity="other">%d ocorrências</item>
+        <item quantity="one">%d match</item>
+        <item quantity="other">%d matches</item>
     </plurals>
 
     <!-- Editor -->
-    <string name="editor_placeholder">Comece a digitar…</string>
-    <string name="untitled">Sem título</string>
+    <string name="editor_placeholder">Start typing…</string>
+    <string name="untitled">Untitled</string>
 
     <!-- Status bar -->
     <plurals name="status_words">
-        <item quantity="one">%d palavra</item>
-        <item quantity="other">%d palavras</item>
+        <item quantity="one">%d word</item>
+        <item quantity="other">%d words</item>
     </plurals>
     <plurals name="status_chars">
-        <item quantity="one">%d caractere</item>
-        <item quantity="other">%d caracteres</item>
+        <item quantity="one">%d character</item>
+        <item quantity="other">%d characters</item>
     </plurals>
     <plurals name="status_lines">
-        <item quantity="one">%d linha</item>
-        <item quantity="other">%d linhas</item>
+        <item quantity="one">%d line</item>
+        <item quantity="other">%d lines</item>
     </plurals>
 
     <!-- Unsaved-changes dialog -->
-    <string name="dialog_unsaved_title">Alterações não salvas</string>
-    <string name="dialog_unsaved_message">Você tem alterações não salvas em “%1$s”. O que deseja fazer?</string>
-    <string name="dialog_save">Salvar</string>
-    <string name="dialog_discard">Descartar</string>
-    <string name="dialog_cancel">Cancelar</string>
+    <string name="dialog_unsaved_title">Unsaved changes</string>
+    <string name="dialog_unsaved_message">You have unsaved changes in “%1$s”. What would you like to do?</string>
+    <string name="dialog_save">Save</string>
+    <string name="dialog_discard">Discard</string>
+    <string name="dialog_cancel">Cancel</string>
 
     <!-- Feedback -->
-    <string name="error_open_failed">Não foi possível abrir o arquivo.</string>
-    <string name="error_save_failed">Não foi possível salvar o arquivo.</string>
-    <string name="msg_saved">Arquivo salvo.</string>
-    <string name="msg_opened">Arquivo aberto: %1$s</string>
+    <string name="error_open_failed">Could not open the file.</string>
+    <string name="error_save_failed">Could not save the file.</string>
+    <string name="msg_saved">File saved.</string>
+    <string name="msg_opened">File opened: %1$s</string>
 </resources>

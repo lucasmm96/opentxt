@@ -132,6 +132,28 @@ Point `sdk.dir` in `local.properties` at your SDK, then:
 
 The APK lands in `app/build/outputs/apk/debug/`.
 
+## Release and signing
+
+`bundleRelease` builds the Play upload artifact:
+
+```bash
+./gradlew bundleRelease     # -> app/build/outputs/bundle/release/app-release.aab
+```
+
+Signing details are read from `keystore.properties` in the repository root,
+which is git-ignored. Copy `keystore.properties.example` and fill it in; the
+example also has the `keytool` command to generate the upload key.
+
+The file is optional: without it the build still succeeds and produces an
+**unsigned** AAB, which is useful for verifying the release pipeline but will be
+rejected by the Play Console. Keep the keystore and its passwords somewhere you
+will not lose them — losing them means never being able to update this listing.
+
+## Localization
+
+`res/values/` is English and is the base; `res/values-pt/` and `res/values-es/`
+override it.
+
 Two build-file details that are easy to get wrong on AGP 9:
 
 - There is **no `kotlin-android` plugin**. AGP 9 compiles Kotlin itself, and

@@ -1,9 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  The app stores no document content in its own storage: files stay wherever
+  SAF put them. All that lives on disk is the theme choice and a list of
+  recently opened URIs, whose *filenames* are still nobody else's business.
+
+  Everything is excluded from both cloud backup and device transfer. This is
+  consistent with android:allowBackup="false", which covers Android 11 and
+  below; this file covers Android 12+, where that attribute no longer governs
+  device-to-device transfer on its own.
+-->
 <data-extraction-rules>
     <cloud-backup>
-        <include domain="file" path="datastore" />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
     </cloud-backup>
     <device-transfer>
-        <include domain="file" path="datastore" />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
     </device-transfer>
 </data-extraction-rules>

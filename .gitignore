@@ -26,9 +26,10 @@ captures/
 *.dex
 *.class
 
-# Signing material — keys must never be committed
+# Signing material — keys and their passwords must never be committed
 *.jks
 *.keystore
+keystore.properties
 
 # Profiling
 *.hprof

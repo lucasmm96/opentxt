@@ -42,6 +42,13 @@ These are load-bearing and were each discovered by hitting a hard build failure:
   at all. `app/lint.xml` scopes that one warning away with the reason inline.
 - Dependencies are pinned in `gradle/libs.versions.toml`. Compose uses a BOM, so
   individual Compose artifacts carry no version.
+- **`applicationId` and `namespace` differ on purpose.** The app ships as
+  `io.github.lucasmm96.openTxt`, while `namespace` stays `com.opentxt.app` —
+  that one names the R class and the source packages, so aligning them would
+  mean moving every file and rewriting every `import ...R`. Don't "fix" it.
+- **Release signing is optional at build time.** `keystore.properties` (root,
+  git-ignored) is loaded defensively: without it, `bundleRelease` still produces
+  an *unsigned* AAB rather than failing. See `keystore.properties.example`.
 
 ## Architecture
 
@@ -144,9 +151,10 @@ limitation and the intended cache-file fix.
 
 ## Localization
 
-`res/values/` is **Portuguese** and is the default; `-en` and `-es` override it.
-Add new strings to all three. Plurals use `<plurals>`, and Spanish requires the
-`many` quantity as well as `one`/`other`.
+`res/values/` is **English** and is the base; `-pt` and `-es` override it. Add
+new strings to all three. Plurals use `<plurals>`, and both Portuguese and
+Spanish require the `many` quantity alongside `one`/`other` — lint flags a
+translated locale that omits it.
 
 ## Style
 
