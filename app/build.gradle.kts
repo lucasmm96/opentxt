@@ -33,7 +33,7 @@ android {
         // `namespace` stays com.opentxt.app on purpose: it only names the R
         // class and the generated code, and renaming it would touch every file
         // for no user-visible benefit.
-        applicationId = "io.github.lucasmm96.openTxt"
+        applicationId = "io.github.lucasmm96.opentxt"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

@@ -12,7 +12,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.opentxt.app.ui.EditorScreen
 import com.opentxt.app.ui.EditorViewModel
 import com.opentxt.app.ui.IncomingFile
-import com.opentxt.app.ui.theme.OpenTxtTheme
+import com.opentxt.app.ui.theme.OpentxtTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 
 class MainActivity : ComponentActivity() {
@@ -39,7 +39,7 @@ class MainActivity : ComponentActivity() {
 
             // The theme is decided above EditorScreen so the whole window,
             // including the system bars, flips together.
-            OpenTxtTheme(themeMode = state.themeMode) {
+            OpentxtTheme(themeMode = state.themeMode) {
                 EditorScreen(
                     viewModel = viewModel,
                     incomingFile = incoming,

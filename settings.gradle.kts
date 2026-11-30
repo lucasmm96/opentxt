@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "openTxt"
+rootProject.name = "opentxt"
 include(":app")

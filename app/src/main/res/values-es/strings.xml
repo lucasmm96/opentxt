@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">openTxt</string>
+    <string name="app_name">opentxt</string>
 
     <!-- TopAppBar actions -->
     <string name="action_new">Nuevo</string>

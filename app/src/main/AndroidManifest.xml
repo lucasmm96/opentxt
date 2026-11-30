@@ -9,14 +9,14 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.OpenTxt">
+        android:theme="@style/Theme.Opentxt">
 
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.OpenTxt">
+            android:theme="@style/Theme.Opentxt">
 
             <!-- Launcher entry point -->
             <intent-filter>

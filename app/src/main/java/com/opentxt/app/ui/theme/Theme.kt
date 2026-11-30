@@ -81,7 +81,7 @@ private val DarkColors = darkColorScheme(
  * legible when the user overrides the system theme from inside the app.
  */
 @Composable
-fun OpenTxtTheme(
+fun OpentxtTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
     content: @Composable () -> Unit,
 ) {

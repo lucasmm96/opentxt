@@ -43,7 +43,7 @@ These are load-bearing and were each discovered by hitting a hard build failure:
 - Dependencies are pinned in `gradle/libs.versions.toml`. Compose uses a BOM, so
   individual Compose artifacts carry no version.
 - **`applicationId` and `namespace` differ on purpose.** The app ships as
-  `io.github.lucasmm96.openTxt`, while `namespace` stays `com.opentxt.app` —
+  `io.github.lucasmm96.opentxt`, while `namespace` stays `com.opentxt.app` —
   that one names the R class and the source packages, so aligning them would
   mean moving every file and rewriting every `import ...R`. Don't "fix" it.
 - **Release signing is optional at build time.** `keystore.properties` (root,
@@ -57,7 +57,7 @@ SavedStateHandle)` obtained via plain `viewModel()`. The default factory supplie
 the `SavedStateHandle`, so **no custom factory is needed** — don't add one.
 
 One ViewModel is scoped to the Activity. `MainActivity` collects
-`state.themeMode` itself and wraps `EditorScreen` in `OpenTxtTheme`, so the entire
+`state.themeMode` itself and wraps `EditorScreen` in `OpentxtTheme`, so the entire
 window — including system bar icon colours — flips theme together rather than the
 theme changing partway down the tree.
 

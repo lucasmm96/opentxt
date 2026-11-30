@@ -1,4 +1,4 @@
-# openTxt
+# opentxt
 
 A small, offline, no-nonsense text editor for Android. Opens `.txt` and other
 plain-text files straight from wherever they live, using the Storage Access
