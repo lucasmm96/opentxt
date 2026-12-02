@@ -1,5 +1,7 @@
 package com.opentxt.app.ui
 
+import android.content.Context
+import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -26,6 +28,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.AlertDialog
@@ -67,6 +70,7 @@ import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -81,6 +85,13 @@ import kotlinx.coroutines.launch
 
 /** Suggested name for a document that has never been saved. */
 private const val DEFAULT_FILE_NAME = "untitled.txt"
+
+/**
+ * Where the published privacy policy lives. The same address is recorded in the
+ * Play listing, and the app links to it rather than shipping a copy so the two
+ * cannot drift apart.
+ */
+private const val PRIVACY_POLICY_URL = "https://lucasmm96.github.io/opentxt/privacy/"
 
 /** What the user asked for that had to wait on the unsaved-changes dialog. */
 private sealed interface PendingAction {
@@ -107,6 +118,7 @@ fun EditorScreen(
     // LocalResources, not LocalContext.getString: only the former invalidates on
     // a configuration change, so messages pick up a new locale or theme.
     val resources = LocalResources.current
+    val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val drawerState = rememberDrawerState(DrawerValue.Closed)
@@ -249,6 +261,7 @@ fun EditorScreen(
                 },
                 onSearch = { searchVisible = true },
                 onThemeChange = viewModel::setThemeMode,
+                onPrivacyPolicy = { context.openWebPage(PRIVACY_POLICY_URL) },
             ),
             modifier = Modifier.imePadding(),
         )
@@ -284,6 +297,18 @@ fun EditorScreen(
             },
         )
     }
+}
+
+/**
+ * Hands [url] to whatever the system uses for web links.
+ *
+ * The policy is a web page, so it is opened by the browser rather than rendered
+ * inside the app: the editor keeps working offline and needs no network
+ * permission of its own. A device with no browser to handle the link simply does
+ * nothing, which is not worth interrupting the user over.
+ */
+private fun Context.openWebPage(url: String) {
+    runCatching { startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
 }
 
 /**
@@ -340,6 +365,7 @@ private class EditorActions(
     val onOpenRecents: () -> Unit,
     val onSearch: () -> Unit,
     val onThemeChange: (ThemeMode) -> Unit,
+    val onPrivacyPolicy: () -> Unit,
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -457,6 +483,20 @@ private fun EditorScaffold(
                                     },
                                 )
                             }
+                            HorizontalDivider()
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.action_privacy_policy)) },
+                                onClick = {
+                                    overflowOpen = false
+                                    actions.onPrivacyPolicy()
+                                },
+                                leadingIcon = {
+                                    Icon(
+                                        Icons.Outlined.PrivacyTip,
+                                        contentDescription = null,
+                                    )
+                                },
+                            )
                         }
                     }
                 },
