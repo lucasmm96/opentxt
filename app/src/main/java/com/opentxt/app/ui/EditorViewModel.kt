@@ -46,8 +46,18 @@ data class EditorState(
      * text buffer instead of pushing its buffer back into the ViewModel.
      */
     val documentId: Int = 0,
+    /**
+     * How the open document is encoded, or `null` when the file is not in a
+     * supported encoding. Such a document can still be read and edited, but
+     * writing it back would replace the user's encoding with UTF-8, so it is
+     * never saved in place.
+     */
+    val encoding: DocumentEncoding? = null,
 ) {
     val hasDocument: Boolean get() = currentUri != null
+
+    /** Whether saving may replace the file the document was opened from. */
+    val canOverwriteInPlace: Boolean get() = encoding != null
 
     /** Recomputes the footer counters. Call after any change to [text]. */
     fun withStats(): EditorState = copy(
@@ -97,6 +107,7 @@ class EditorViewModel(
             currentUri = savedStateHandle.get<String>(KEY_URI)?.let(Uri::parse),
             displayName = savedStateHandle[KEY_NAME],
             isDirty = savedStateHandle[KEY_DIRTY] ?: false,
+            encoding = savedStateHandle.get<String>(KEY_ENCODING)?.let(::encodingFromName),
         ).withStats(),
     )
     val state: StateFlow<EditorState> = _state.asStateFlow()
@@ -136,6 +147,7 @@ class EditorViewModel(
                 currentUri = null,
                 displayName = null,
                 isDirty = false,
+                encoding = null,
                 documentId = current.documentId + 1,
             ).withStats()
         }
@@ -151,40 +163,71 @@ class EditorViewModel(
             // permission on record, and if the grant has lapsed this is where we
             // find out.
             takePersistablePermission(uri)
-            val content = withContext(Dispatchers.IO) { readText(uri) }
-            if (content == null) {
+
+            // Refuse an oversized document before pulling it across, when the
+            // provider is willing to say how big it is. Providers that report no
+            // size are still covered: DocumentCodec enforces the same limit while
+            // reading.
+            val metadata = withContext(Dispatchers.IO) { queryMetadata(uri) }
+            if (metadata.size != null && metadata.size > DocumentCodec.MAX_DOCUMENT_BYTES) {
+                _events.send(UiEvent.Message(R.string.error_file_too_large, limitInMb()))
+                return@launch
+            }
+
+            val read = withContext(Dispatchers.IO) { readDocument(uri) }
+            if (read == null) {
                 _events.send(UiEvent.Message(R.string.error_open_failed))
                 // A recents entry pointing at a deleted file should not linger.
                 recentFilesRepository.remove(uri.toString())
                 return@launch
             }
-            val name = withContext(Dispatchers.IO) { queryDisplayName(uri) }
+            val (content, encoding) = when (read) {
+                is DocumentRead.Supported -> read.text to read.encoding
+                is DocumentRead.UnknownEncoding -> read.text to null
+                DocumentRead.TooLarge -> {
+                    // The file itself is intact, so it stays in the recents list.
+                    _events.send(UiEvent.Message(R.string.error_file_too_large, limitInMb()))
+                    return@launch
+                }
+            }
+
             savedText = content
             _state.update { current ->
                 current.copy(
                     text = content,
                     currentUri = uri,
-                    displayName = name,
+                    displayName = metadata.name,
                     isDirty = false,
+                    encoding = encoding,
                     documentId = current.documentId + 1,
                 ).withStats()
             }
-            recordRecent(uri, name)
+            recordRecent(uri, metadata.name)
             persist()
+            // Say why this document will not save over itself, before the user
+            // finds out by pressing Save.
+            if (encoding == null) _events.send(UiEvent.Message(R.string.msg_unknown_encoding))
             // A provider that reports no display name still opens fine; there is
             // just nothing useful to announce.
-            name?.let { _events.send(UiEvent.Message(R.string.msg_opened, it)) }
+            metadata.name?.let { _events.send(UiEvent.Message(R.string.msg_opened, it)) }
         }
     }
 
     /**
      * Writes to the already-open document.
      *
-     * @return `false` when there is no file yet, in which case the caller should
-     *   ask the user where to put it via [saveAs].
+     * @return `false` when there is no file yet, or when the open file is not in
+     *   a supported encoding. Either way the caller should ask the user where to
+     *   put the document via [saveAs] instead.
      */
     fun save(): Boolean {
-        val target = _state.value.currentUri ?: return false
+        val current = _state.value
+        val target = current.currentUri ?: return false
+        if (!current.canOverwriteInPlace) {
+            // Writing UTF-8 over a file we could not decode would corrupt it.
+            _events.trySend(UiEvent.Message(R.string.msg_save_as_required))
+            return false
+        }
         writeTo(target, isSaveAs = false)
         return true
     }
@@ -196,16 +239,25 @@ class EditorViewModel(
 
     private fun writeTo(uri: Uri, isSaveAs: Boolean) {
         val snapshot = _state.value.text
+        // "Save as" always produces a UTF-8 file; saving in place has to keep the
+        // encoding the document arrived in.
+        val encoding = if (isSaveAs) DocumentEncoding.UTF_8 else _state.value.encoding
+        if (encoding == null) {
+            _events.trySend(UiEvent.SaveFailed)
+            return
+        }
         if (isSaveAs) takePersistablePermission(uri)
         viewModelScope.launch {
-            val written = withContext(Dispatchers.IO) { writeText(uri, snapshot) }
+            val written = withContext(Dispatchers.IO) {
+                writeDocument(uri, DocumentCodec.encode(snapshot, encoding))
+            }
             if (!written) {
                 _events.send(UiEvent.SaveFailed)
                 return@launch
             }
             savedText = snapshot
             val name = if (isSaveAs) {
-                withContext(Dispatchers.IO) { queryDisplayName(uri) }
+                withContext(Dispatchers.IO) { queryMetadata(uri).name }
             } else {
                 _state.value.displayName
             }
@@ -213,6 +265,7 @@ class EditorViewModel(
                 current.copy(
                     currentUri = uri,
                     displayName = name,
+                    encoding = encoding,
                     // The user may have kept typing while the write was in
                     // flight, so recompute instead of assuming a clean state.
                     isDirty = current.text != snapshot,
@@ -275,32 +328,54 @@ class EditorViewModel(
 
     // ------------------------------------------------------------- internals
 
-    private fun readText(uri: Uri): String? = runCatching {
-        contentResolver().openInputStream(uri)?.use { stream ->
-            stream.bufferedReader().use { it.readText() }
-        }
+    /** @return `null` when the document could not be read at all. */
+    private fun readDocument(uri: Uri): DocumentRead? = runCatching {
+        contentResolver().openInputStream(uri)?.use { DocumentCodec.read(it) }
     }.getOrNull()
 
-    private fun writeText(uri: Uri, text: String): Boolean = runCatching {
-        // "wt" truncates: without it, saving a shorter document would leave the
-        // tail of the previous, longer content behind.
-        contentResolver().openOutputStream(uri, "wt")?.use { stream ->
-            stream.bufferedWriter().use { it.write(text) }
-        } != null
-    }.getOrDefault(false)
+    /**
+     * Writes [bytes] and confirms they landed. See [DocumentWriter] for why the
+     * document has to be read back before the save is reported as successful.
+     */
+    private fun writeDocument(uri: Uri, bytes: ByteArray): Boolean = DocumentWriter.write(
+        bytes = bytes,
+        openOutput = { contentResolver().openOutputStream(uri, "wt") },
+        openInput = { contentResolver().openInputStream(uri) },
+    )
 
-    private fun queryDisplayName(uri: Uri): String? = runCatching {
+    /** Name and size as reported by the provider; either may be missing. */
+    private class DocumentMetadata(val name: String?, val size: Long?)
+
+    private fun queryMetadata(uri: Uri): DocumentMetadata = runCatching {
         contentResolver().query(
             uri,
-            arrayOf(OpenableColumns.DISPLAY_NAME),
+            arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE),
             null,
             null,
             null,
         )?.use { cursor ->
-            val index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-            if (index >= 0 && cursor.moveToFirst()) cursor.getString(index) else null
+            if (!cursor.moveToFirst()) return@use DocumentMetadata(null, null)
+            val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+            val sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE)
+            DocumentMetadata(
+                name = if (nameIndex >= 0 && !cursor.isNull(nameIndex)) {
+                    cursor.getString(nameIndex)
+                } else {
+                    null
+                },
+                // Providers are free to report no size, and some report a stale
+                // one; it is only ever used as an early refusal, never as the
+                // real limit.
+                size = if (sizeIndex >= 0 && !cursor.isNull(sizeIndex)) {
+                    cursor.getLong(sizeIndex)
+                } else {
+                    null
+                },
+            )
         }
-    }.getOrNull()
+    }.getOrNull() ?: DocumentMetadata(null, null)
+
+    private fun limitInMb(): String = (DocumentCodec.MAX_DOCUMENT_BYTES / (1024 * 1024)).toString()
 
     /**
      * Best effort: keeps the grant across process death so a restored session can
@@ -334,6 +409,9 @@ class EditorViewModel(
         savedStateHandle[KEY_URI] = snapshot.currentUri?.toString()
         savedStateHandle[KEY_NAME] = snapshot.displayName
         savedStateHandle[KEY_DIRTY] = snapshot.isDirty
+        // Restored along with the document: a session that comes back from
+        // process death has to save in the encoding the file arrived in.
+        savedStateHandle[KEY_ENCODING] = snapshot.encoding?.name
     }
 
     private companion object {
@@ -342,11 +420,16 @@ class EditorViewModel(
         const val KEY_URI = "editor_uri"
         const val KEY_NAME = "editor_name"
         const val KEY_DIRTY = "editor_dirty"
+        const val KEY_ENCODING = "editor_encoding"
 
         /** ~200 KB of UTF-16, comfortably inside the Binder transaction limit. */
         const val MAX_PERSISTED_CHARS = 100_000
     }
 }
+
+/** Reads back an encoding persisted in [EditorViewModel.KEY_ENCODING]. */
+private fun encodingFromName(name: String): DocumentEncoding? =
+    DocumentEncoding.entries.firstOrNull { it.name == name }
 
 /**
  * Single pass, no intermediate list — this runs on every keystroke, so it must

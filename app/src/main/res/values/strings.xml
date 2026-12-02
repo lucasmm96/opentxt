@@ -6,6 +6,7 @@
     <string name="action_new">New</string>
     <string name="action_open">Open</string>
     <string name="action_save">Save</string>
+    <string name="action_save_as">Save as</string>
     <string name="action_more">More options</string>
     <string name="action_undo">Undo</string>
     <string name="action_redo">Redo</string>
@@ -64,4 +65,7 @@
     <string name="error_save_failed">Could not save the file.</string>
     <string name="msg_saved">File saved.</string>
     <string name="msg_opened">File opened: %1$s</string>
+    <string name="error_file_too_large">The file is too large to open. The limit is %1$s MB.</string>
+    <string name="msg_unknown_encoding">Unrecognised text encoding. The file was opened, but it can only be saved as a new UTF-8 copy.</string>
+    <string name="msg_save_as_required">This file cannot be overwritten. Choose where to save the UTF-8 copy.</string>
 </resources>

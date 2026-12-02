@@ -6,6 +6,7 @@
     <string name="action_new">Novo</string>
     <string name="action_open">Abrir</string>
     <string name="action_save">Salvar</string>
+    <string name="action_save_as">Salvar como</string>
     <string name="action_more">Mais opções</string>
     <string name="action_undo">Desfazer</string>
     <string name="action_redo">Refazer</string>
@@ -68,4 +69,7 @@
     <string name="error_save_failed">Não foi possível salvar o arquivo.</string>
     <string name="msg_saved">Arquivo salvo.</string>
     <string name="msg_opened">Arquivo aberto: %1$s</string>
+    <string name="error_file_too_large">O arquivo é grande demais para ser aberto. O limite é %1$s MB.</string>
+    <string name="msg_unknown_encoding">Codificação de texto não reconhecida. O arquivo foi aberto, mas só pode ser salvo como uma nova cópia em UTF-8.</string>
+    <string name="msg_save_as_required">Este arquivo não pode ser sobrescrito. Escolha onde salvar a cópia em UTF-8.</string>
 </resources>

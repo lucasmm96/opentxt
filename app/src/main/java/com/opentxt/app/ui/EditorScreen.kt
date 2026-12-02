@@ -39,8 +39,10 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -190,7 +192,20 @@ fun EditorScreen(
 
                 UiEvent.SaveFailed -> {
                     actionAfterSave = null
-                    snackbarHostState.showSnackbar(resources.getString(R.string.error_save_failed))
+                    // The failed write may have truncated the file, so retrying
+                    // in place is not the only thing worth offering: "save as" is
+                    // the one way to get the content out to a file that still
+                    // works. Without this the picker is unreachable, because the
+                    // callers only launch it when save() answers false, and it
+                    // answered true before the write was attempted.
+                    val choice = snackbarHostState.showSnackbar(
+                        message = resources.getString(R.string.error_save_failed),
+                        actionLabel = resources.getString(R.string.action_save_as),
+                        duration = SnackbarDuration.Long,
+                    )
+                    if (choice == SnackbarResult.ActionPerformed) {
+                        createLauncher.launch(state.displayName ?: DEFAULT_FILE_NAME)
+                    }
                 }
             }
         }
@@ -260,9 +275,10 @@ fun EditorScreen(
             onSave = {
                 blockedAction = null
                 actionAfterSave = action
-                if (state.hasDocument) {
-                    viewModel.save()
-                } else {
+                // save() answers false both for a document with no file yet and
+                // for one whose encoding must not be written back; either way the
+                // user has to pick a destination.
+                if (!state.hasDocument || !viewModel.save()) {
                     createLauncher.launch(state.displayName ?: DEFAULT_FILE_NAME)
                 }
             },

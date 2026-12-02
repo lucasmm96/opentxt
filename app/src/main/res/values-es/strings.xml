@@ -6,6 +6,7 @@
     <string name="action_new">Nuevo</string>
     <string name="action_open">Abrir</string>
     <string name="action_save">Guardar</string>
+    <string name="action_save_as">Guardar como</string>
     <string name="action_more">Más opciones</string>
     <string name="action_undo">Deshacer</string>
     <string name="action_redo">Rehacer</string>
@@ -68,4 +69,7 @@
     <string name="error_save_failed">No se pudo guardar el archivo.</string>
     <string name="msg_saved">Archivo guardado.</string>
     <string name="msg_opened">Archivo abierto: %1$s</string>
+    <string name="error_file_too_large">El archivo es demasiado grande para abrirlo. El límite es %1$s MB.</string>
+    <string name="msg_unknown_encoding">Codificación de texto no reconocida. El archivo se abrió, pero solo puede guardarse como una nueva copia en UTF-8.</string>
+    <string name="msg_save_as_required">Este archivo no se puede sobrescribir. Elige dónde guardar la copia en UTF-8.</string>
 </resources>
