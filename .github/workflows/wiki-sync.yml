@@ -1,0 +1,71 @@
+name: Sync Wiki
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/wiki/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    name: Sync docs/wiki to GitHub Wiki
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync wiki
+        env:
+          WIKI_PAT: ${{ secrets.WIKI_PAT }}
+        run: |
+          set -e
+
+          # Only sync on push events if docs/wiki/ actually changed in this push
+          if [[ "${{ github.event_name }}" == "push" ]]; then
+            if ! git diff --name-only HEAD^ HEAD | grep -q '^docs/wiki/'; then
+              echo "No changes in docs/wiki/ in this push; skipping"
+              exit 0
+            fi
+          fi
+
+          # Require WIKI_PAT for authentication
+          if [[ -z "${WIKI_PAT}" ]]; then
+            echo "::error::WIKI_PAT secret is not set or is empty. Cannot authenticate to the wiki repository."
+            exit 1
+          fi
+
+          WIKI_DIR=$(mktemp -d)
+
+          # Clone wiki repository using WIKI_PAT
+          # Use x-access-token scheme; the token value is not echoed in logs
+          git clone "https://x-access-token:${WIKI_PAT}@github.com/lucasmm96/opentxt.wiki.git" "$WIKI_DIR"
+
+          # Copy docs/wiki/ contents to wiki root (preserve structure)
+          rsync -av --delete \
+            --exclude='.git' \
+            docs/wiki/ \
+            "$WIKI_DIR/"
+
+          cd "$WIKI_DIR"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          if [[ -n $(git status --porcelain) ]]; then
+            git add -A
+            git commit -m "docs(wiki): sync from docs/wiki [automated]"
+            git push
+            echo "Wiki synced successfully"
+          else
+            echo "No changes to commit"
+          fi
+
+          cd /
+          rm -rf "$WIKI_DIR"

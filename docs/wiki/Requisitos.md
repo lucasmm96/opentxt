@@ -1,0 +1,35 @@
+# Requisitos e Compatibilidade
+
+## Versão mínima do Android
+
+- **minSdk**: 26 (Android 8.0 Oreo)
+- **targetSdk**: 36
+- **compileSdk**: 37.2 (API 37.1 — Android 16 QPR2)
+
+## Compilação
+
+| Componente | Versão |
+|---|---|
+| AGP (Android Gradle Plugin) | 9.5.3 |
+| Gradle | 9.9.3 |
+| Kotlin | 2.3.21 |
+| JDK | 21 (obrigatório) |
+| Android SDK Platform | 37.2 |
+| Build Tools | 37.0.0 |
+
+> **Importante:** AGP 9 compila Kotlin por conta própria. O plugin
+> `kotlin-android` **não deve ser aplicado** — isso causa falha de build.
+> O `kotlin-compose` plugin é aplicado e é o que fixa a versão do Kotlin Gradle Plugin.
+
+## Compatibilidade
+
+- **Android 8.0+** (API 26)
+- Arquiteturas suportadas: `arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`
+- Temas dinâmicos (Material You) a partir do Android 12 (API 31+)
+
+## Permissões
+
+O app **não declara nenhuma permissão perigosa** no manifesto. O acesso a
+arquivos é concedido caso a caso pelo seletor do Android (Storage Access
+Framework). Não há `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` nem
+`INTERNET`.

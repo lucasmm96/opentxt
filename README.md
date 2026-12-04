@@ -175,3 +175,7 @@ Two build-file details that are easy to get wrong on AGP 9:
 - Search is literal, with optional case sensitivity, counted across the whole
   document. There is no regex support and no next/previous match navigation, and
   matches are not highlighted in the text itself.
+
+---
+
+**Outros idiomas**: [English](README.en.md) · [Español](README.es.md)
