@@ -74,4 +74,4 @@ removido do DataStore (`recentFilesRepository.remove`).
 > **Nota sobre permissões**: remover um item da lista de recentes **não revoga**
 > a permissão de acesso concedida pelo Android (Storage Access Framework). São
 > duas coisas independentes: o registro que o app mantém e a autorização
-> concedida pelo sistema. Veja [Permissões](Permissoes.md).
+> concedida pelo sistema. Veja [Permissões](Permissoes).

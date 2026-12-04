@@ -27,7 +27,7 @@ tail do conteúdo anterior.
    da lista de recentes (se aplicável).
 8. O conteúdo decodido substitui o buffer do editor, `documentId` é
    incrementado (o que faz o buffer do editor ser substituído — ver
-   [Arquitetura](Arquitetura.md)), e a entrada é registrada nos recentes
+   [Arquitetura](Arquitetura)), e a entrada é registrada nos recentes
    (move para a frente, sem duplicar).
 
 ## Edição
