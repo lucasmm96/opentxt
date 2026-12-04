@@ -48,8 +48,13 @@ jobs:
           # Use x-access-token scheme; the token value is not echoed in logs
           git clone "https://x-access-token:${WIKI_PAT}@github.com/lucasmm96/opentxt.wiki.git" "$WIKI_DIR"
 
-          # Copy docs/wiki/ contents to wiki root (preserve structure)
-          rsync -av --delete \
+          # Copy docs/wiki/ contents to wiki root (preserve structure).
+          # --checksum forces rsync to compare file contents instead of its
+          # default quick check (size + mtime): two checkouts seconds apart
+          # can produce identical mtimes, and an edit that does not change a
+          # file's byte size (e.g. reordering words) would then be silently
+          # skipped, leaving stale content on the wiki without any error.
+          rsync -av --delete --checksum \
             --exclude='.git' \
             docs/wiki/ \
             "$WIKI_DIR/"
