@@ -1,11 +1,15 @@
 # Processo de Build e Geração de Versões
 
+> Os comandos abaixo assumem o dev container do Codespaces, que fornece o
+> **JDK 21** e o **Android SDK** (via `ANDROID_HOME`). Fora dele, defina
+> `JAVA_HOME` (JDK 21) e `ANDROID_HOME` — ver [Desenvolvimento](Desenvolvimento.md).
+
 ## Builds
 
 ### Debug
 
 ```bash
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew assembleDebug
+./gradlew assembleDebug
 ```
 
 Saída: `app/build/outputs/apk/debug/app-debug.apk`
@@ -17,7 +21,7 @@ Saída: `app/build/outputs/apk/debug/app-debug.apk`
 ### Release
 
 ```bash
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew assembleRelease
+./gradlew assembleRelease
 ```
 
 Saída: `app/build/outputs/apk/release/app-release.apk`
@@ -29,7 +33,7 @@ Saída: `app/build/outputs/apk/release/app-release.apk`
 ### Bundle (AAB) para Play Store
 
 ```bash
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew bundleRelease
+./gradlew bundleRelease
 ```
 
 Saída: `app/build/outputs/bundle/release/app-release.aab`
@@ -86,7 +90,7 @@ defaultConfig {
 ## Lint
 
 ```bash
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew lint
+./gradlew lint
 ```
 
 Configuração em `app/lint.xml`:
@@ -124,7 +128,9 @@ recompilam apenas o necessário.
 
 ## Problemas conhecidos de build
 
-- Sem `JAVA_HOME` = JDK 21 → falha com erro de versão de class file.
-- Sem `local.properties` com `sdk.dir` → falha ao resolver SDK.
+- JDK < 21 ativo → falha com erro de versão de class file. O dev container
+  aponta `JAVA_HOME` para o JDK 21.
+- Sem `ANDROID_HOME` (nem `sdk.dir` em `local.properties`) → "SDK location not
+  found". No Codespaces o dev container exporta `ANDROID_HOME`.
 - `compileSdkMinor = 2` faltando → erro de compilação (AndroidX libraries requerem API 37.1+).
 - Plugin `kotlin-android` aplicado → falha no AGP 9.

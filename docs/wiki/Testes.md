@@ -8,15 +8,18 @@ testes instrumentados (no dispositivo/emulador).
 ## Executando
 
 ```bash
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew testDebugUnitTest
+./gradlew testDebugUnitTest
 ```
 
 Testes individuais:
 
 ```bash
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew testDebugUnitTest \
+./gradlew testDebugUnitTest \
   --tests "com.opentxt.app.ui.SearchReplaceTest"
 ```
+
+No Codespaces o JDK 21 já é o `java` ativo (ver
+[Desenvolvimento](Desenvolvimento.md)); fora dele, defina `JAVA_HOME`.
 
 ## Arquivos de teste
 

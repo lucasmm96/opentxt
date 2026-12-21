@@ -4,18 +4,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-`JAVA_HOME` **must** be set explicitly. The default `java` on PATH is JDK 17, but
-AGP 9 requires JDK 21, and the build fails without this:
+JDK 21 is required — AGP 9 and Kotlin 2.3.21 fail on anything older. The dev
+container installs it and points `JAVA_HOME` at it, so inside a Codespace the
+commands need no prefix:
 
 ```bash
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew assembleDebug
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew assembleRelease
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew lint
-JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew installDebug
+./gradlew assembleDebug
+./gradlew assembleRelease
+./gradlew lint
+./gradlew installDebug
 ```
 
-SDK location comes from `sdk.dir` in `local.properties` (git-ignored); the
-Android SDK lives at `/opt/android-sdk`.
+The Android SDK is provisioned into `$HOME/android-sdk` by
+`.devcontainer/setup-android-sdk.sh` (idempotent; runs on container creation)
+and exported as `ANDROID_HOME`, which is how AGP resolves the SDK — **no
+`local.properties` is needed**. Outside a Codespace, set `JAVA_HOME` to a JDK 21
+and `ANDROID_HOME` to your SDK.
 
 `src/test` holds JVM unit tests for the pure find/replace logic; there are no
 instrumented tests. Run one class with:

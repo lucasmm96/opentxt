@@ -1,0 +1,35 @@
+{
+  "name": "OpenTxt — Android",
+  "image": "mcr.microsoft.com/devcontainers/universal:linux",
+
+  "features": {
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "21",
+      "installGradle": false,
+      "installMaven": false
+    }
+  },
+
+  "containerEnv": {
+    "JAVA_HOME": "/usr/local/sdkman/candidates/java/current",
+    "ANDROID_HOME": "/home/codespace/android-sdk"
+  },
+
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/home/codespace/android-sdk/cmdline-tools/latest/bin:/home/codespace/android-sdk/platform-tools"
+  },
+
+  "mounts": [
+    "source=opentxt-gradle-cache,target=/home/codespace/.gradle,type=volume"
+  ],
+
+  "onCreateCommand": "bash ${containerWorkspaceFolder}/.devcontainer/setup-android-sdk.sh",
+
+  "postCreateCommand": "sudo mkdir -p $HOME/.gradle && sudo chown -R $(id -u):$(id -g) $HOME/.gradle",
+
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb",
+    "storage": "32gb"
+  }
+}

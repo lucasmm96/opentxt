@@ -2,34 +2,58 @@
 
 ## Pré-requisitos
 
-- **JDK 21** (obrigatório para AGP 9)
-- **Android SDK** com platform 37.2 e build-tools 37.0.0
-- **Gradle** (via wrapper `./gradlew`)
+- **JDK 21** (obrigatório: AGP 9 + Kotlin 2.3.21)
+- **Android SDK** com `platforms;android-37.2` (compileSdk 37 + `compileSdkMinor = 2`),
+  `build-tools;36.0.0` (mínimo e padrão do AGP 9.5), `platform-tools` e `cmdline-tools`
+- **Gradle** (sempre via wrapper `./gradlew`; não há Gradle global)
 
-## Variáveis de ambiente
+## GitHub Codespaces
 
-Defina `JAVA_HOME` explicitamente:
+O ambiente é definido em `.devcontainer/devcontainer.json`:
+
+- imagem universal do Codespaces (`mcr.microsoft.com/devcontainers/universal:linux`);
+- feature `java` com **JDK 21**, que define `JAVA_HOME`;
+- `ANDROID_HOME=$HOME/android-sdk`, com `platform-tools` e
+  `cmdline-tools/latest/bin` no `PATH`;
+- volume Docker `opentxt-gradle-cache` montado em `~/.gradle`, para que wrapper,
+  dependências e caches sobrevivam aos rebuilds do container;
+- `hostRequirements` de 2 vCPU / 8 GB / 32 GB, dimensionado para este projeto.
+
+Nada precisa ser instalado à mão: o provisionamento roda sozinho na criação (e
+em cada rebuild) do Codespace.
+
+### Provisionamento automático do SDK
+
+`.devcontainer/setup-android-sdk.sh` roda no `onCreateCommand` e é idempotente:
+baixa o `cmdline-tools` (revisão 240) quando ele não está no disco, aceita as
+licenças e instala **apenas** `platform-tools`, `platforms;android-37.2` e
+`build-tools;36.0.0`, pulando o que já existe. Qualquer erro interrompe a
+execução com mensagem clara. Para rodar de novo à mão:
 
 ```bash
-export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+bash .devcontainer/setup-android-sdk.sh
 ```
 
-O `java` padrão no PATH é JDK 17, mas AGP 9 requer JDK 21 — o build falha sem isso.
+O script também confirma que o `java` ativo é o JDK 21 — a imagem universal traz
+mais de um JDK no SDKMAN e o default pode ser um mais novo.
 
-## local.properties
+## Fora do Codespaces
 
-O SDK é configurado via `sdk.dir` em `local.properties` (arquivo ignorado pelo git):
-
-```properties
-sdk.dir=/opt/android-sdk
-```
-
-Se `local.properties` não existe, crie-o com o caminho do seu SDK.
-
-## Instalar platform e build-tools
+Defina `JAVA_HOME` (JDK 21) e `ANDROID_HOME` apontando para o SDK:
 
 ```bash
-sdkmanager --install "platforms;android-37.2" "build-tools;37.0.0"
+export JAVA_HOME=/caminho/para/o/jdk-21
+export ANDROID_HOME=$HOME/android-sdk
+```
+
+Como alternativa ao `ANDROID_HOME`, pode-se usar `sdk.dir` em `local.properties`
+(arquivo git-ignored). No Codespaces isso não é necessário: o `ANDROID_HOME` já
+vem do dev container.
+
+## Instalar componentes do SDK à mão
+
+```bash
+sdkmanager --install "platform-tools" "platforms;android-37.2" "build-tools;36.0.0"
 ```
 
 ## Comandos de build

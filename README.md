@@ -118,14 +118,17 @@ Cobre a lógica de busca/substituição, incluindo casos de borda de não-termin
 
 ## Build
 
-Requer **JDK 21** e Android SDK com **platform 37.2** e
-**build-tools 37.0.0**:
+Requer **JDK 21** e Android SDK com **platform 37.2**, **build-tools 36.0.0** e
+**platform-tools**:
 
 ```bash
-sdkmanager --install "platforms;android-37.2" "build-tools;37.0.0"
+sdkmanager --install "platform-tools" "platforms;android-37.2" "build-tools;36.0.0"
 ```
 
-Aponte `sdk.dir` no `local.properties` para o seu SDK, então:
+No Codespaces nada disso precisa ser instalado à mão: o dev container provisiona
+o JDK 21 e o SDK automaticamente (ver
+[docs/wiki/Desenvolvimento.md](docs/wiki/Desenvolvimento.md)). Fora dele, defina
+`ANDROID_HOME` (ou `sdk.dir` em `local.properties`) e rode:
 
 ```bash
 ./gradlew assembleDebug
