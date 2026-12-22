@@ -2,7 +2,7 @@
 
 > Os comandos abaixo assumem o dev container do Codespaces, que fornece o
 > **JDK 21** e o **Android SDK** (via `ANDROID_HOME`). Fora dele, defina
-> `JAVA_HOME` (JDK 21) e `ANDROID_HOME` — ver [Desenvolvimento](Desenvolvimento.md).
+> `JAVA_HOME` (JDK 21) e `ANDROID_HOME` — ver [Desenvolvimento](Desenvolvimento).
 
 ## Builds
 
@@ -120,6 +120,10 @@ Gerenciadas em `gradle/libs.versions.toml`:
 | `assembleDebug` | `app-debug.apk` | Instalação/teste local |
 | `assembleRelease` | `app-release.apk` | Distribuição direta (sideload) |
 | `bundleRelease` | `app-release.aab` | Upload no Play Console |
+
+O `app-debug.apk` é o artefato do teste manual: instalação e atualização no
+emulador, `pm clear`, screenshots e logcat estão em
+[Emulador Android para teste manual](Emulador).
 
 ## Build incremental
 

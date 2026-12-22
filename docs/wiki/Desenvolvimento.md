@@ -124,6 +124,18 @@ app/src/test/java/com/opentxt/app/ui/
 └── SearchReplaceTest.kt
 ```
 
+## Teste manual no emulador
+
+Os testes automatizados cobrem apenas a lógica pura (ver [Testes](Testes)). Para
+verificar o app em execução — fluxos de SAF, codificações legadas, tema,
+undo/redo — é preciso um dispositivo ou emulador.
+
+O emulador pode rodar na mesma máquina de build ou em outra, sem toolchain
+nenhuma instalada: o APK gerado por `assembleDebug` é instalado via `adb`. O
+guia de preparação do AVD, instalação/atualização do APK, navegação e coleta de
+screenshots e logcat está em
+[Emulador Android para teste manual](Emulador).
+
 ## Git
 
 Branch principal: `main`. Não usar commits diretamente na main sem revisão (PR).

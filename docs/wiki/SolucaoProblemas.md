@@ -159,6 +159,9 @@ Nenhum — os documentos continuam no local original. Só reinstale se quiser re
 
 ## Outros
 
+- Se o problema for do **emulador** e não do app — boot lento, `device offline`,
+  `adb devices` vazio, snapshot corrompido — ver
+  [Emulador Android para teste manual](Emulador).
 - Se o app travar (crash), reinstalá-lo pode limpar o DataStore corrompido.
 - Se o tema sumiu, verificar se não está em "Seguir sistema".
 - Se o app perguntar permissão para acessar arquivos novamente: ir em Configurações > Aplicativos > OpenTxt > Permissões > Acesso a arquivos e conceder novamente.

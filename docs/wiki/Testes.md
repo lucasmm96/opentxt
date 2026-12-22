@@ -19,7 +19,7 @@ Testes individuais:
 ```
 
 No Codespaces o JDK 21 já é o `java` ativo (ver
-[Desenvolvimento](Desenvolvimento.md)); fora dele, defina `JAVA_HOME`.
+[Desenvolvimento](Desenvolvimento)); fora dele, defina `JAVA_HOME`.
 
 ## Arquivos de teste
 
@@ -39,7 +39,9 @@ No Codespaces o JDK 21 já é o `java` ativo (ver
 ## Verificação manual
 
 Os testes unitários cobrem as lógicas puras. Testes de integração com SAF
-exigem teste manual no dispositivo:
+exigem teste manual no dispositivo — no emulador, a instalação do APK, os
+atalhos de navegação e a coleta de logcat estão em
+[Emulador Android para teste manual](Emulador).
 
 1. Instalar o APK.
 2. Abrir arquivo de cada codificação (UTF-8, UTF-8 BOM, UTF-16 LE/BE, legacy).
@@ -49,3 +51,10 @@ exigem teste manual no dispositivo:
 6. Verificar tema claro/escuro/system.
 7. Verificar undo/redo após substituição em massa.
 8. Verificar contadores na barra de status.
+
+## Ver também
+
+- [Emulador Android para teste manual](Emulador) — como preparar e operar o
+  emulador usado nessa verificação.
+- [Solução de problemas comuns](SolucaoProblemas) — comportamento do app diante
+  de arquivos, permissões e codificações.

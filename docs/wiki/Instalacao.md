@@ -3,7 +3,9 @@
 ## Instalação
 
 - **Google Play** — disponível para Android 8.0+.
-- **Instalação manual** — baixe o APK (debug ou release) e instale.
+- **Instalação manual** — baixe o APK (debug ou release) e instale. Para
+  instalar e testar em um emulador (incluindo `adb install -r`, `pm clear` e
+  logcat), ver [Emulador Android para teste manual](Emulador).
 
 ## Primeiros passos
 
