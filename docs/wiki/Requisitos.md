@@ -19,7 +19,7 @@
 
 O dev container do Codespaces provisiona JDK 21 e os componentes do SDK
 (`platforms;android-37.2`, `build-tools;36.0.0`, `platform-tools`,
-`cmdline-tools`) automaticamente — ver [Desenvolvimento](Desenvolvimento.md).
+`cmdline-tools`) automaticamente — ver [Desenvolvimento](Desenvolvimento).
 
 > **Importante:** AGP 9 compila Kotlin por conta própria. O plugin
 > `kotlin-android` **não deve ser aplicado** — isso causa falha de build.
