@@ -20,6 +20,7 @@
 * [[Componentes e responsabilidades|Componentes]]
 * [[Fluxos internos|FluxosInternos]]
 * [[Testes automatizados|Testes]]
+* [[Emulador Android para teste manual|Emulador]]
 * [[Configuração do ambiente de desenvolvimento|Desenvolvimento]]
 * [[Processo de build e geração de versões|Build]]
 * [[Processo de release e publicação|Release]]

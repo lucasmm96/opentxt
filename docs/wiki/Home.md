@@ -36,6 +36,7 @@ automaticamente para esta Wiki do GitHub sempre que há alterações em
 | Componentes | [Principais componentes e responsabilidades](Componentes) |
 | Fluxos internos | [Fluxos internos relevantes](FluxosInternos) |
 | Testes | [Testes automatizados](Testes) |
+| Emulador | [Emulador Android para teste manual](Emulador) |
 | Desenvolvimento | [Configuração do ambiente de desenvolvimento](Desenvolvimento) |
 | Build | [Processo de build e geração de versões](Build) |
 | Release | [Processo de release e publicação](Release) |
