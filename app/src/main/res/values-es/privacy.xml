@@ -15,21 +15,21 @@
 <resources>
     <string name="privacy_title">Política de Privacidad</string>
     <string name="privacy_open_web">Abrir la versión oficial en el navegador</string>
-    <string name="privacy_meta">App: OpenTxt (Android) · Paquete: io.github.lucasmm96.opentxt\nResponsable de la app: Lucas Menezes\nFecha de entrada en vigor: 2 de diciembre de 2026</string>
+    <string name="privacy_meta">App: OpenTxt (Android) · Paquete: io.github.lucasmm96.opentxt\nResponsable de la app: Lucas Menezes\nFecha de entrada en vigor: 24 de diciembre de 2026</string>
     <string name="privacy_footer">Política de Privacidad de la app OpenTxt. La versión oficial y más reciente está publicada en lucasmm96.github.io/opentxt/privacy.</string>
 
     <string name="privacy_summary_lead">OpenTxt es un editor de texto que funciona enteramente en tu dispositivo. No recoge ni transmite datos personales al desarrollador ni a terceros.</string>
     <string-array name="privacy_summary_bullets">
         <item>No hace falta crear una cuenta y no hay inicio de sesión.</item>
-        <item>La app no tiene acceso a internet.</item>
-        <item>No hay anuncios, análisis de uso, informes de fallos ni rastreo.</item>
+        <item>La app muestra anuncios servidos por Google AdMob; la conexión a internet se usa solo para solicitarlos y mostrarlos.</item>
+        <item>No hay análisis de uso, informes de fallos ni rastreo más allá de lo que realiza el socio publicitario para mostrar anuncios.</item>
         <item>Tus documentos se quedan donde los guardaste: la app no hace copias de ellos.</item>
         <item>La app guarda localmente solo tu preferencia de tema, tu idioma, una lista de hasta diez archivos recientes con el nombre de cada archivo, y si ya se mostró el tutorial de primer uso.</item>
     </string-array>
 
     <string name="privacy_s1_title">1. Sobre este documento y la app</string>
     <string name="privacy_s1_p1">Esta Política de Privacidad describe cómo trata la información la app OpenTxt, para la plataforma Android. Se aplica a la app distribuida bajo el identificador de paquete io.github.lucasmm96.opentxt.</string>
-    <string name="privacy_s1_p2">OpenTxt es un editor de texto sencillo. Su finalidad es permitirte crear, abrir, leer, editar y guardar archivos de texto (.txt y formatos de texto similares) que ya estén en tu dispositivo o en un servicio de almacenamiento que uses. La app está diseñada para funcionar sin conexión a internet y sin cuentas de usuario.</string>
+    <string name="privacy_s1_p2">OpenTxt es un editor de texto sencillo. Su finalidad es permitirte crear, abrir, leer, editar y guardar archivos de texto (.txt y formatos de texto similares) que ya estén en tu dispositivo o en un servicio de almacenamiento que uses. Las funciones de edición de la app están diseñadas para funcionar sin conexión a internet; el único uso de la red es solicitar y mostrar anuncios, descrito en la sección 6, y el editor funciona igual con o sin ella.</string>
     <string name="privacy_s1_p3">OpenTxt es el nombre comercial del producto. El identificador del paquete (io.github.lucasmm96.opentxt) y los demás identificadores técnicos internos se escriben en minúsculas y no forman parte del nombre comercial.</string>
     <string name="privacy_s1_p4">El responsable de la app, como controlador de las decisiones sobre el tratamiento de datos en esta app, es Lucas Menezes. Esta política se elaboró tomando como referencia la legislación brasileña de protección de datos personales, en especial la Ley General de Protección de Datos Personales (LGPD — Ley n.º 13.709/2018). El canal de contacto para asuntos de privacidad se indica en la sección 11.</string>
 
@@ -44,11 +44,11 @@
     <string-array name="privacy_s3_1_bullets">
         <item>nombre, correo electrónico, teléfono u otros datos que proporciones para identificarte;</item>
         <item>contactos, agenda, mensajes, llamadas o ubicación;</item>
-        <item>identificadores de dispositivo, identificadores de publicidad o identificadores de usuario;</item>
-        <item>estadísticas de uso, eventos, telemetría o informes de fallos.</item>
+        <item>identificadores de dispositivo o identificadores de usuario, aparte del identificador de publicidad que usa el socio publicitario para mostrar anuncios (véase la sección 6);</item>
+        <item>estadísticas de uso, eventos, telemetría o informes de fallos, aparte de lo que procesa el socio publicitario para mostrar anuncios (véase la sección 6).</item>
     </string-array>
     <string name="privacy_s3_1_p3">Metadatos de los archivos. Para mostrar y organizar los documentos, la app procesa localmente metadatos de los archivos que eliges — en especial el nombre del archivo y la dirección que lo identifica. Esos metadatos son distintos de los datos de identificación del usuario: describen el archivo, no a ti. Aun así, un nombre de archivo puede, por decisión tuya, contener información personal. Esos metadatos se usan solo en tu dispositivo y la app no los transmite al desarrollador ni a terceros.</string>
-    <string name="privacy_s3_1_p4">El contenido de tus documentos tampoco lo utiliza la app para ninguna finalidad externa. La app no solicita ningún permiso de acceso a datos o recursos del dispositivo y no tiene el permiso de acceso a internet, lo que impide técnicamente que ella misma envíe información por la red. No hay creación de cuentas ni autenticación de usuarios.</string>
+    <string name="privacy_s3_1_p4">El contenido de tus documentos tampoco lo utiliza la app para ninguna finalidad externa, y nunca se envía al socio publicitario ni a nadie más. Aparte de lo que exige mostrar anuncios (sección 6), la app no solicita ningún permiso de acceso a datos o recursos del dispositivo. No hay creación de cuentas ni autenticación de usuarios.</string>
 
     <string name="privacy_s3_2_title">3.2. Lo que la app guarda en tu dispositivo</string>
     <string name="privacy_s3_2_p1">Para funcionar, OpenTxt guarda algunas informaciones en el área privada de la propia app — un área que Android protege y a la que otras apps no tienen acceso:</string>
@@ -89,27 +89,29 @@
     </string-array>
 
     <string name="privacy_s6_title">6. Compartición de datos</string>
-    <string name="privacy_s6_p1">OpenTxt no comparte, no vende, no alquila ni cede datos a terceros. La app no envía datos a servidores del desarrollador ni a herramientas de análisis, publicidad o rastreo. Eso no impide, sin embargo, que el contenido de un documento llegue a un servicio externo por otra vía: si abres y guardas un archivo facilitado por un proveedor externo — incluido un servicio de almacenamiento en la nube — elegido por ti en el selector de archivos de Android, el contenido grabado se entrega al proveedor responsable de ese archivo. Ese envío se deriva de tu elección del proveedor y del funcionamiento de Android, y no de una transmisión hecha por OpenTxt por iniciativa propia.</string>
+    <string name="privacy_s6_p1">OpenTxt no comparte, no vende, no alquila ni cede datos a terceros, aparte de lo que exige mostrar anuncios, descrito a continuación. La app no envía datos a servidores del desarrollador ni a herramientas de análisis o rastreo. Eso no impide, sin embargo, que el contenido de un documento llegue a un servicio externo por otra vía: si abres y guardas un archivo facilitado por un proveedor externo — incluido un servicio de almacenamiento en la nube — elegido por ti en el selector de archivos de Android, el contenido grabado se entrega al proveedor responsable de ese archivo. Ese envío se deriva de tu elección del proveedor y del funcionamiento de Android, y no de una transmisión hecha por OpenTxt por iniciativa propia.</string>
     <string name="privacy_s6_p2">La app tampoco controla ni impide el tratamiento de datos realizado por otros agentes, entre ellos: otras apps instaladas en tu dispositivo, los proveedores de archivos que elijas en el selector de Android y el propio sistema operativo. Esos agentes siguen sus propias políticas y ajustes, sobre los que OpenTxt no tiene influencia.</string>
+    <string name="privacy_s6_p3">Publicidad. OpenTxt muestra anuncios servidos por Google AdMob (Google Mobile Ads SDK), el único servicio de terceros integrado en la app. Para seleccionar y medir los anuncios, AdMob procesa, en servidores del propio Google, el identificador de publicidad, información general del dispositivo como el modelo, la versión del sistema operativo y el idioma, la ubicación aproximada obtenida por la dirección IP, y datos sobre el anuncio mostrado, conforme a la política de privacidad de Google. Esos datos no pasan por ningún servidor del desarrollador — la app no tiene ninguno — y OpenTxt no los recibe ni los combina con nada más de lo descrito en esta política.</string>
+    <string name="privacy_s6_p4">Puedes limitar la personalización de anuncios en los ajustes de Android, en Google, Anuncios, restableciendo el identificador de publicidad o desactivando la personalización de anuncios. Ese ajuste se aplica a todas las apps del dispositivo, no solo a OpenTxt, y no impide que se muestren anuncios — solo limita cómo se eligen.</string>
 
     <string name="privacy_s7_title">7. Bibliotecas y servicios de terceros</string>
+    <string name="privacy_s7_p0">Google AdMob (Google Mobile Ads SDK) es la única biblioteca de publicidad, análisis o rastreo de terceros incluida en la app. Es la que muestra los anuncios descritos en la sección 6.</string>
     <string name="privacy_s7_p1">No se identificaron, en la versión analizada de la app:</string>
     <string-array name="privacy_s7_bullets">
-        <item>SDK de publicidad ni ninguna forma de anuncio;</item>
-        <item>herramientas de análisis de uso, telemetría o rastreo;</item>
+        <item>herramientas de análisis de uso, telemetría o rastreo, aparte del socio publicitario identificado arriba;</item>
         <item>servicios de informes de fallos o monitorización de errores;</item>
         <item>redes sociales, servicios de autenticación o inicio de sesión de terceros;</item>
         <item>servicios de almacenamiento en la nube propios del desarrollador;</item>
-        <item>mecanismos de transmisión de datos implementados por la app.</item>
+        <item>mecanismos de transmisión de datos implementados por la propia app, aparte de solicitar anuncios.</item>
     </string-array>
-    <string name="privacy_s7_p2">Las bibliotecas de software identificadas en la app pertenecen al ecosistema AndroidX y Kotlin, o son dependencias transitivas de él, como okio. Esta descripción se limita a las dependencias efectivamente verificadas en esta versión de la app y no constituye una afirmación sobre el comportamiento de todas las bibliotecas o servicios externos existentes.</string>
+    <string name="privacy_s7_p2">Las bibliotecas de software identificadas en la app pertenecen al ecosistema AndroidX y Kotlin, al Google Mobile Ads SDK mencionado arriba, o son dependencias transitivas de estos, como okio. Esta descripción se limita a las dependencias efectivamente verificadas en esta versión de la app y no constituye una afirmación sobre el comportamiento de todas las bibliotecas o servicios externos existentes.</string>
     <string name="privacy_s7_p3">El selector de archivos de Android. Al elegir un documento, la app delega la selección en el sistema. Si eliges un archivo alojado en un servicio externo, como un servicio de almacenamiento en la nube, es ese servicio el que facilita el archivo a Android, según sus propias políticas de privacidad. OpenTxt no envía nada a ese servicio.</string>
     <string name="privacy_s7_p4">Google Play. Cuando la app se obtiene a través de Google Play, Google trata datos relacionados con la distribución y el uso de la tienda — como información de descarga, instalación y fallos — conforme a las políticas propias de la empresa. Ese tratamiento ocurre en el contexto de la tienda y es independiente del funcionamiento de la app, que no envía datos a Google. El desarrollador no tiene control sobre ese tratamiento, pero puede consultar en Play Console métricas agregadas sobre la app.</string>
     <string name="privacy_s7_p5">Esta página. Esta política se publica mediante GitHub Pages. GitHub puede registrar datos técnicos de acceso a la página, como la dirección IP y la fecha de la visita, conforme a las políticas propias de GitHub. Ese alojamiento se refiere solo al sitio de esta política y no tiene relación con el funcionamiento de la app.</string>
 
     <string name="privacy_s8_title">8. Seguridad de la información</string>
     <string-array name="privacy_s8_bullets">
-        <item>Sin acceso a la red. La app no tiene el permiso de acceso a internet, lo que impide técnicamente que ella misma envíe cualquier información por la red.</item>
+        <item>Acceso a la red limitado. El uso de red de la propia app se limita a solicitar y mostrar anuncios; no abre ninguna conexión con servidores del desarrollador, y toda operación de edición — leer, grabar, contar, buscar y reemplazar — ocurre enteramente en tu dispositivo.</item>
         <item>Área privada de la app. La poca información guardada se queda en el área privada de OpenTxt, protegida por el aislamiento de apps de Android.</item>
         <item>Protección del dispositivo. La protección de la información depende también de los recursos del propio dispositivo, como el cifrado de almacenamiento de Android y el bloqueo de pantalla. La app no añade cifrado propio a la información que guarda.</item>
         <item>Sin copia de seguridad automática. Como la app no hace copias de seguridad, mantén tus propias copias de los archivos importantes. Un archivo guardado sustituye el contenido anterior y no hay historial de versiones.</item>
@@ -136,7 +138,7 @@
 
     <string name="privacy_s10_title">10. Cambios en esta política</string>
     <string name="privacy_s10_p1">Esta política puede actualizarse para reflejar cambios en la app o en la legislación aplicable. La fecha de entrada en vigor de la versión vigente se indicará siempre al principio de este documento. Te recomendamos consultar esta página periódicamente.</string>
-    <string name="privacy_s10_p2">Por el momento no hay planes de implantar la recogida de datos en la app. Si un cambio futuro llegara a implicar la recogida o transmisión de datos por parte de la app, esta política se actualizará antes de publicar la versión correspondiente de la app.</string>
+    <string name="privacy_s10_p2">Esta versión de la app introduce publicidad mediante Google AdMob, descrita en la sección 6 — el primer uso de red de la app y el primer dato que pasa a habilitar más allá de tu dispositivo. Si un cambio futuro llegara a implicar la recogida o transmisión adicional de datos, esta política se actualizará antes de publicar la versión correspondiente de la app.</string>
 
     <string name="privacy_s11_title">11. Contacto</string>
     <string name="privacy_s11_p1">Para dudas, solicitudes o reclamaciones relacionadas con la privacidad y el tratamiento de datos en esta app, ponte en contacto:</string>

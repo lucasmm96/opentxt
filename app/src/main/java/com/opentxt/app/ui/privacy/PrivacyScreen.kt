@@ -92,8 +92,11 @@ private val PRIVACY_BLOCKS: List<PrivacyBlock> = listOf(
     PrivacyBlock.Heading(R.string.privacy_s6_title),
     PrivacyBlock.Body(R.string.privacy_s6_p1),
     PrivacyBlock.Body(R.string.privacy_s6_p2),
+    PrivacyBlock.Body(R.string.privacy_s6_p3),
+    PrivacyBlock.Body(R.string.privacy_s6_p4),
 
     PrivacyBlock.Heading(R.string.privacy_s7_title),
+    PrivacyBlock.Body(R.string.privacy_s7_p0),
     PrivacyBlock.Body(R.string.privacy_s7_p1),
     PrivacyBlock.Bullets(R.array.privacy_s7_bullets),
     PrivacyBlock.Body(R.string.privacy_s7_p2),

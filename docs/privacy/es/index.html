@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Política de Privacidad — OpenTxt</title>
-<meta name="description" content="Política de Privacidad de la app OpenTxt, editor de texto para Android que funciona sin conexión a internet.">
+<meta name="description" content="Política de Privacidad de la app OpenTxt, editor de texto para Android.">
 <link rel="icon" href="../../assets/icon.png">
 <link rel="stylesheet" href="../../assets/site.css">
 <link rel="alternate" hreflang="pt-BR" href="https://lucasmm96.github.io/opentxt/privacy/">
@@ -38,7 +38,7 @@
 <p class="meta">
   App: OpenTxt (Android) &middot; Paquete: <code>io.github.lucasmm96.opentxt</code><br>
   Responsable de la app: Lucas Menezes<br>
-  Fecha de entrada en vigor: 2 de diciembre de 2026
+  Fecha de entrada en vigor: 24 de diciembre de 2026
 </p>
 
 <div class="callout">
@@ -46,8 +46,8 @@
   dispositivo. No recoge ni transmite datos personales al desarrollador ni a terceros.
   <ul>
     <li>No hace falta crear una cuenta y no hay inicio de sesión.</li>
-    <li>La app no tiene acceso a internet.</li>
-    <li>No hay anuncios, análisis de uso, informes de fallos ni rastreo.</li>
+    <li>La app muestra anuncios servidos por Google AdMob; la conexión a internet se usa solo para solicitarlos y mostrarlos.</li>
+    <li>No hay análisis de uso, informes de fallos ni rastreo más allá de lo que realiza el socio publicitario para mostrar anuncios.</li>
     <li>Tus documentos se quedan donde los guardaste: la app no hace copias de ellos.</li>
     <li>La app guarda localmente solo tu preferencia de tema, tu idioma, una lista de hasta diez archivos recientes con el nombre de cada archivo, y si ya se mostró el tutorial de primer uso.</li>
   </ul>
@@ -62,8 +62,9 @@
 <p>
   OpenTxt es un editor de texto sencillo. Su finalidad es permitirte crear, abrir, leer, editar y
   guardar archivos de texto (<code>.txt</code> y formatos de texto similares) que ya estén en tu
-  dispositivo o en un servicio de almacenamiento que uses. La app está diseñada para funcionar sin
-  conexión a internet y sin cuentas de usuario.
+  dispositivo o en un servicio de almacenamiento que uses. Las funciones de edición de la app
+  están diseñadas para funcionar sin conexión a internet; el único uso de la red es solicitar y
+  mostrar anuncios, descrito en la sección 6, y el editor funciona igual con o sin ella.
 </p>
 <p>
   <strong>OpenTxt</strong> es el nombre comercial del producto. El identificador del paquete
@@ -102,8 +103,8 @@
 <ul>
   <li>nombre, correo electrónico, teléfono u otros datos que proporciones para identificarte;</li>
   <li>contactos, agenda, mensajes, llamadas o ubicación;</li>
-  <li>identificadores de dispositivo, identificadores de publicidad o identificadores de usuario;</li>
-  <li>estadísticas de uso, eventos, telemetría o informes de fallos.</li>
+  <li>identificadores de dispositivo o identificadores de usuario, aparte del identificador de publicidad que usa el socio publicitario para mostrar anuncios (véase la sección 6);</li>
+  <li>estadísticas de uso, eventos, telemetría o informes de fallos, aparte de lo que procesa el socio publicitario para mostrar anuncios (véase la sección 6).</li>
 </ul>
 <p>
   <strong>Metadatos de los archivos.</strong> Para mostrar y organizar los documentos, la app
@@ -114,9 +115,9 @@
   tu dispositivo y la app <strong>no los transmite</strong> al desarrollador ni a terceros.
 </p>
 <p>
-  El contenido de tus documentos tampoco lo utiliza la app para ninguna finalidad externa. La app
-  no solicita ningún permiso de acceso a datos o recursos del dispositivo y no tiene el permiso de
-  acceso a internet, lo que impide técnicamente que ella misma envíe información por la red. No
+  El contenido de tus documentos tampoco lo utiliza la app para ninguna finalidad externa, y
+  nunca se envía al socio publicitario ni a nadie más. Aparte de lo que exige mostrar anuncios
+  (sección 6), la app no solicita ningún permiso de acceso a datos o recursos del dispositivo. No
   hay creación de cuentas ni autenticación de usuarios.
 </p>
 
@@ -260,14 +261,14 @@
 
 <h2>6. Compartición de datos</h2>
 <p>
-  OpenTxt <strong>no comparte, no vende, no alquila ni cede</strong> datos a terceros. La app no
-  envía datos a servidores del desarrollador ni a herramientas de análisis, publicidad o rastreo.
-  Eso no impide, sin embargo, que el contenido de un documento llegue a un servicio externo por
-  otra vía: si abres y guardas un archivo facilitado por un proveedor externo — incluido un
-  servicio de almacenamiento en la nube — elegido por ti en el selector de archivos de Android, el
-  contenido grabado se entrega al proveedor responsable de ese archivo. Ese envío se deriva de tu
-  elección del proveedor y del funcionamiento de Android, y no de una transmisión hecha por
-  OpenTxt por iniciativa propia.
+  OpenTxt <strong>no comparte, no vende, no alquila ni cede</strong> datos a terceros, aparte de
+  lo que exige mostrar anuncios, descrito a continuación. La app no envía datos a servidores del
+  desarrollador ni a herramientas de análisis o rastreo. Eso no impide, sin embargo, que el
+  contenido de un documento llegue a un servicio externo por otra vía: si abres y guardas un
+  archivo facilitado por un proveedor externo — incluido un servicio de almacenamiento en la nube
+  — elegido por ti en el selector de archivos de Android, el contenido grabado se entrega al
+  proveedor responsable de ese archivo. Ese envío se deriva de tu elección del proveedor y del
+  funcionamiento de Android, y no de una transmisión hecha por OpenTxt por iniciativa propia.
 </p>
 <p>
   La app tampoco <strong>controla ni impide</strong> el tratamiento de datos realizado por otros
@@ -275,22 +276,42 @@
   elijas en el selector de Android y el propio sistema operativo. Esos agentes siguen sus propias
   políticas y ajustes, sobre los que OpenTxt no tiene influencia.
 </p>
+<p>
+  <strong>Publicidad.</strong> OpenTxt muestra anuncios servidos por Google AdMob (Google Mobile
+  Ads SDK), el único servicio de terceros integrado en la app. Para seleccionar y medir los
+  anuncios, AdMob procesa, en servidores del propio Google, el identificador de publicidad,
+  información general del dispositivo como el modelo, la versión del sistema operativo y el
+  idioma, la ubicación aproximada obtenida por la dirección IP, y datos sobre el anuncio
+  mostrado, conforme a la política de privacidad de Google. Esos datos no pasan por ningún
+  servidor del desarrollador — la app no tiene ninguno — y OpenTxt no los recibe ni los combina
+  con nada más de lo descrito en esta política.
+</p>
+<p>
+  Puedes limitar la personalización de anuncios en los ajustes de Android, en Google, Anuncios,
+  restableciendo el identificador de publicidad o desactivando la personalización de anuncios.
+  Ese ajuste se aplica a todas las apps del dispositivo, no solo a OpenTxt, y no impide que se
+  muestren anuncios — solo limita cómo se eligen.
+</p>
 
 <h2>7. Bibliotecas y servicios de terceros</h2>
+<p>
+  <strong>Google AdMob (Google Mobile Ads SDK)</strong> es la única biblioteca de publicidad,
+  análisis o rastreo de terceros incluida en la app. Es la que muestra los anuncios descritos en
+  la sección 6.
+</p>
 <p>
   No se identificaron, en la versión analizada de la app:
 </p>
 <ul>
-  <li>SDK de publicidad ni ninguna forma de anuncio;</li>
-  <li>herramientas de análisis de uso, telemetría o rastreo;</li>
+  <li>herramientas de análisis de uso, telemetría o rastreo, aparte del socio publicitario identificado arriba;</li>
   <li>servicios de informes de fallos o monitorización de errores;</li>
   <li>redes sociales, servicios de autenticación o inicio de sesión de terceros;</li>
   <li>servicios de almacenamiento en la nube propios del desarrollador;</li>
-  <li>mecanismos de transmisión de datos implementados por la app.</li>
+  <li>mecanismos de transmisión de datos implementados por la propia app, aparte de solicitar anuncios.</li>
 </ul>
 <p>
   Las bibliotecas de software identificadas en la app pertenecen al ecosistema AndroidX y Kotlin,
-  o son dependencias transitivas de él, como okio.
+  al Google Mobile Ads SDK mencionado arriba, o son dependencias transitivas de estos, como okio.
   Esta descripción se limita a las dependencias efectivamente verificadas en esta versión de la app
   y no constituye una afirmación sobre el comportamiento de todas las bibliotecas o servicios
   externos existentes.
@@ -319,8 +340,10 @@
 <h2>8. Seguridad de la información</h2>
 <ul>
   <li>
-    <strong>Sin acceso a la red.</strong> La app no tiene el permiso de acceso a internet, lo que
-    impide técnicamente que ella misma envíe cualquier información por la red.
+    <strong>Acceso a la red limitado.</strong> El uso de red de la propia app se limita a
+    solicitar y mostrar anuncios; no abre ninguna conexión con servidores del desarrollador, y
+    toda operación de edición — leer, grabar, contar, buscar y reemplazar — ocurre enteramente en
+    tu dispositivo.
   </li>
   <li>
     <strong>Área privada de la app.</strong> La poca información guardada se queda en el área
@@ -397,9 +420,10 @@
   documento. Te recomendamos consultar esta página periódicamente.
 </p>
 <p>
-  Por el momento no hay planes de implantar la recogida de datos en la app. Si un cambio futuro
-  llegara a implicar la recogida o transmisión de datos por parte de la app, esta política se
-  actualizará antes de publicar la versión correspondiente de la app.
+  Esta versión de la app introduce publicidad mediante Google AdMob, descrita en la sección 6 —
+  el primer uso de red de la app y el primer dato que pasa a habilitar más allá de tu
+  dispositivo. Si un cambio futuro llegara a implicar la recogida o transmisión adicional de
+  datos, esta política se actualizará antes de publicar la versión correspondiente de la app.
 </p>
 
 <h2>11. Contacto</h2>
