@@ -54,6 +54,7 @@ contra o código da 0.2.0.
 | 6 | **Site oficial** | Opcional. A Play aceita só o e-mail. |
 | 7 | **Decisão sobre a ambiguidade de Data safety** | Ver seção 8 de `data-safety.md`. Recomendação: responder "Não" e, se quiser segurança, abrir caso no suporte de políticas antes de preencher. |
 | 8 | **Faixa etária além de "18 ou mais"** | A recomendação é marcar apenas 18+. Ampliar exige decisão de produto. |
+| 9 | **IDs reais do AdMob** (App ID, bloco App Open, bloco Banner) | `app/build.gradle.kts` tem placeholders (`REPLACE_WITH_REAL_...`) no `buildType release`; precisam ser substituídos pelos IDs criados na conta AdMob do responsável antes de gerar o AAB de produção — ver `other-declarations.md`. |
 
 ---
 
@@ -67,17 +68,22 @@ política):
 2. **Aceitar o Play App Signing** e enviar o AAB para a faixa de teste fechado.
 3. **Preencher "Conteúdo do app"**, nesta ordem:
    1. Política de privacidade → URL publicada;
-   2. Anúncios → não contém;
+   2. Anúncios → **contém anúncios** (Google AdMob; ver `other-declarations.md`);
    3. Acesso ao app → sem restrições;
    4. Público-alvo e conteúdo → 18 anos ou mais;
    5. Classificação de conteúdo → questionário IARC (`content-rating.md`);
-   6. Segurança dos dados → `data-safety.md`;
+   6. Segurança dos dados → `data-safety.md`, incluindo o ID de publicidade;
    7. Demais declarações → `other-declarations.md`.
 4. **Preencher a ficha** em *Presença na loja*: nome, descrições
    (`store-listing.md`), ícone, feature graphic e as quatro capturas.
-5. **Definir categoria, tags, e-mail de contato e países de distribuição.**
+5. **Definir categoria, tags, e-mail de contato e países de distribuição** —
+   **excluir o EEE, o Reino Unido e a Suíça** (decisão registrada em
+   `sources.md`, seção Anúncios).
 6. **Verificação de identidade do desenvolvedor** — se ainda não concluída,
    bloqueia a submissão para revisão.
+7. **Criar o app e os blocos de anúncio no AdMob** (App Open e Banner) e
+   substituir os IDs de teste (`app/build.gradle.kts`, bloco `release`) pelos
+   IDs reais antes de gerar o AAB de produção.
 
 ---
 
@@ -121,8 +127,12 @@ política):
 - Nenhum teste manual em dispositivo foi executado nas etapas anteriores. Antes
   de publicar, vale rodar o fluxo abrir → editar → salvar → reabrir, incluindo um
   arquivo UTF-16 e um arquivo Latin-1.
-- `versionName` `0.2.0` (item 5 da seção 3).
-- O AAB em disco foi gerado antes da mudança de versão: o manifesto dele diz
-  `versionCode` 1 / `versionName` 0.1.0, embora o código já esteja na 0.2.0. É
-  preciso regerar o AAB e refazer as medições de `sources.md` antes do upload.
+- `versionName` `0.2.0` (item 5 da seção 3) — superado: o código já está em
+  `0.3.0` (`versionCode` 3), por causa da introdução de anúncios.
+- O AAB em disco foi gerado antes da mudança de versão e antes dos anúncios: o
+  manifesto dele diz `versionCode` 1 / `versionName` 0.1.0. É preciso regerar o
+  AAB com os IDs reais do AdMob (item 9 da seção 3) e refazer as medições de
+  `sources.md` — agora incluindo a confirmação de que o Google Mobile Ads SDK
+  aparece no DEX e a permissão `AD_ID` no manifesto, o oposto do que a medição
+  anterior registrava.
 - As capturas da ficha são da 0.1.0 e precisam ser refeitas (seção 1).

@@ -10,11 +10,22 @@ código da 0.2.0.
 
 | Campo | Valor |
 |---|---|
-| O app contém anúncios? | **Não** |
+| O app contém anúncios? | **Sim** |
+| Formatos de anúncio | Anúncio de tela inteira ao abrir o app (App Open) e banner persistente no rodapé |
+| Rede de anúncios | Google AdMob (Google Mobile Ads SDK) |
+| Usa ID de publicidade (Advertising ID)? | **Sim** |
 
-**Justificativa:** nenhum SDK de publicidade entre as 126 bibliotecas listadas na
-metadata de dependências do AAB; zero ocorrências de `admob`, `ads` ou similares
-no DEX de release. A ficha não exibirá o selo "Contém anúncios".
+**Justificativa:** a partir desta versão, `app/build.gradle.kts` depende de
+`com.google.android.gms:play-services-ads`, e o app declara a permissão
+`android.permission.INTERNET`. A biblioteca mescla automaticamente a permissão
+`com.google.android.gms.permission.AD_ID` ao manifesto. A ficha pública passa a
+exibir o selo "Contém anúncios", e o formulário "Público-alvo e conteúdo" exige
+marcar que o app usa o ID de publicidade — ver `data-safety.md` para o detalhe
+de quais dados o AdMob processa e `sources.md` para a medição refeita no AAB.
+
+**Pendência de antes do upload:** o AAB de release precisa ser regerado e
+remedido (contagem de bibliotecas, presença do SDK de anúncios no DEX), já que
+os números registrados em `sources.md` são de antes desta mudança.
 
 ---
 
@@ -92,7 +103,11 @@ política, esse sim, entrega a URL ao navegador do sistema.
 
 1. **E-mail de contato** — confirmar o endereço que ficará público.
 2. **Nome do desenvolvedor exibido** — confirmar como a conta aparece na loja.
-3. **Países e regiões de distribuição** — define obrigações adicionais,
-   incluindo a declaração de *trader status* para UE e Reino Unido.
+3. **Países e regiões de distribuição** — decisão tomada: a distribuição
+   **exclui o EEE, o Reino Unido e a Suíça**, para não precisar implementar
+   agora o formulário de consentimento (Google UMP) exigido pelo GDPR antes de
+   carregar anúncios nessas regiões. Isso também afasta, por ora, a declaração
+   de *trader status* para UE e Reino Unido, que só se aplica a quem distribui
+   ali. Revisar esta decisão caso a distribuição mude no futuro.
 4. **Tipo e data de criação da conta** — determina se o teste fechado
    obrigatório se aplica. Ver `checklist.md`.

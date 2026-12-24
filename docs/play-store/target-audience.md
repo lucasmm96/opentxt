@@ -41,8 +41,10 @@ ampliar alcance.
 - Marcar qualquer faixa que inclua menores de 13 obrigaria a cumprir a **Política
   para Famílias** inteira, com requisitos adicionais de conteúdo, anúncios e
   tratamento de dados — inclusive a exigência de usar apenas SDKs de anúncios
-  autodeclarados pelo programa Families, que não se aplica a este aplicativo
-  (ele não tem anúncios, mas a obrigação de conformidade permaneceria).
+  autodeclarados pelo programa Families. Isso passou a ter efeito prático: a
+  partir desta versão o aplicativo exibe anúncios (Google AdMob), então marcar
+  uma faixa infantil obrigaria a trocar de SDK de anúncios ou a configurá-lo sob
+  as regras do programa Families, o que não foi feito.
 - A política de privacidade publicada já declara esse posicionamento; marcar
   faixas infantis criaria contradição entre a ficha e a política.
 

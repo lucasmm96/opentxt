@@ -7,6 +7,13 @@ código da 0.2.0, e na política publicada em
 `https://lucasmm96.github.io/opentxt/privacy/`. Definições oficiais em
 `sources.md`.
 
+> **Revisão de 24/12/2026 para a 0.3.0:** esta versão introduz anúncios (Google
+> AdMob) e, com eles, a permissão `INTERNET` e o uso do ID de publicidade. Os
+> números de bibliotecas, DEX e ocorrências de `admob` citados abaixo eram
+> verdadeiros até a 0.2.0 e estão marcados como **desatualizados** onde se
+> aplica; a análise completa, com números remedidos no AAB novo, precisa ser
+> refeita antes do próximo upload — ver a pendência em `sources.md`.
+
 > **Leia antes de preencher:** a seção 8 registra uma ambiguidade real sobre o
 > salvamento em provedores de nuvem. A resposta recomendada está na seção 6, mas
 > a decisão é do responsável.
@@ -94,21 +101,32 @@ dispara `ACTION_VIEW` com a URL publicada (`PrivacyScreen.kt:270`) e só é
 acionado por toque explícito do usuário. **Quem acessa a rede é o navegador**,
 não o OpenTxt — o aplicativo não tem permissão de internet.
 
-### 1.8. Ausência de transmissão própria
+### 1.8. Uso de rede e publicidade (0.3.0 em diante)
 
-- Nenhuma permissão de acesso a dados, e nenhuma `INTERNET`. A única
-  `uses-permission` do manifesto mesclado é
-  `io.github.lucasmm96.opentxt.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, de
-  nível de assinatura, acrescentada automaticamente pelas bibliotecas AndroidX;
-  ela não dá acesso a nenhum dado nem à rede.
-- Zero ocorrências de `googleapis`, `firebase`, `crashlytics`, `admob`,
-  `analytics`, `okhttp` ou `retrofit` no DEX de release.
-- 126 bibliotecas na metadata de dependências do AAB
-  (`BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb`), todas
-  AndroidX, kotlinx ou utilitárias transitivas (`okio`, `listenablefuture`,
-  `jspecify`); nenhuma é SDK de anúncios, de análise ou de rede. As que não são
-  usadas são removidas do DEX pelo R8. Ver a nota de medição em `sources.md`.
-- Nenhum `WebView`, nenhum cliente HTTP.
+**Até a 0.2.0**, esta seção afirmava corretamente que o app não tinha nenhuma
+permissão de rede nem SDK de anúncios. **A partir da 0.3.0**, isso deixa de ser
+verdade:
+
+- O manifesto passa a declarar `android.permission.INTERNET` e
+  `android.permission.ACCESS_NETWORK_STATE`, acrescentadas para que o SDK de
+  anúncios possa solicitar e exibir anúncios.
+- A biblioteca `com.google.android.gms:play-services-ads` mescla
+  automaticamente ao manifesto a permissão de nível de assinatura
+  `com.google.android.gms.permission.AD_ID`, usada para ler o ID de
+  publicidade do aparelho.
+- O app agora contém o Google Mobile Ads SDK (`com.google.android.gms.ads.*`),
+  visível no DEX de release — o oposto do que a medição da 0.2.0 registrava
+  (zero ocorrências de `admob`). A contagem de bibliotecas do AAB (então 126,
+  nenhuma de anúncios) também muda e precisa ser remedida.
+- O app passa a ter um cliente HTTP, embutido no SDK de anúncios, usado
+  exclusivamente para solicitar e exibir anúncios — não para nenhuma outra
+  finalidade do editor, que continua funcionando inteiramente offline.
+- Nenhum `WebView` próprio do app continua valendo; o SDK de anúncios pode usar
+  um internamente para renderizar certos formatos de criativo, fora do
+  controle do código do OpenTxt.
+
+Ver `other-declarations.md` para a declaração de anúncios e de uso do ID de
+publicidade, e a seção 8 abaixo (nova) para a análise de coleta.
 
 ---
 
@@ -119,8 +137,9 @@ Pela taxonomia do formulário:
 | Tipo da Play | Onde aparece no OpenTxt | Sai do aparelho pelo app? |
 |---|---|---|
 | **Files and docs** — "arquivos ou documentos do usuário, ou informações sobre eles, como nomes de arquivo" | Conteúdo do documento lido/gravado; **nome do arquivo** guardado na lista de recentes | **Não** pelo aplicativo (ver seção 4) |
+| **Device or other IDs** — identificador de publicidade (Advertising ID) | Lido pelo SDK do Google Mobile Ads (AdMob) para selecionar e medir anúncios; não lido nem usado por código próprio do OpenTxt | **Sim**, pelo SDK de anúncios — enviado ao Google. Novo a partir da 0.3.0; ver seção 8 |
 | App activity | — | Não |
-| Personal info, location, contacts, messages, photos, financial, health, device ID | Não há qualquer acesso | Não |
+| Personal info, location, contacts, messages, photos, financial, health | Não há qualquer acesso pelo código do OpenTxt. O SDK de anúncios pode inferir localização aproximada a partir do endereço IP da requisição, não por permissão de localização do app (o app não a solicita) | Não, pelo código do OpenTxt; ver seção 8 para o que o SDK de anúncios processa |
 
 ---
 
@@ -222,24 +241,30 @@ Os itens da seção 3 não entram no formulário.
 
 ## 6. Respostas recomendadas para o formulário
 
+**A partir da 0.3.0 a resposta à primeira pergunta muda de "Não" para "Sim"**,
+por causa do ID de publicidade processado pelo SDK de anúncios — é uma
+mudança de fato, não de interpretação, diferente da ambiguidade discutida na
+seção 8 (que trata apenas do conteúdo de documentos salvos em provedores de
+nuvem).
+
 | Pergunta do formulário | Resposta recomendada |
 |---|---|
-| O app coleta ou compartilha algum dos tipos de dados de usuário exigidos? | **Não** — recomendação **provavelmente correta**; ver seção 8 |
-| Tipos de dados (localização, informações pessoais, financeiras, saúde, mensagens, fotos e vídeos, **arquivos e documentos**, contatos, atividade no app, atividade na Web, desempenho do app, ID do dispositivo ou outros) | **Nenhum marcado** |
-| Finalidades, coleta opcional ou obrigatória, processamento efêmero | Não se aplica (não há coleta) |
-| Os dados coletados são criptografados em trânsito? | Não se aplica |
-| O usuário pode solicitar a exclusão dos dados? | Não se aplica |
+| O app coleta ou compartilha algum dos tipos de dados de usuário exigidos? | **Sim** |
+| Tipos de dados — marcar | **Device or other IDs** (ID de publicidade) |
+| Tipos de dados — não marcar | Localização, informações pessoais, financeiras, saúde, mensagens, fotos e vídeos, contatos, atividade no app, atividade na Web, desempenho do app. **Files and docs** continua **não** marcado — ver seção 8 para a ambiguidade específica desse tipo |
+| Finalidade do ID de publicidade | **Advertising or marketing** |
+| Coleta opcional ou obrigatória | Obrigatória para exibir anúncios; não há opção de usar o app com anúncios sem o SDK processar o ID |
+| Os dados são processados de forma efêmera? | Não — a retenção é decidida pelo Google, não pelo OpenTxt |
+| O dado é criptografado em trânsito? | **Sim** — o SDK do Google Mobile Ads usa HTTPS |
+| O usuário pode solicitar a exclusão dos dados? | Não há um fluxo de exclusão do OpenTxt, porque o dado nunca chega ao desenvolvedor; o controle do usuário é o nativo do Android (seção 6 da política: redefinir ou desativar a personalização do ID de publicidade nas configurações) |
 | URL da política de privacidade | `https://lucasmm96.github.io/opentxt/privacy/` |
 
-A resposta "Não" à primeira pergunta é uma **recomendação qualificada**, e não
-uma certeza: é a leitura sustentada pela definição principal de coleta, pela
-ausência de qualquer capacidade de rede no aplicativo e pela coerência com a
-política publicada — mas a orientação oficial sobre armazenamento em nuvem não
-resolve este caso de forma inequívoca (**seção 8**). Enquanto não houver
-esclarecimento do Google Play, é esta a resposta a preencher.
-
-Consequência prática: com "Não" na primeira pergunta, a ficha pública exibirá
-**"Nenhum dado coletado"** e **"Nenhum dado compartilhado"**.
+Consequência prática: a ficha pública deixa de exibir "Nenhum dado coletado" e
+passa a mostrar que o app coleta um ID de dispositivo e o compartilha com
+terceiros, com a finalidade de publicidade — o selo correspondente ao uso de
+um SDK de anúncios padrão. Isso é coerente com a declaração de "Contém
+anúncios: Sim" em `other-declarations.md` e precisa estar refletido também na
+política de privacidade publicada.
 
 ### Se a leitura estrita prevalecer (plano B)
 
@@ -314,12 +339,17 @@ rede no aplicativo e pela coerência com a política já publicada.
 
 ## 9. Coerência com a política publicada
 
-A política diz, na seção 6, que o aplicativo não envia dados a servidores do
-desenvolvedor nem a ferramentas de análise, publicidade ou rastreamento, e que,
-ao salvar em um provedor externo escolhido pelo usuário, o conteúdo gravado é
-entregue ao provedor responsável por aquele arquivo. É exatamente o que esta
-análise conclui. **Qualquer resposta diferente de "Não coleta / Não compartilha"
-exigiria revisar a política antes.**
+A política, na seção 6, descreve agora a publicidade do Google AdMob e o que
+ela processa (ID de publicidade, dados gerais do aparelho, localização
+aproximada por IP), ao lado da afirmação de que o aplicativo não envia dados a
+servidores próprios por iniciativa própria, e de que, ao salvar em um provedor
+externo escolhido pelo usuário, o conteúdo gravado é entregue ao provedor
+responsável por aquele arquivo. A resposta **"Sim"** desta seção — limitada ao
+ID de publicidade — é coerente com essa descrição: declarar a coleta feita pelo
+SDK de anúncios no formulário não contradiz a política, desde que a política
+mencione essa coleta, como passou a mencionar nesta revisão. **Qualquer
+declaração de anúncios no formulário sem a política citar o parceiro de
+publicidade seria a inconsistência a evitar.**
 
 ---
 

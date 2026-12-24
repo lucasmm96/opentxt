@@ -51,6 +51,11 @@ Play Store: [OpenTxt](https://play.google.com/store/apps/details?id=io.github.lu
 - Seletor dentro do app: Português (Brasil), Español, English ou seguir o sistema, independente do idioma do aparelho
 - Datas relativas e demais formatações de locale seguem a mesma escolha, não a do aparelho
 
+**Anúncios**
+- Veiculados pelo Google AdMob — ver a política de privacidade para o que isso implica
+- Um anúncio em tela cheia ao abrir o app, pulado na primeiríssima abertura e fechável na hora a partir da segunda
+- Um banner discreto no rodapé, ausente apenas no tour de primeiro uso e na tela de privacidade
+
 ### Layout do projeto
 
 ```
@@ -318,6 +323,11 @@ Play Store: [OpenTxt](https://play.google.com/store/apps/details?id=io.github.lu
 - Picker inside the app: Portuguese (Brazil), Español, English or follow the system, independent of the device language
 - Relative dates and the other locale formatting follow that same choice, not the device's
 
+**Ads**
+- Served by Google AdMob — see the privacy policy for what that involves
+- A full-screen ad when the app opens, skipped on the very first launch and closable right away from the second one on
+- A small banner at the bottom, absent only from the first-run tour and the privacy screen
+
 ### Project layout
 
 ```
@@ -583,6 +593,11 @@ Play Store: [OpenTxt](https://play.google.com/store/apps/details?id=io.github.lu
 **Idioma**
 - Selector dentro de la app: Português (Brasil), Español, English o seguir el sistema, independiente del idioma del dispositivo
 - Las fechas relativas y los demás formatos de locale siguen esa misma elección, no la del dispositivo
+
+**Anuncios**
+- Servidos por Google AdMob — véase la política de privacidad para lo que eso implica
+- Un anuncio a pantalla completa al abrir la app, que se omite en la primerísima apertura y se puede cerrar de inmediato a partir de la segunda
+- Un banner discreto en la parte inferior, ausente solo en el tutorial de primer uso y en la pantalla de privacidad
 
 ### Estructura del proyecto
 

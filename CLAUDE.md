@@ -153,6 +153,34 @@ above 100 000 characters is deliberately dropped there because `Bundle` is cappe
 near 1 MB and exceeding it crashes on the save side. See README.md for the full
 limitation and the intended cache-file fix.
 
+### Ads
+
+The app has a custom `Application` class, `OpentxtApplication`, solely to call
+`MobileAds.initialize()` and start `ads/AppOpenAdManager` once per process —
+there was no `Application` subclass before this. `AppOpenAdManager` listens to
+`ProcessLifecycleOwner`, not `MainActivity`'s own lifecycle, because
+`ProcessLifecycleOwner.onStart` fires once per background-to-foreground
+transition and *not* on Activity recreation (rotation, theme or language
+change) — hooking it to the Activity would reshow the ad on every
+configuration change. Whether the App Open ad is skipped is tracked by
+`AdsRepository` (`has_opened_before` in the shared DataStore, same pattern as
+`OnboardingRepository`), not by any in-memory flag, so it survives process
+death. The banner is mounted once, in `ui/OpentxtApp.kt`, below the screen
+`when` — not inside individual screens — and is hidden only for
+`Screen.Tutorial` and `Screen.Privacy`.
+
+Ad unit and app IDs differ per `buildType` in `app/build.gradle.kts`: `debug`
+always uses Google's published test IDs, so a clone with no AdMob account
+still builds and shows test creatives; `release` has placeholders
+(`REPLACE_WITH_REAL_...`) that must be swapped for the real AdMob IDs before
+producing a production AAB — see `docs/play-store/checklist.md`.
+
+The app now declares `INTERNET` and `ACCESS_NETWORK_STATE`, and
+`play-services-ads` merges the signature-level `AD_ID` permission
+automatically. Editing itself stays fully offline; the only network use is
+requesting and showing ads, and the editor must keep working the same with no
+connection at all.
+
 ## Localization
 
 `res/values/` is **English** and is the base; `-pt` and `-es` override it. Add

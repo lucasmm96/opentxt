@@ -7,8 +7,8 @@
 OpenTxt is a simple text editor for Android, focused on:
 
 - **Editing files in place** — without importing, copying or duplicating.
-- **Working offline** — no internet permission, no network.
-- **Respecting privacy** — no accounts, no telemetry, no ads.
+- **Working offline for editing** — the network is only used to request and show ads.
+- **Respecting privacy** — no accounts, no telemetry; ads are served by Google AdMob.
 - **Being lightweight** — minimal dependencies, UI in Jetpack Compose + Material 3.
 
 ## Problem it solves

@@ -40,6 +40,28 @@ Trechos citados literalmente:
 
 ---
 
+## Anúncios (adicionado em 24/12/2026, para a 0.3.0)
+
+**Declarar anúncios no app**
+<https://support.google.com/googleplay/android-developer/answer/9857753>
+Consultada em 24/12/2026.
+
+**Como o AdMob/Google Mobile Ads SDK trata a Segurança dos dados**
+<https://support.google.com/admob/answer/9681435>
+Consultada em 24/12/2026. É a referência usada para declarar o ID de
+publicidade (Advertising ID) como coletado e compartilhado com o Google, com
+finalidade de publicidade, em `data-safety.md`.
+
+**Política de ID de publicidade da Play**
+<https://support.google.com/googleplay/android-developer/answer/13316080>
+Consultada em 24/12/2026. Rege a permissão `AD_ID` mesclada automaticamente
+pelo `play-services-ads` e a declaração correspondente no Play Console.
+
+**Decisão registrada:** a distribuição deste app passa a **excluir o EEE, o
+Reino Unido e a Suíça**, para não implementar agora o consentimento GDPR
+(Google UMP) exigido antes de carregar anúncios nessas regiões. Revisar esta
+nota se a distribuição for ampliada no futuro.
+
 ## Público-alvo
 
 **Público-alvo e conteúdo**
