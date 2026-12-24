@@ -32,8 +32,7 @@ captures/
 # Signing material — keys and their passwords must never be committed
 *.jks
 *.keystore
-keystore.properties
-keystore.base64
+keystore.*
 
 # Profiling
 *.hprof
@@ -41,5 +40,5 @@ keystore.base64
 # OS
 .DS_Store
 Thumbs.db
-keystore.base64
 .gitignore
+.vscode
