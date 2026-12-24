@@ -24,6 +24,10 @@ data class AppVersionEntry(
  */
 val APP_VERSION_HISTORY: List<AppVersionEntry> = listOf(
     AppVersionEntry(
+        versionName = "0.2.0",
+        highlightsRes = R.array.changelog_0_2_0,
+    ),
+    AppVersionEntry(
         versionName = "0.1.0",
         highlightsRes = R.array.changelog_0_1_0,
     ),

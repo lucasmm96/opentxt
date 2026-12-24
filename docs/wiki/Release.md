@@ -31,9 +31,9 @@ os campos da Play Console:
 
 ## Precisão do versionName
 
-- Atualmente `versionName = "0.1.0"`.
+- Atualmente `versionName = "0.2.0"`.
 - Decisão de produto: manter até momento de mudança de estratégia.
-- `versionCode = 1` deve sempre incrementar.
+- `versionCode = 2` deve sempre incrementar.
 
 ## Requisitos gráficos da Play Console
 
