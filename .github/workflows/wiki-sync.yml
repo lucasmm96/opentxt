@@ -28,13 +28,19 @@ jobs:
         run: |
           set -e
 
-          # Only sync on push events if docs/wiki/ actually changed in this push
-          if [[ "${{ github.event_name }}" == "push" ]]; then
-            if ! git diff --name-only HEAD^ HEAD | grep -q '^docs/wiki/'; then
-              echo "No changes in docs/wiki/ in this push; skipping"
-              exit 0
-            fi
-          fi
+          # There is deliberately no "did docs/wiki/ change?" guard here.
+          #
+          # There used to be one, comparing HEAD^ against HEAD. That is only the
+          # last commit of the push, not the push itself: a push carrying several
+          # commits whose final one touched something else would skip the sync
+          # entirely — and skip it successfully, printing "skipping" and exiting
+          # 0, so nothing anywhere reported a failure. The wiki simply stopped
+          # receiving updates, which is exactly the kind of silence that takes
+          # months to notice.
+          #
+          # The `paths:` filter at the top of this file already does this job,
+          # and does it over the whole push. Doing it twice is how the bug got
+          # here; the filter is the guard.
 
           # Require WIKI_PAT for authentication
           if [[ -z "${WIKI_PAT}" ]]; then
