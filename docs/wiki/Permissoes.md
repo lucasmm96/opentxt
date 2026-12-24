@@ -1,3 +1,5 @@
+[[Português|Permissoes]] · [[English|en-Permissoes]] · [[Español|es-Permissoes]]
+
 # Permissões e Acesso aos Arquivos
 
 ## Permissões declaradas no manifesto

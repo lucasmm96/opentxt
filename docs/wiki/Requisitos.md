@@ -1,3 +1,5 @@
+[[Português|Requisitos]] · [[English|en-Requisitos]] · [[Español|es-Requisitos]]
+
 # Requisitos e Compatibilidade
 
 ## Versão mínima do Android

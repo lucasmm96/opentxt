@@ -1,3 +1,5 @@
+[[Português|LimitesConhecidas]] · [[English|en-LimitesConhecidas]] · [[Español|es-LimitesConhecidas]]
+
 # Limitações Conhecidas
 
 Estas são limitações reais e documentadas do app, com base no código:

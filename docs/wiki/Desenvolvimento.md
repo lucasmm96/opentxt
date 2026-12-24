@@ -1,3 +1,5 @@
+[[Português|Desenvolvimento]] · [[English|en-Desenvolvimento]] · [[Español|es-Desenvolvimento]]
+
 # Configuração do Ambiente de Desenvolvimento
 
 ## Pré-requisitos
@@ -62,10 +64,10 @@ sdkmanager --install "platform-tools" "platforms;android-37.2" "build-tools;36.0
 # Debug APK
 ./gradlew assembleDebug
 
-# Release AAB (assinado se keystore.properties existir, senão assinado)
+# Release APK (assinado só se keystore.properties existir; senão, não-assinado)
 ./gradlew assembleRelease
 
-# Release signed bundle
+# Release AAB (mesma regra de assinatura)
 ./gradlew bundleRelease
 
 # Lint
@@ -85,7 +87,7 @@ sdkmanager --install "platform-tools" "platforms;android-37.2" "build-tools;36.0
 - **`res/mipmap-anydpi-v26/`** deve manter o qualificador `-v26` (lint `ObsoleteSdkInt` is scoped to that folder).
 - **`applicationId`** = `io.github.lucasmm96.opentxt` (app shipment ID)
 - **`namespace`** = `com.opentxt.app` (nomeia o R class e pacotes gerados — são intencionalmente diferentes)
-- **Release signing**: `keystore.properties` (root, git-ignored) é carregado defensivamente. Sem ele, `bundleRelease` produz um AAB **assinado** se existir, **não-assinado** caso contrário.
+- **Release signing**: `keystore.properties` (root, git-ignored) é carregado defensivamente. Sem ele, `assembleRelease` e `bundleRelease` produzem artefatos **não-assinados** em vez de falhar. Ver `keystore.properties.example`.
 
 ## Estrutura de pastas
 
@@ -94,26 +96,47 @@ app/src/main/java/com/opentxt/app/
 ├── MainActivity.kt
 ├── data/
 │   ├── AppDataStore.kt
+│   ├── LanguageRepository.kt
+│   ├── OnboardingRepository.kt
 │   ├── RecentFilesRepository.kt
 │   └── ThemeRepository.kt
 ├── model/
+│   ├── AppLanguage.kt
 │   ├── RecentFile.kt
 │   └── ThemeMode.kt
 └── ui/
-    ├── EditorScreen.kt
-    ├── EditorViewModel.kt
     ├── DocumentCodec.kt
     ├── DocumentWriter.kt
+    ├── EditorScreen.kt
+    ├── EditorViewModel.kt
     ├── IncomingFile.kt
+    ├── OpentxtApp.kt
     ├── PersistableDocumentContracts.kt
+    ├── RecentFileRow.kt
     ├── RecentFilesDrawer.kt
+    ├── Screen.kt
     ├── SearchReplace.kt
     ├── SearchReplaceSheet.kt
+    ├── changelog/
+    │   ├── ChangelogData.kt
+    │   └── ChangelogScreen.kt
+    ├── privacy/
+    │   └── PrivacyScreen.kt
+    ├── settings/
+    │   └── SettingsScreen.kt
+    ├── start/
+    │   └── StartScreen.kt
+    ├── tutorial/
+    │   ├── TutorialData.kt
+    │   └── TutorialScreen.kt
     └── theme/
         ├── Color.kt
         ├── Theme.kt
         └── Type.kt
 ```
+
+`MainActivity` monta `OpentxtApp` (`ui/OpentxtApp.kt`), que mantém a pilha de
+`Screen` (`ui/Screen.kt`) — não há biblioteca de navegação.
 
 Testes:
 
@@ -127,8 +150,9 @@ app/src/test/java/com/opentxt/app/ui/
 ## Teste manual no emulador
 
 Os testes automatizados cobrem apenas a lógica pura (ver [Testes](Testes)). Para
-verificar o app em execução — fluxos de SAF, codificações legadas, tema,
-undo/redo — é preciso um dispositivo ou emulador.
+verificar o app em execução — navegação entre telas, tutorial de primeira
+execução, fluxos de SAF, codificações legadas, tema, troca de idioma, undo/redo
+— é preciso um dispositivo ou emulador.
 
 O emulador pode rodar na mesma máquina de build ou em outra, sem toolchain
 nenhuma instalada: o APK gerado por `assembleDebug` é instalado via `adb`. O
@@ -140,5 +164,6 @@ screenshots e logcat está em
 
 Branch principal: `main`. Não usar commits diretamente na main sem revisão (PR).
 
-> Não há CI configurada (não existe `.github/workflows/` além do que será criado).
-> Build e lint locais são a validação principal.
+> A única automação no CI é `.github/workflows/wiki-sync.yml`, que espelha
+> `docs/wiki/` na GitHub Wiki a cada push na `main`. **Não** há CI de build,
+> lint ou testes: build e lint locais são a validação principal.

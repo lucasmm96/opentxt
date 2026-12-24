@@ -1,3 +1,5 @@
+[[Português|Internacionalizacao]] · [[English|en-Internacionalizacao]] · [[Español|es-Internacionalizacao]]
+
 # Internacionalização e Idiomas Disponíveis
 
 ## Base e overrides
@@ -14,53 +16,112 @@ O app usa strings em três localidades:
 > as strings que têm tradução. As strings não traduzidas ficam com o valor da
 > base (English).
 
+Cada pasta de localidade contém quatro arquivos traduzíveis, e os quatro andam
+juntos:
+
+| Arquivo | Conteúdo |
+|---|---|
+| `strings.xml` | Interface (telas, botões, diálogos, mensagens, plurais) |
+| `tutorial.xml` | Texto do tutorial de primeiro uso |
+| `privacy.xml` | Política de privacidade lida dentro do app |
+| `changelog.xml` | Notas de versão (um `string-array` por versão) |
+
+> `res/values/` tem ainda `colors.xml` e `themes.xml`, que não são traduzíveis.
+
+## Escolha do idioma dentro do app
+
+O idioma da interface é escolhido **dentro do app** e é **independente do idioma
+do aparelho**. Quem define isso é o enum `AppLanguage`
+(`model/AppLanguage.kt`):
+
+| Opção | `storageValue` | `languageTag` | Pasta de recursos |
+|---|---|---|---|
+| Seguir o sistema | `system` | (nenhum) | a do aparelho |
+| Português (Brasil) | `pt-BR` | `pt-BR` | `values-pt` |
+| Español | `es` | `es` | `values-es` |
+| English | `en` | `en` | `values` (base) |
+
+- `SYSTEM` não carrega tag: significa "o que o aparelho estiver usando".
+- Um `storageValue` desconhecido cai para `SYSTEM`
+  (`AppLanguage.fromStorage`), então renomear um valor sem migração devolve o app
+  ao comportamento de sistema em vez de quebrar.
+- Os nomes dos idiomas ficam sempre escritos no próprio idioma, em todos os
+  locales: quem escolheu o errado ainda precisa reconhecer o caminho de volta.
+
+### Onde a escolha é guardada
+
+Em `SharedPreferences` (`data/LanguageRepository.kt`, arquivo `language`, chave
+`app_language`) — e **não** no DataStore compartilhado. O motivo é o momento da
+leitura: a escolha precisa ser lida de forma **síncrona** em
+`attachBaseContext`, antes de os recursos da Activity existirem e antes de
+qualquer `Flow` do DataStore poder emitir. Veja
+[Preferências](Preferencias) para a regra completa de armazenamento.
+
+### Como a escolha é aplicada
+
+`MainActivity.attachBaseContext` (`MainActivity.kt`) roda antes de `setContent`,
+e é ali que o locale entra:
+
+1. Lê a escolha com `LanguageRepository(newBase).current()`.
+2. Converte `languageTag` em `Locale` (`Locale.forLanguageTag`). Para `SYSTEM`,
+   usa `Resources.getSystem().configuration.locales[0]` — os recursos crus da
+   plataforma, que continuam reportando o locale do aparelho mesmo depois de uma
+   execução anterior ter mudado o default do processo.
+3. Chama `Locale.setDefault(locale)`, para que datas relativas e qualquer outra
+   formatação de locale padrão sigam o idioma do app, e não o do aparelho.
+4. Monta um `Configuration` com `setLocale` e o entrega via
+   `createConfigurationContext`.
+
+> Isso não pode ser feito no Compose: quando `setContent` roda, os recursos da
+> Activity já foram construídos, e **toda** string do app — inclusive a política
+> de privacidade e as notas de versão — resolve contra eles. Por isso o idioma
+> não depende do locale do dispositivo nem de nenhuma configuração de sistema.
+
+### Por que trocar o idioma recria a Activity
+
+`SettingsScreen` chama `viewModel.setAppLanguage(...)` e, em seguida,
+`Activity.recreate()`. Como o locale é aplicado em `attachBaseContext`, a
+recriação é o único caminho que faz o novo idioma aparecer: a Activity é
+reconstruída, `attachBaseContext` roda de novo e agora lê o valor recém-gravado.
+
+> A gravação usa `apply()`, que atualiza o mapa em memória na hora, então a
+> releitura durante a recriação sempre enxerga o valor novo.
+
 ## Plurals
 
 Os plurais usam a sintaxe Android `<plurals>` com atributos `quantity`.
-Atenção: **Português e Espanhol exigem a quantidade `many`** ao lado de `one`/`other`.
+**Português e Espanhol exigem a quantidade `many`** ao lado de `one`/`other`, e
+os quatro plurais do app já a têm nos dois locales:
 
-> A ferramenta `lint` avisa quando um locale traduzido omite `many`. Os plurais
-> atuais em português e espanhol têm `one` e `other`, mas **estão faltando
-> `many`** em alguns locais — isso pode ser sinalizado pelo lint. Isso é um
-> comportamento atual do app, documentado aqui como observação.
+| Plural | Onde aparece |
+|---|---|
+| `search_matches` | Contador de ocorrências da busca |
+| `status_words` | Contador de palavras na barra de status |
+| `status_chars` | Contador de caracteres na barra de status |
+| `status_lines` | Contador de linhas na barra de status |
 
-## Como as traduções funcionam
+> A ferramenta `lint` avisa quando um locale traduzido omite `many`. O inglês
+> (base) usa apenas `one`/`other`, que é o correto para a língua.
 
-- O Compose usa `LocalResources.current` para acessar strings — isso invalida
-  em mudança de configuração (idioma, tema).
-- `LocalContext.getString()` **não invalida** em mudança de idioma (usa o
-  contexto da Activity atual) e o lint falha (`abortOnError = true`) se usado
-  dentro de composables. O código segue a regra de preferir `LocalResources.current`.
+## Acesso às strings no Compose
 
-## Idiomas suportados pelo app
+- O Compose usa `LocalResources.current` para acessar strings — só ele invalida
+  em mudança de configuração, porque é recomposto quando o locale muda.
+- `LocalContext.getString()` **não invalida** em mudança de configuração (usa o
+  contexto da Activity atual), e o lint falha o build (`abortOnError = true`) se
+  for usado dentro de composables.
 
-| Idioma | Código | Arquivo |
-|---|---|---|
-| Português (Brasil) | pt-BR | `res/values-pt/strings.xml` |
-| Inglês (EUA) | en-US | `res/values/` (base) |
-| Espanhol (ES) | es-ES | `res/values-es/strings.xml` |
-
-## Strings traduzidas principais
-
-As strings que têm versão em português e espanhol:
-
-| String | pt-BR | en-US | es-ES |
-|---|---|---|---|
-| TopAppBar actions | Sim | Base | Sim |
-| Theme picker | Sim | Base | Sim |
-| Recents drawer | Sim | Base | Sim |
-| Search/replace UI | Sim | Base | Sim |
-| Editor placeholder | Sim | Base | Sim |
-| Status counters | Sim | Base | Sim |
-| Unsaved changes dialog | Sim | Base | Sim |
-| Error messages | Sim | Base | Sim |
-| Feedback/feedback | Sim | Base | Sim |
-
-> Todas as demais strings (IDs de recurso que não têm versão em pt/es) caem
-> de volta para a versão em inglês (`res/values/`).
+> Exemplo no código: `EditorScreen` guarda `val resources = LocalResources.current`
+> e monta as mensagens a partir dele, justamente para que uma troca de idioma se
+> reflita nas mensagens.
 
 ## Convenção de nomenclatura
 
-- Chaves de string são **iguais em todos os três arquivos** (mesmo nome de recurso).
-- Apenas o valor textual muda.
-- Novas strings devem ser adicionadas aos três arquivos simultaneamente.
+- As chaves de string são **iguais nos três arquivos** — os três `strings.xml`
+  têm exatamente o mesmo conjunto de recursos, e o mesmo vale para `tutorial.xml`,
+  `privacy.xml` e `changelog.xml`.
+- Apenas o valor textual muda. Alguns valores são deliberadamente iguais nos três
+  locales: o nome do app e os nomes dos próprios idiomas.
+- Novas strings devem ser adicionadas aos três locales simultaneamente — e, nos
+  casos de tutorial, privacidade e notas de versão, ao arquivo correspondente nos
+  três locales, não só ao `strings.xml`.

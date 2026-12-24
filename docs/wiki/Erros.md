@@ -1,3 +1,5 @@
+[[Português|Erros]] · [[English|en-Erros]] · [[Español|es-Erros]]
+
 # Tratamento de Erros e Situações Excepcionais
 
 ## Eventos de UI
@@ -29,9 +31,11 @@ O arquivo não é removido dos recentes.
 
 Mensagem: `Could not save the file.` (`error_save_failed`).
 
-O `DocumentWriter` confirma o conteúdo lendo de volta. Se a confirmação falhar
-(e a leitura de volta falhou ou retornou bytes diferentes), o evento é
-`UiEvent.SaveFailed`.
+O `DocumentWriter` confirma o conteúdo lendo de volta. Se a leitura de volta
+retornar bytes **diferentes** do que foi escrito, o evento é `UiEvent.SaveFailed`.
+Se a própria leitura de volta falhar (provedor recusa ou stream quebra), a escrita
+é considerada bem-sucedida: ela já aconteceu, e reportar falha ali seria pior do
+que não confirmar.
 
 Na resposta a `SaveFailed`, o app sugere "Save as" — a escrita pode ter
 esgotado espaço mesmo (o arquivo pode estar truncado), e "Save as" é a única

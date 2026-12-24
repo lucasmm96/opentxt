@@ -1,3 +1,5 @@
+[[Português|LimitesEscrita]] · [[English|en-LimitesEscrita]] · [[Español|es-LimitesEscrita]]
+
 # Limitações de Leitura e Escrita
 
 ## Leitura

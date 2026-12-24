@@ -1,3 +1,5 @@
+[[Português|Armazenamento]] · [[English|en-Armazenamento]] · [[Español|es-Armazenamento]]
+
 # Armazenamento Local e Comportamento dos Provedores de Documentos
 
 ## Arquitetura de armazenamento
@@ -54,8 +56,9 @@ O app funciona com:
 
 O app **não funciona** com provedores que:
 - Não suportem `FLAG_GRANT_PERSISTABLE_URI_PERMISSION` (recents falham).
-- Não reportem tamanho de arquivo (o app continua, mas pode tentar ler mais
-  que o limite e falhar).
+- Não reportem tamanho de arquivo (o app continua; o limite passa a ser
+  aplicado durante a leitura do stream, e um arquivo grande demais é recusado
+  com a mesma mensagem).
 - Que rejeitem `MIMETYPE text/*` (mas aceitam outros tipos via intent genérico).
 
 ### Fluxo de confirmação de escrita
@@ -89,9 +92,12 @@ android:allowBackup="false"
 Isso impede que o Android inclua os dados do app (preferências, etc.) em
 backups do Google Drive/PC quando o usuário troca de aparelho ou reinstala.
 
-> As únicas informações guardadas são a preferência de tema e a lista de
-> recentes (ambas removíveis). O conteúdo dos documentos **nunca** é copiado
-> para dentro do app, então não há o que fazer backup.
+> As informações guardadas são poucas e todas locais: a preferência de tema, a
+> lista de recentes e o registro de que o tour de primeiro uso já foi visto
+> (no DataStore), mais o idioma escolhido para a interface (em
+> `SharedPreferences` — ver [Preferencias](Preferencias)). O conteúdo dos
+> documentos **nunca** é copiado para dentro do app, então não há o que fazer
+> backup.
 
 ## Transferência entre dispositivos
 
@@ -99,7 +105,8 @@ Não há suporte. Quando o usuário troca de aparelho:
 
 1. Desinstalar o app remove todas as permissões e dados locais.
 2. Reinstalar e abrir um arquivo novo via seletor.
-3. A lista de recentes e preferência de tema **não são restauradas**.
+3. A lista de recentes, a preferência de tema, o idioma escolhido e o registro do
+   tour **não são restaurados**.
 
 ## Dicas para desenvolvedores de provedores
 

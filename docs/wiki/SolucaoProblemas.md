@@ -1,3 +1,5 @@
+[[Português|SolucaoProblemas]] · [[English|en-SolucaoProblemas]] · [[Español|es-SolucaoProblemas]]
+
 # Solução de Problemas Comuns
 
 ## Arquivo não abre: "Could not open the file."
@@ -6,7 +8,9 @@
 
 1. **Arquivo não existe mais** (deletado pelo usuário ou outro app).
 2. **Permissão expirada** (recent file com grant que morreu).
-3. **Arquivo maior que 5 MiB** (recusado automaticamente).
+3. **Arquivo maior que 5 MiB** (recusado automaticamente, mas com a mensagem
+   própria `The file is too large to open. The limit is 5 MB.` — ver
+   [Limites de Tamanho](LimitesTamanho)).
 4. **Provedor não suporta openInputStream** (erro ao ler).
 
 ### Soluções

@@ -1,3 +1,5 @@
+[[Português|Home]] · [[English|en-Home]] · [[Español|es-Home]]
+
 # Home
 
 Bem-vindo à Wiki do OpenTxt.
@@ -42,6 +44,14 @@ automaticamente para esta Wiki do GitHub sempre que há alterações em
 | Release | [Processo de release e publicação](Release) |
 | Limitações conhecidas | [Limitações conhecidas](LimitesConhecidas) |
 | Solução de problemas | [Solução de problemas comuns](SolucaoProblemas) |
+| Site | [Site do projeto no GitHub Pages](Site) |
+
+## Idiomas
+
+Esta documentação existe em português, inglês e espanhol. Cada página tem o
+seletor de idioma na primeira linha, e as páginas traduzidas levam um prefixo no
+nome: `en-` para inglês, `es` para espanhol. O índice de cada idioma está na
+respectiva página inicial — [English](en-Home) · [Español](es-Home).
 
 ## Como ler esta Wiki
 

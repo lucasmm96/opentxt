@@ -1,3 +1,5 @@
+[[Português|FluxosArquivos]] · [[English|en-FluxosArquivos]] · [[Español|es-FluxosArquivos]]
+
 # Fluxos de Criação e Salvamento de Arquivos
 
 ## Visão geral dos fluxos

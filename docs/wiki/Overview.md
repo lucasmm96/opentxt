@@ -1,3 +1,5 @@
+[[Português|Overview]] · [[English|en-Overview]] · [[Español|es-Overview]]
+
 # Visão Geral e Objetivos
 
 ## O que é o OpenTxt
@@ -33,4 +35,19 @@ notas, código, configurações, Markdown, CSV, logs, scripts.
 
 ## Estado do projeto
 
-Versão atual: `0.1.0` (`versionCode` 1). O app está em desenvolvimento ativo.
+Versão atual: `0.2.0` (`versionCode` 2), em desenvolvimento ativo.
+
+A versão 0.2.0 organizou o app em telas: tela inicial com novo documento, abrir
+arquivo e arquivos recentes; tela de configurações; seletor de idioma
+(português, espanhol e inglês, independente do idioma do aparelho); tutorial de
+primeiro uso; e histórico de versões e política de privacidade dentro do app. O
+histórico de versões fica em `res/values*/changelog.xml` e é exibido em
+**Configurações → Novidades**.
+
+O app está publicado na Google Play
+(`io.github.lucasmm96.opentxt`), na versão **0.1.0**. A 0.2.0 já está no
+repositório e tem a ficha preparada em `docs/play-store/`, mas ainda não foi
+enviada à loja — ver [Processo de release e publicação](Release).
+
+> A ficha da loja é independente do código: o que está publicado é a versão que
+> passou pelo Play Console, não necessariamente a que está em `main`.

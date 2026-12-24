@@ -1,3 +1,5 @@
+[[Português|Documentos]] · [[English|en-Documentos]] · [[Español|es-Documentos]]
+
 # Criação, Abertura, Edição e Salvamento de Documentos
 
 ## Conceito: o URI do documento é a fonte da verdade

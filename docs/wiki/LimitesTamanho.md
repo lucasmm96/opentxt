@@ -1,3 +1,5 @@
+[[Português|LimitesTamanho]] · [[English|en-LimitesTamanho]] · [[Español|es-LimitesTamanho]]
+
 # Limites de Tamanho de Arquivo
 
 ## Limite de leitura: 5 MiB

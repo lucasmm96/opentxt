@@ -1,3 +1,5 @@
+[[Português|Codificacoes]] · [[English|en-Codificacoes]] · [[Español|es-Codificacoes]]
+
 # Codificações de Texto e Regras de Identificação
 
 ## Codificações suportadas
@@ -21,10 +23,12 @@ O app identifica e manipula as seguintes codificações:
 
 2. **Sem BOM** → O app tenta decodificar em UTF-8 estrito (`decodeStrict`):
    - Se der certo → UTF-8 (com ou sem BOM, dependendo do que tinha).
-   - Se falhar → tenta decodificar com o mapeamento Windows-1252 sobre ISO-8859-1
-     (`decodeLegacy`).
+   - Se falhar → decodifica com o mapeamento Windows-1252 sobre ISO-8859-1
+     (`decodeLegacy`) e o resultado é `DocumentRead.UnknownEncoding`.
 
-3. Se nenhum dos dois der certo → `DocumentRead.UnknownEncoding`.
+3. `decodeLegacy` é total — mapeia todos os 256 valores de byte, sem produzir
+   U+FFFD — então o caminho sem BOM sempre termina em `Supported` (UTF-8) ou em
+   `UnknownEncoding`. Nunca há um terceiro caso.
 
 ## Arquivos legados (Windows-1252, ISO-8859-1)
 
@@ -39,9 +43,11 @@ O app identifica e manipula as seguintes codificações:
 
 ## Salvando com codificação diferente
 
-- **Salvar no lugar** (`save()`): só funciona se a codificação for conhecida (Suportado
-  ou UnknownEncoding onde o app consegue reconstruir o conteúdo original). Se não,
-  o app avisa que é necessário "Save as".
+- **Salvar no lugar** (`save()`): só funciona quando a codificação é conhecida —
+  isto é, `DocumentRead.Supported`, que é o que vira `EditorState.encoding`. Em
+  `UnknownEncoding` o estado guarda `encoding = null`, então `save()` envia a
+  mensagem "This file cannot be overwritten…" e retorna `false`, e o chamador
+  abre o seletor de criação de arquivo.
 - **Salvar como** (`saveAs()`): **sempre** grava o arquivo em UTF-8. O conteúdo
   decodido (mesmo que de uma codificação legacy) é convertido para UTF-8.
 

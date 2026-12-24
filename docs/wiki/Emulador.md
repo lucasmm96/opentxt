@@ -1,10 +1,15 @@
+[[Português|Emulador]] · [[English|en-Emulador]] · [[Español|es-Emulador]]
+
 # Emulador Android para Teste Manual
 
 ## Visão geral
 
 O emulador serve para **teste manual** do OpenTxt: navegação, verificação de
 comportamento e reprodução de bugs que os testes unitários não cobrem (ver
-[Testes](Testes)).
+[Testes](Testes)). O roteiro do que conferir a cada execução — incluindo as
+telas novas (inicial, configurações, tutorial de primeira execução, novidades e
+política de privacidade) — está nessa mesma página; este guia cuida de preparar
+e operar o emulador.
 
 Este guia assume uma máquina **sem toolchain de build** — sem JDK, Gradle,
 `build-tools` ou `platforms`. Nesse cenário, o APK é gerado em outro ambiente
@@ -12,6 +17,11 @@ Este guia assume uma máquina **sem toolchain de build** — sem JDK, Gradle,
 [Desenvolvimento](Desenvolvimento) e [Build](Build)) e chega aqui pronto
 para ser instalado. Nada impede compilar na mesma máquina do emulador: basta
 ter o JDK 21 e o Android SDK descritos em [Desenvolvimento](Desenvolvimento).
+
+> O dev container do projeto **não** provisiona emulador nem system images: o
+> `.devcontainer/setup-android-sdk.sh` instala apenas `platform-tools`,
+> `platforms;android-37.2` e `build-tools;36.0.0`. O AVD descrito aqui é criado
+> fora dele, com o `sdkmanager` da própria máquina.
 
 Os comandos são mostrados em **PowerShell (Windows)**. Em macOS ou Linux, troque
 `$env:LOCALAPPDATA\Android\Sdk` por `$ANDROID_HOME` (ou `~/Android/Sdk`) e use
@@ -65,6 +75,11 @@ $avdmanager = "$sdk\cmdline-tools\latest\bin\avdmanager.bat"
 & $avdmanager create avd -n $avd `
     -k "system-images;android-37.0;google_apis;x86_64" -d pixel_8
 ```
+
+> A imagem do emulador não precisa coincidir com o `compileSdk` do projeto
+> (37.2): o app tem `minSdk` 26 e `targetSdk` 36, então qualquer imagem de API 36
+> ou superior executa a build atual. `system-images;android-37.0;google_apis;x86_64`
+> e o perfil `-d pixel_8` existem no repositório do SDK e bastam.
 
 O nome `OpenTxt_API37` (valor de `$avd`) é apenas uma convenção — só precisa ser
 o mesmo nos demais comandos. `avdmanager list device` mostra os perfis de
@@ -155,6 +170,9 @@ inteira. Consequências práticas:
 
 - O app volta no estado em que foi deixado: mesmo PID, mesmo arquivo aberto, mesmo scroll.
 - Bom para retomar uma sessão de teste; ruim para testar fluxo de primeiro uso.
+- O tutorial de primeira execução é estado como qualquer outro: ele só aparece
+  enquanto a flag `has_seen_tutorial` não estiver gravada, então o quick boot
+  **não** o traz de volta. Para revê-lo, é preciso `pm clear` (ou `-wipe-data`).
 
 ```powershell
 & $adb shell am force-stop $pkg               # app volta do zero
@@ -180,7 +198,8 @@ Aponte `$apk` para o APK gerado pelo ambiente de build (por exemplo,
 | Ver versão instalada | `& $adb shell dumpsys package $pkg` |
 
 `pm clear` apaga os dados sem desinstalar — mais rápido que o ciclo
-uninstall/install quando se quer testar o primeiro uso.
+uninstall/install quando se quer testar o primeiro uso, inclusive para rever o
+tutorial de primeira execução.
 
 Arrastar e soltar também funciona: arraste o `.apk` para dentro da janela do
 emulador e ele instala sozinho, sem terminal.

@@ -1,3 +1,5 @@
+[[Português|CodificacoesLegadas]] · [[English|en-CodificacoesLegadas]] · [[Español|es-CodificacoesLegadas]]
+
 # Arquivos com Codificações Legadas
 
 ## O que são
