@@ -10,8 +10,11 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.opentxt.app.R
+import com.opentxt.app.data.LanguageRepository
+import com.opentxt.app.data.OnboardingRepository
 import com.opentxt.app.data.RecentFilesRepository
 import com.opentxt.app.data.ThemeRepository
+import com.opentxt.app.model.AppLanguage
 import com.opentxt.app.model.RecentFile
 import com.opentxt.app.model.ThemeMode
 import kotlinx.coroutines.Dispatchers
@@ -40,6 +43,17 @@ data class EditorState(
     val charCount: Int = 0,
     val lineCount: Int = 0,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    /**
+     * The language the app's own interface is shown in. Also read synchronously
+     * by `MainActivity.attachBaseContext`; this copy is what the settings screen
+     * ticks.
+     */
+    val appLanguage: AppLanguage = AppLanguage.SYSTEM,
+    /**
+     * Whether the first-run tour has been shown. `null` until the stored value
+     * loads, so the tour is never pushed on the strength of a default.
+     */
+    val hasSeenTutorial: Boolean? = null,
     /**
      * Bumped whenever [text] is replaced wholesale (new, open, restore) rather
      * than typed. The editor watches this to know when to overwrite its own
@@ -93,6 +107,8 @@ class EditorViewModel(
 
     private val themeRepository = ThemeRepository(application)
     private val recentFilesRepository = RecentFilesRepository(application)
+    private val languageRepository = LanguageRepository(application)
+    private val onboardingRepository = OnboardingRepository(application)
 
     /**
      * Kept out of [EditorState] on purpose: it changes independently of the
@@ -123,9 +139,17 @@ class EditorViewModel(
     private var savedText: String = savedStateHandle[KEY_SAVED_TEXT] ?: ""
 
     init {
+        // Read synchronously: the Activity has already applied this choice to
+        // its own resources, so there is nothing to wait for.
+        _state.update { it.copy(appLanguage = languageRepository.current()) }
+
         viewModelScope.launch {
             val stored = themeRepository.themeMode.first()
             _state.update { it.copy(themeMode = stored) }
+        }
+        viewModelScope.launch {
+            val stored = onboardingRepository.hasSeenTutorial.first()
+            _state.update { it.copy(hasSeenTutorial = stored) }
         }
     }
 
@@ -324,6 +348,26 @@ class EditorViewModel(
     fun setThemeMode(mode: ThemeMode) {
         _state.update { it.copy(themeMode = mode) }
         viewModelScope.launch { themeRepository.setThemeMode(mode) }
+    }
+
+    // -------------------------------------------------------------- language
+
+    /**
+     * Records the interface language. The caller is responsible for rebuilding
+     * the Activity, which is what actually applies it.
+     */
+    fun setAppLanguage(language: AppLanguage) {
+        _state.update { it.copy(appLanguage = language) }
+        languageRepository.set(language)
+    }
+
+    // ------------------------------------------------------------- onboarding
+
+    /** Records that the first-run tour has been shown, so it does not return. */
+    fun markTutorialSeen() {
+        if (_state.value.hasSeenTutorial == true) return
+        _state.update { it.copy(hasSeenTutorial = true) }
+        viewModelScope.launch { onboardingRepository.markTutorialSeen() }
     }
 
     // ------------------------------------------------------------- internals

@@ -169,12 +169,18 @@ Portugués, inglés y español.
 
 ## Novidades da versão (What's new)
 
-A Play exige este texto para cada versão enviada. Sugestão para a 1.0.0
-(primeira publicação):
+A Play exige este texto para cada versão enviada. Texto para a 0.2.0:
 
 ```
-Primeira versão.
+- Tela inicial com atalhos para novo documento, abrir arquivo e recentes.
+- Tela de configurações para tema, idioma, tutorial e privacidade.
+- Seletor de idioma: português, espanhol e inglês, independente do aparelho.
+- Tutorial de primeiro uso.
+- Histórico de versões e política de privacidade dentro do app.
+- Barra do editor mais enxuta, com mais espaço para o nome do arquivo.
 ```
+
+Para a primeira publicação (0.1.0), o texto sugerido era `Primeira versão.`
 
 ## Afirmações de privacidade — o que foi deliberadamente evitado
 

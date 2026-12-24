@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Novedades, un string-array por versión. El número de versión está en
+  ui/changelog/ChangelogData.kt y debe coincidir con el `versionName` de
+  app/build.gradle.kts, porque es con él que compara la insignia "versión actual".
+-->
+<resources>
+    <string-array name="changelog_0_2_0">
+        <item>Pantalla inicial con accesos a documento nuevo, abrir archivo y recientes.</item>
+        <item>Pantalla de ajustes para tema, idioma, tutorial, novedades y política de privacidad.</item>
+        <item>Selector de idioma: portugués, español e inglés, independiente del idioma del dispositivo.</item>
+        <item>Tutorial de primer uso, que puedes volver a ver cuando quieras.</item>
+        <item>Novedades y política de privacidad dentro de la app.</item>
+        <item>Barra del editor más ligera, con un solo menú, dejando más espacio para el nombre del archivo.</item>
+        <item>Botón de volver en el cajón de archivos recientes.</item>
+    </string-array>
+    <string-array name="changelog_0_1_0">
+        <item>Editor de texto con contadores de palabras, caracteres y líneas en tiempo real.</item>
+        <item>Buscar y reemplazar, con la opción de distinguir mayúsculas y minúsculas.</item>
+        <item>Deshacer y rehacer, también con Ctrl+Z y Ctrl+Y en teclado físico.</item>
+        <item>Los archivos se abren y se guardan en su sitio, mediante el selector de archivos de Android, sin copias dentro de la app.</item>
+        <item>Una lista de hasta diez archivos recientes, que se reabren con un toque.</item>
+        <item>Tema claro, oscuro o seguir el sistema, con colores dinámicos en Android 12 o superior.</item>
+        <item>Archivos en UTF-8 y codificaciones de texto heredadas.</item>
+        <item>Sin recogida de datos, sin anuncios y sin acceso a internet.</item>
+    </string-array>
+</resources>
