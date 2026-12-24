@@ -72,7 +72,13 @@ Estas son limitaciones reales y documentadas de la app, basadas en el código:
 - **Causa**: los proveedores SAF que no implementan `FLAG_GRANT_PERSISTABLE_URI_PERMISSION` o que no informan tamaño pueden dar problemas.
 - **Efecto**: los recientes pueden fallar; los límites de tamaño pueden no aplicarse antes de la lectura.
 
-## 13. El contador de palabras/líneas en tiempo real tiene un coste
+## 13. Reflejar el texto en el ViewModel cuesta algo por tecla
 
-- **Causa**: `countWords`/`countLines` se ejecutan en cada tecla sobre el `text.toString()` completo.
-- **Efecto**: en documentos de varios megabytes puede haber lag de UI. El código documenta esto como un "coste residual".
+- **Causa**: cada cambio en el `TextFieldState` se convierte en `String` y se envía
+  al ViewModel (`EditorScreen.kt:140`), para que los contadores y el indicador de
+  cambios sin guardar sigan vivos. Las funciones de recuento en sí
+  (`countWords`/`countLines`, `EditorViewModel.kt:478-501`) son de una sola pasada
+  y no reservan memoria — el coste está en el `toString()` del búfer completo, no
+  en el recuento.
+- **Efecto**: en documentos de varios megabytes puede haber lag de UI. El código
+  documenta esto como un "coste residual".

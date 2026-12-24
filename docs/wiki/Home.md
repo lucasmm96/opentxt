@@ -50,7 +50,7 @@ automaticamente para esta Wiki do GitHub sempre que há alterações em
 
 Esta documentação existe em português, inglês e espanhol. Cada página tem o
 seletor de idioma na primeira linha, e as páginas traduzidas levam um prefixo no
-nome: `en-` para inglês, `es` para espanhol. O índice de cada idioma está na
+nome: `en-` para inglês, `es-` para espanhol. O índice de cada idioma está na
 respectiva página inicial — [English](en-Home) · [Español](es-Home).
 
 ## Como ler esta Wiki

@@ -724,7 +724,7 @@ sdkmanager --install "platform-tools" "platforms;android-37.2" "build-tools;36.0
 
 En Codespaces no hace falta instalar nada de eso a mano: el dev container
 aprovisiona el JDK 21 y el SDK automáticamente (ver
-[docs/wiki/Desenvolvimento.md](docs/wiki/Desenvolvimento.md)). Fuera de él,
+[docs/wiki/es-Desenvolvimento.md](docs/wiki/es-Desenvolvimento.md)). Fuera de él,
 define `ANDROID_HOME` (o `sdk.dir` en `local.properties`) y ejecuta:
 
 ```bash

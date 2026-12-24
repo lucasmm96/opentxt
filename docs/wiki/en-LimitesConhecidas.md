@@ -72,7 +72,13 @@ These are real, documented limitations of the app, based on the code:
 - **Cause**: SAF providers that do not implement `FLAG_GRANT_PERSISTABLE_URI_PERMISSION` or do not report size may have problems.
 - **Effect**: recents may fail; size limits may not be enforced before reading.
 
-## 13. The real-time word/line counter has a cost
+## 13. Mirroring the text into the ViewModel costs something per keystroke
 
-- **Cause**: `countWords`/`countLines` run on every keystroke over the whole `text.toString()`.
-- **Effect**: in multi-megabyte documents there may be UI lag. The code documents this as a "residual cost".
+- **Cause**: every change to the `TextFieldState` is converted to a `String` and
+  sent to the ViewModel (`EditorScreen.kt:140`), so that the counters and the
+  dirty flag stay live. The counting functions themselves
+  (`countWords`/`countLines`, `EditorViewModel.kt:478-501`) are single-pass and
+  allocation-free — the cost is the `toString()` of the whole buffer, not the
+  counting.
+- **Effect**: in multi-megabyte documents there may be UI lag. The code documents
+  this as a "residual cost".

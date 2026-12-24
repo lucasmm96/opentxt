@@ -16,8 +16,9 @@ tail do conteúdo anterior.
 
 ## Abertura de um documento
 
-1. O usuário escolhe **Abrir** (ou toca em um arquivo recente, ou recebe um
-   arquivo de outra app).
+1. O usuário escolhe **Abrir** — o botão "Abrir arquivo" da tela inicial, o item
+   "Abrir" do menu do editor, um arquivo recente (na tela inicial ou na gaveta do
+   editor) — ou recebe um arquivo de outra app.
 2. `openDocument(uri)` é chamado.
 3. O app pega a permissão persistente do URI (se disponível).
 4. O app consulta os metadados do arquivo (`DISPLAY_NAME`, `SIZE`) via

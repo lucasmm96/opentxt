@@ -49,7 +49,7 @@
     <li>O aplicativo não possui acesso à internet.</li>
     <li>Não há anúncios, análise de uso, relatório de falhas ou rastreamento.</li>
     <li>Seus documentos permanecem onde você os guardou: o aplicativo não faz cópias deles.</li>
-    <li>O aplicativo guarda localmente apenas sua preferência de tema e uma lista de até dez arquivos recentes, com o nome de cada arquivo.</li>
+    <li>O aplicativo guarda localmente apenas sua preferência de tema, seu idioma, uma lista de até dez arquivos recentes com o nome de cada arquivo, e se o tutorial de primeiro uso já foi exibido.</li>
   </ul>
 </div>
 
@@ -124,11 +124,19 @@
 
 <h3>3.2. O que o aplicativo guarda no seu aparelho</h3>
 <p>
-  Para funcionar, o OpenTxt guarda duas informações na área privada do próprio aplicativo — uma
+  Para funcionar, o OpenTxt guarda algumas informações na área privada do próprio aplicativo — uma
   área que o Android protege e à qual outros aplicativos não têm acesso:
 </p>
 <ul>
   <li><strong>Sua preferência de tema</strong> (claro, escuro ou seguir o sistema).</li>
+  <li>
+    <strong>Sua escolha de idioma</strong> (português, espanhol, inglês ou seguir o sistema do
+    aparelho).
+  </li>
+  <li>
+    <strong>Se o tutorial de primeiro uso já foi exibido</strong>, para que ele não se repita a
+    cada abertura.
+  </li>
   <li>
     <strong>A lista de arquivos recentes</strong>, com no máximo dez itens. Para cada item são
     guardados o endereço do arquivo, o <em>nome do arquivo</em> e a data e hora do último acesso.
@@ -226,8 +234,8 @@
 <h2>5. Armazenamento e retenção</h2>
 <ul>
   <li>
-    <strong>Preferência de tema e lista de arquivos recentes:</strong> ficam na área privada do
-    aplicativo. A lista guarda no máximo dez registros. Um registro pode deixar de existir de três
+    <strong>Preferência de tema, idioma, tutorial e lista de arquivos recentes:</strong> ficam na
+    área privada do aplicativo. A lista guarda no máximo dez registros. Um registro pode deixar de existir de três
     formas: remoção manual do item dentro do aplicativo; descarte automático de itens cujos
     arquivos não podem mais ser lidos, verificado quando a lista é aberta; e remoção de todos os
     dados do aplicativo nas configurações do Android ou pela desinstalação.
@@ -247,8 +255,8 @@
   <li>
     <strong>Backup e transferência:</strong> o aplicativo está excluído do backup automático na
     nuvem do Google e da transferência de dados entre aparelhos. Isso significa que, ao desinstalar
-    o aplicativo ou trocar de aparelho, a preferência de tema e a lista de recentes
-    <strong>não são restauradas</strong>.
+    o aplicativo ou trocar de aparelho, a preferência de tema, o idioma, o tutorial e a lista de
+    recentes <strong>não são restauradas</strong>.
   </li>
   <li>
     <strong>Desinstalação:</strong> ao desinstalar o OpenTxt, as informações que ele guardava no
@@ -354,7 +362,7 @@
     específicos — esta é a operação que efetivamente encerra o acesso do aplicativo àqueles
     arquivos;
   </li>
-  <li>alterar a preferência de tema;</li>
+  <li>alterar a preferência de tema ou o idioma;</li>
   <li>apagar os dados do aplicativo nas configurações do Android;</li>
   <li>
     desinstalar o aplicativo, o que remove tudo o que ele guardava e encerra as autorizações

@@ -16,8 +16,9 @@ the previous content behind.
 
 ## Opening a document
 
-1. The user picks **Open** (or taps a recent file, or receives a file from
-   another app).
+1. The user picks **Open** — the "Open file" button on the start screen, the
+   "Open" item in the editor's menu, a recent file (on the start screen or in the
+   editor's drawer) — or receives a file from another app.
 2. `openDocument(uri)` is called.
 3. The app takes the persistent permission for the URI (if available).
 4. The app queries the file metadata (`DISPLAY_NAME`, `SIZE`) via

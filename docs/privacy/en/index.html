@@ -49,7 +49,7 @@
     <li>The app has no internet access.</li>
     <li>There are no ads, usage analytics, crash reports or tracking.</li>
     <li>Your documents stay where you put them: the app makes no copies of them.</li>
-    <li>The app stores locally only your theme preference and a list of up to ten recent files, with each file name.</li>
+    <li>The app stores locally only your theme preference, your language, a list of up to ten recent files with each file name, and whether the first-run tutorial has already been shown.</li>
   </ul>
 </div>
 
@@ -123,11 +123,19 @@
 
 <h3>3.2. What the app stores on your device</h3>
 <p>
-  In order to work, OpenTxt stores two pieces of information in the app&rsquo;s own private
+  In order to work, OpenTxt stores some information in the app&rsquo;s own private
   area — an area Android protects and other apps cannot reach:
 </p>
 <ul>
   <li><strong>Your theme preference</strong> (light, dark or follow system).</li>
+  <li>
+    <strong>Your language choice</strong> (Portuguese, Spanish, English or follow the device
+    system).
+  </li>
+  <li>
+    <strong>Whether the first-run tutorial has already been shown</strong>, so that it does not
+    repeat on every launch.
+  </li>
   <li>
     <strong>The list of recent files</strong>, with at most ten items. For each item the app
     stores the file address, the <em>file name</em> and the date and time of the last access.
@@ -220,7 +228,7 @@
 <h2>5. Storage and retention</h2>
 <ul>
   <li>
-    <strong>Theme preference and recent files list:</strong> these stay in the app&rsquo;s
+    <strong>Theme preference, language, tutorial and recent files list:</strong> these stay in the app&rsquo;s
     private area. The list holds at most ten records. A record can cease to exist in three
     ways: manual removal of the item inside the app; automatic discarding of items whose files
     can no longer be read, checked when the list is opened; and removal of all app data in
@@ -240,8 +248,8 @@
   <li>
     <strong>Backup and transfer:</strong> the app is excluded from Google&rsquo;s automatic
     cloud backup and from data transfer between devices. This means that, when you uninstall the
-    app or change device, the theme preference and the recent files list
-    <strong>are not restored</strong>.
+    app or change device, the theme preference, the language, the tutorial and the recent files
+    list <strong>are not restored</strong>.
   </li>
   <li>
     <strong>Uninstalling:</strong> when you uninstall OpenTxt, the information it kept on the
@@ -346,7 +354,7 @@
     <strong>revoke, in Android settings</strong>, the access permission for specific files —
     this is the operation that actually ends the app&rsquo;s access to those files;
   </li>
-  <li>change the theme preference;</li>
+  <li>change the theme preference or the language;</li>
   <li>clear the app&rsquo;s data in Android settings;</li>
   <li>
     uninstall the app, which removes everything it kept and ends the permissions

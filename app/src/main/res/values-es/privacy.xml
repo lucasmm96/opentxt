@@ -24,7 +24,7 @@
         <item>La app no tiene acceso a internet.</item>
         <item>No hay anuncios, análisis de uso, informes de fallos ni rastreo.</item>
         <item>Tus documentos se quedan donde los guardaste: la app no hace copias de ellos.</item>
-        <item>La app guarda localmente solo tu preferencia de tema y una lista de hasta diez archivos recientes, con el nombre de cada archivo.</item>
+        <item>La app guarda localmente solo tu preferencia de tema, tu idioma, una lista de hasta diez archivos recientes con el nombre de cada archivo, y si ya se mostró el tutorial de primer uso.</item>
     </string-array>
 
     <string name="privacy_s1_title">1. Sobre este documento y la app</string>
@@ -51,9 +51,11 @@
     <string name="privacy_s3_1_p4">El contenido de tus documentos tampoco lo utiliza la app para ninguna finalidad externa. La app no solicita ningún permiso de acceso a datos o recursos del dispositivo y no tiene el permiso de acceso a internet, lo que impide técnicamente que ella misma envíe información por la red. No hay creación de cuentas ni autenticación de usuarios.</string>
 
     <string name="privacy_s3_2_title">3.2. Lo que la app guarda en tu dispositivo</string>
-    <string name="privacy_s3_2_p1">Para funcionar, OpenTxt guarda dos informaciones en el área privada de la propia app — un área que Android protege y a la que otras apps no tienen acceso:</string>
+    <string name="privacy_s3_2_p1">Para funcionar, OpenTxt guarda algunas informaciones en el área privada de la propia app — un área que Android protege y a la que otras apps no tienen acceso:</string>
     <string-array name="privacy_s3_2_bullets">
         <item>Tu preferencia de tema (claro, oscuro o seguir el sistema).</item>
+        <item>Tu elección de idioma (portugués, español, inglés o seguir el sistema del dispositivo).</item>
+        <item>Si el tutorial de primer uso ya se ha mostrado, para que no se repita en cada apertura.</item>
         <item>La lista de archivos recientes, con diez elementos como máximo. Para cada elemento se guardan la dirección del archivo, el nombre del archivo y la fecha y hora del último acceso. Esa lista es lo que permite reabrir rápidamente un documento usado hace poco. Cada elemento puede quitarse individualmente desde la propia app.</item>
     </string-array>
     <string name="privacy_s3_2_p2">Esta información no se envía al desarrollador ni a terceros, y no se incluye en copias de seguridad en la nube ni en la transferencia a otro dispositivo (véase la sección 5).</string>
@@ -79,10 +81,10 @@
 
     <string name="privacy_s5_title">5. Almacenamiento y conservación</string>
     <string-array name="privacy_s5_bullets">
-        <item>Preferencia de tema y lista de archivos recientes: se quedan en el área privada de la app. La lista guarda diez registros como máximo. Un registro puede dejar de existir de tres formas: eliminación manual del elemento dentro de la app; descarte automático de los elementos cuyos archivos ya no pueden leerse, comprobado al abrir la lista; y eliminación de todos los datos de la app en los ajustes de Android o al desinstalarla.</item>
+        <item>Preferencia de tema, idioma, tutorial y lista de archivos recientes: se quedan en el área privada de la app. La lista guarda diez registros como máximo. Un registro puede dejar de existir de tres formas: eliminación manual del elemento dentro de la app; descarte automático de los elementos cuyos archivos ya no pueden leerse, comprobado al abrir la lista; y eliminación de todos los datos de la app en los ajustes de Android o al desinstalarla.</item>
         <item>Autorización de acceso a los archivos: la administra Android, no la app, y es independiente de la lista de recientes. Quitar un elemento de la lista no la revoca. Sigue siendo válida mientras la app esté instalada, salvo que la revoques en los ajustes de Android. Desinstalar la app la pone fin.</item>
         <item>Contenido de los documentos: la app no mantiene una copia persistente del contenido de los documentos en sus propios archivos internos ni en una base de datos. Mientras un documento está abierto para edición, su contenido permanece temporalmente en la memoria del dispositivo, como se describe en la sección 3.3.</item>
-        <item>Copia de seguridad y transferencia: la app está excluida de la copia de seguridad automática en la nube de Google y de la transferencia de datos entre dispositivos. Esto significa que, al desinstalar la app o cambiar de dispositivo, la preferencia de tema y la lista de recientes no se restauran.</item>
+        <item>Copia de seguridad y transferencia: la app está excluida de la copia de seguridad automática en la nube de Google y de la transferencia de datos entre dispositivos. Esto significa que, al desinstalar la app o cambiar de dispositivo, la preferencia de tema, el idioma, el tutorial y la lista de recientes no se restauran.</item>
         <item>Desinstalación: al desinstalar OpenTxt, Android elimina la información que la app guardaba en el dispositivo.</item>
     </string-array>
 
@@ -119,7 +121,7 @@
     <string-array name="privacy_s9_1_bullets">
         <item>quitar elementos de la lista de archivos recientes dentro de la app — lo que borra el registro que guarda la app, pero no revoca la autorización de acceso concedida por Android (véase la sección 4);</item>
         <item>revocar, en los ajustes de Android, la autorización de acceso a archivos concretos — esta es la operación que pone fin efectivamente al acceso de la app a esos archivos;</item>
-        <item>cambiar la preferencia de tema;</item>
+        <item>cambiar la preferencia de tema o el idioma;</item>
         <item>borrar los datos de la app en los ajustes de Android;</item>
         <item>desinstalar la app, lo que elimina todo lo que guardaba y pone fin a las autorizaciones concedidas.</item>
     </string-array>

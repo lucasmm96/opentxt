@@ -23,7 +23,7 @@
         <item>The app has no internet access.</item>
         <item>There are no ads, usage analytics, crash reports or tracking.</item>
         <item>Your documents stay where you put them: the app makes no copies of them.</item>
-        <item>The app stores locally only your theme preference and a list of up to ten recent files, with each file name.</item>
+        <item>The app stores locally only your theme preference, your language, a list of up to ten recent files with each file name, and whether the first-run tutorial has already been shown.</item>
     </string-array>
 
     <string name="privacy_s1_title">1. About this document and the app</string>
@@ -50,9 +50,11 @@
     <string name="privacy_s3_1_p4">The content of your documents is likewise not used by the app for any external purpose. The app requests no permission to access data or device resources, and it does not hold the internet permission, which technically prevents it from sending information over the network itself. There is no account creation and no user authentication.</string>
 
     <string name="privacy_s3_2_title">3.2. What the app stores on your device</string>
-    <string name="privacy_s3_2_p1">In order to work, OpenTxt stores two pieces of information in the app\'s own private area — an area Android protects and other apps cannot reach:</string>
+    <string name="privacy_s3_2_p1">In order to work, OpenTxt stores some information in the app\'s own private area — an area Android protects and other apps cannot reach:</string>
     <string-array name="privacy_s3_2_bullets">
         <item>Your theme preference (light, dark or follow system).</item>
+        <item>Your language choice (Portuguese, Spanish, English or follow the device system).</item>
+        <item>Whether the first-run tutorial has already been shown, so that it does not repeat on every launch.</item>
         <item>The list of recent files, with at most ten items. For each item the app stores the file address, the file name and the date and time of the last access. That list is what allows a document used a short while ago to be reopened quickly. Each item can be removed individually from inside the app.</item>
     </string-array>
     <string name="privacy_s3_2_p2">This information is not sent to the developer or to third parties, and it is not included in cloud backup or in transfer to another device (see section 5).</string>
@@ -78,10 +80,10 @@
 
     <string name="privacy_s5_title">5. Storage and retention</string>
     <string-array name="privacy_s5_bullets">
-        <item>Theme preference and recent files list: these stay in the app\'s private area. The list holds at most ten records. A record can cease to exist in three ways: manual removal of the item inside the app; automatic discarding of items whose files can no longer be read, checked when the list is opened; and removal of all app data in Android settings or by uninstalling.</item>
+        <item>Theme preference, language, tutorial and recent files list: these stay in the app\'s private area. The list holds at most ten records. A record can cease to exist in three ways: manual removal of the item inside the app; automatic discarding of items whose files can no longer be read, checked when the list is opened; and removal of all app data in Android settings or by uninstalling.</item>
         <item>File access permission: this is managed by Android, not by the app, and it is independent of the recent files list. Removing an item from the list does not revoke it. It remains valid while the app is installed, unless you revoke it in Android settings. Uninstalling the app ends it.</item>
         <item>Document content: the app keeps no persistent copy of document content in its own internal files or in a database. While a document is open for editing, its content stays temporarily in the device\'s memory, as described in section 3.3.</item>
-        <item>Backup and transfer: the app is excluded from Google\'s automatic cloud backup and from data transfer between devices. This means that, when you uninstall the app or change device, the theme preference and the recent files list are not restored.</item>
+        <item>Backup and transfer: the app is excluded from Google\'s automatic cloud backup and from data transfer between devices. This means that, when you uninstall the app or change device, the theme preference, the language, the tutorial and the recent files list are not restored.</item>
         <item>Uninstalling: when you uninstall OpenTxt, the information it kept on the device is removed by Android itself.</item>
     </string-array>
 
@@ -118,7 +120,7 @@
     <string-array name="privacy_s9_1_bullets">
         <item>remove items from the recent files list inside the app — which erases the record kept by the app but does not revoke the access permission granted by Android (see section 4);</item>
         <item>revoke, in Android settings, the access permission for specific files — this is the operation that actually ends the app\'s access to those files;</item>
-        <item>change the theme preference;</item>
+        <item>change the theme preference or the language;</item>
         <item>clear the app\'s data in Android settings;</item>
         <item>uninstall the app, which removes everything it kept and ends the permissions granted.</item>
     </string-array>
