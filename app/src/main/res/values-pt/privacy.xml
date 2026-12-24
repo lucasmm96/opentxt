@@ -24,7 +24,7 @@
         <item>O aplicativo exibe anúncios veiculados pelo Google AdMob; a conexão com a internet é usada apenas para solicitar e exibir esses anúncios.</item>
         <item>Não há análise de uso, relatório de falhas ou rastreamento além do que o parceiro de publicidade realiza para exibir anúncios.</item>
         <item>Seus documentos permanecem onde você os guardou: o aplicativo não faz cópias deles.</item>
-        <item>O aplicativo guarda localmente apenas sua preferência de tema, seu idioma, uma lista de até dez arquivos recentes com o nome de cada arquivo, e se o tutorial de primeiro uso já foi exibido.</item>
+        <item>O aplicativo guarda localmente apenas sua preferência de tema, seu idioma, uma lista de até dez arquivos recentes com o nome de cada arquivo, se o tutorial de primeiro uso já foi exibido e se o aplicativo já foi aberto alguma vez.</item>
     </string-array>
 
     <string name="privacy_s1_title">1. Sobre este documento e o aplicativo</string>
@@ -56,6 +56,7 @@
         <item>Sua preferência de tema (claro, escuro ou seguir o sistema).</item>
         <item>Sua escolha de idioma (português, espanhol, inglês ou seguir o sistema do aparelho).</item>
         <item>Se o tutorial de primeiro uso já foi exibido, para que ele não se repita a cada abertura.</item>
+        <item>Se o aplicativo já foi aberto alguma vez, para que o anúncio de abertura apareça apenas a partir da segunda abertura.</item>
         <item>A lista de arquivos recentes, com no máximo dez itens. Para cada item são guardados o endereço do arquivo, o nome do arquivo e a data e hora do último acesso. Essa lista é o que permite reabrir rapidamente um documento usado há pouco tempo. Cada item pode ser removido individualmente dentro do próprio aplicativo.</item>
     </string-array>
     <string name="privacy_s3_2_p2">Essas informações não são enviadas ao desenvolvedor nem a terceiros, e não são incluídas em backup na nuvem nem em transferência para outro aparelho (veja a seção 5).</string>
@@ -81,10 +82,10 @@
 
     <string name="privacy_s5_title">5. Armazenamento e retenção</string>
     <string-array name="privacy_s5_bullets">
-        <item>Preferência de tema, idioma, tutorial e lista de arquivos recentes: ficam na área privada do aplicativo. A lista guarda no máximo dez registros. Um registro pode deixar de existir de três formas: remoção manual do item dentro do aplicativo; descarte automático de itens cujos arquivos não podem mais ser lidos, verificado quando a lista é aberta; e remoção de todos os dados do aplicativo nas configurações do Android ou pela desinstalação.</item>
+        <item>Preferência de tema, idioma, tutorial, registro de que o aplicativo já foi aberto e lista de arquivos recentes: ficam na área privada do aplicativo. A lista guarda no máximo dez registros. Um registro pode deixar de existir de três formas: remoção manual do item dentro do aplicativo; descarte automático de itens cujos arquivos não podem mais ser lidos, verificado quando a lista é aberta; e remoção de todos os dados do aplicativo nas configurações do Android ou pela desinstalação.</item>
         <item>Autorização de acesso aos arquivos: é administrada pelo Android, e não pelo aplicativo, e é independente da lista de recentes. Remover um item da lista não a revoga. Ela permanece válida enquanto o aplicativo estiver instalado, salvo se você a revogar nas configurações do Android. Desinstalar o aplicativo a encerra.</item>
         <item>Conteúdo dos documentos: o aplicativo não mantém cópia persistente do conteúdo dos documentos em seus próprios arquivos internos nem em banco de dados. Enquanto um documento está aberto para edição, seu conteúdo permanece temporariamente na memória do aparelho, conforme descrito na seção 3.3.</item>
-        <item>Backup e transferência: o aplicativo está excluído do backup automático na nuvem do Google e da transferência de dados entre aparelhos. Isso significa que, ao desinstalar o aplicativo ou trocar de aparelho, a preferência de tema, o idioma, o tutorial e a lista de recentes não são restauradas.</item>
+        <item>Backup e transferência: o aplicativo está excluído do backup automático na nuvem do Google e da transferência de dados entre aparelhos. Isso significa que, ao desinstalar o aplicativo ou trocar de aparelho, a preferência de tema, o idioma, o tutorial, o registro de que o aplicativo já foi aberto e a lista de recentes não são restauradas.</item>
         <item>Desinstalação: ao desinstalar o OpenTxt, as informações que ele guardava no aparelho são removidas pelo próprio Android.</item>
     </string-array>
 

@@ -49,7 +49,7 @@
     <li>The app shows ads served by Google AdMob; an internet connection is used only to request and display them.</li>
     <li>There is no usage analytics, crash reporting or tracking beyond what the advertising partner performs to show ads.</li>
     <li>Your documents stay where you put them: the app makes no copies of them.</li>
-    <li>The app stores locally only your theme preference, your language, a list of up to ten recent files with each file name, and whether the first-run tutorial has already been shown.</li>
+    <li>The app stores locally only your theme preference, your language, a list of up to ten recent files with each file name, whether the first-run tutorial has already been shown, and whether the app has been opened before.</li>
   </ul>
 </div>
 
@@ -137,6 +137,10 @@
   <li>
     <strong>Whether the first-run tutorial has already been shown</strong>, so that it does not
     repeat on every launch.
+  </li>
+  <li>
+    <strong>Whether the app has been opened before</strong>, so that the opening ad is shown only
+    from the second launch on.
   </li>
   <li>
     <strong>The list of recent files</strong>, with at most ten items. For each item the app
@@ -230,7 +234,7 @@
 <h2>5. Storage and retention</h2>
 <ul>
   <li>
-    <strong>Theme preference, language, tutorial and recent files list:</strong> these stay in the app&rsquo;s
+    <strong>Theme preference, language, tutorial, whether the app has been opened before and recent files list:</strong> these stay in the app&rsquo;s
     private area. The list holds at most ten records. A record can cease to exist in three
     ways: manual removal of the item inside the app; automatic discarding of items whose files
     can no longer be read, checked when the list is opened; and removal of all app data in
@@ -250,8 +254,8 @@
   <li>
     <strong>Backup and transfer:</strong> the app is excluded from Google&rsquo;s automatic
     cloud backup and from data transfer between devices. This means that, when you uninstall the
-    app or change device, the theme preference, the language, the tutorial and the recent files
-    list <strong>are not restored</strong>.
+    app or change device, the theme preference, the language, the tutorial, whether the app has
+    been opened before and the recent files list <strong>are not restored</strong>.
   </li>
   <li>
     <strong>Uninstalling:</strong> when you uninstall OpenTxt, the information it kept on the
