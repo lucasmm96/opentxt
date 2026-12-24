@@ -127,8 +127,8 @@ el merge en `main` ya dispara la sincronización.
 
 Lo que hace:
 
-1. comprueba si el push realmente tocó `docs/wiki/` y sale sin hacer nada cuando
-   no lo tocó;
+1. solo se ejecuta cuando el push tocó `docs/wiki/`, mediante el filtro declarado
+   en el propio workflow (`on.push.paths`);
 2. exige el secret `WIKI_PAT` — sin él el job falla con un error explícito, en
    lugar de continuar sin autenticación;
 3. clona `lucasmm96/opentxt.wiki.git` y copia `docs/wiki/` a la raíz de la Wiki

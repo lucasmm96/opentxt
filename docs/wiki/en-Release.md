@@ -126,8 +126,8 @@ step: the merge into `main` already triggers the sync.
 
 What it does:
 
-1. checks whether the push really touched `docs/wiki/` and exits doing nothing
-   when it did not;
+1. runs only when the push touched `docs/wiki/`, via the filter declared in the
+   workflow itself (`on.push.paths`);
 2. requires the `WIKI_PAT` secret — without it the job fails with an explicit
    error, instead of going ahead unauthenticated;
 3. clones `lucasmm96/opentxt.wiki.git` and copies `docs/wiki/` to the Wiki root
