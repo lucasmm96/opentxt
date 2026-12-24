@@ -1,0 +1,53 @@
+name: Docs parity
+
+# The documentation exists in three languages, and two of its copies are kept in
+# step by hand: the wiki pages (pt / en- / es-) and the privacy policy (the
+# published HTML against the string resources the app reads). Nothing about
+# writing those files makes them agree, so this job is what makes disagreement
+# visible — on the pull request that introduces it, rather than months later on
+# a published page.
+#
+# It runs on pull requests as well as on main: a check that only fires after the
+# merge reports a problem that is already public.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/**'
+      - 'app/src/main/res/values*/**'
+      - 'scripts/**'
+      - '.github/workflows/docs-parity.yml'
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'app/src/main/res/values*/**'
+      - 'scripts/**'
+      - '.github/workflows/docs-parity.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parity:
+    name: Check documentation parity
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # No setup-python step: the runner ships Python 3, and the three scripts
+      # use nothing but the standard library. Adding a toolchain here would be
+      # one more thing to keep working for no gain.
+
+      - name: Wiki pages exist in all three languages
+        run: python3 scripts/check-docs-parity.py
+
+      - name: Published privacy policy matches the app's copy
+        run: python3 scripts/check-privacy-sync.py
+
+      - name: Site links and assets resolve
+        run: python3 scripts/check-site-links.py

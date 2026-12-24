@@ -5,6 +5,9 @@ build/
 # Kotlin compiler session/cache data
 .kotlin/
 
+# Python bytecode cache from the scripts/ checks
+__pycache__/
+
 # Local configuration — holds the machine-specific SDK path
 local.properties
 

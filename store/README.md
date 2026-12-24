@@ -9,6 +9,13 @@ the launcher icon the app actually installs lives in `app/src/main/res/`.
 | `feature-graphic-1024x500.png` | 1024 × 500 | Feature graphic |
 | `screenshots/phone-*.jpg` | 1080 × 2082 | Phone screenshots |
 
+> **The screenshots are out of date.** They were captured for 0.1.0, before the
+> editor's toolbar was reduced to a single menu and before the start screen
+> existed — so they show an interface the app no longer has, and a document
+> named `teste`. They need to be recaptured before the next store release.
+> `docs/assets/screenshots/README.md` lists what to capture; the crops here and
+> there are the same, so one capture serves both.
+
 The dimensions are part of the file name because both the icon and the feature
 graphic have exactly one accepted size — a re-export at the wrong one is
 rejected at upload, so the name is the contract.
