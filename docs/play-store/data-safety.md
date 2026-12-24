@@ -99,7 +99,8 @@ traduções. Nenhuma conexão é aberta para mostrá-la.
 O único ponto que sai do aplicativo é o link no rodapé da própria política, que
 dispara `ACTION_VIEW` com a URL publicada (`PrivacyScreen.kt:270`) e só é
 acionado por toque explícito do usuário. **Quem acessa a rede é o navegador**,
-não o OpenTxt — o aplicativo não tem permissão de internet.
+não o OpenTxt — a permissão `INTERNET` do aplicativo serve apenas a pedir e exibir
+anúncios.
 
 ### 1.8. Uso de rede e publicidade (0.3.0 em diante)
 
@@ -116,8 +117,9 @@ verdade:
   publicidade do aparelho.
 - O app agora contém o Google Mobile Ads SDK (`com.google.android.gms.ads.*`),
   visível no DEX de release — o oposto do que a medição da 0.2.0 registrava
-  (zero ocorrências de `admob`). A contagem de bibliotecas do AAB (então 126,
-  nenhuma de anúncios) também muda e precisa ser remedida.
+  (zero ocorrências de `admob`). A contagem de bibliotecas do AAB subiu de 126
+  para 162, e o DEX descomprimido de 2,47 MiB para 5,91 MiB — as medições estão
+  em `sources.md`.
 - O app passa a ter um cliente HTTP, embutido no SDK de anúncios, usado
   exclusivamente para solicitar e exibir anúncios — não para nenhuma outra
   finalidade do editor, que continua funcionando inteiramente offline.
@@ -181,18 +183,24 @@ o traz ao aparelho.
 
 ## 5. Análise: coleta, compartilhamento ou exceção
 
-### Coleta — **provavelmente não**
+### Coleta — **sim, mas só o ID de publicidade**
 
 A definição oficial é: *"Collect means transmitting data from your app off a
-user's device"*. O OpenTxt não transmite: não tem permissão `INTERNET`, não tem
-código de rede — a varredura do `classes.dex` de release não encontrou nenhuma
-classe `java.net.*`, `javax.net.*`, `android.net.http.*`, `okhttp3.*` ou
-`com.google.*` — e não empacota nenhum SDK de coleta. O que existe é leitura e
-gravação em um provedor de documentos escolhido pelo usuário, por IPC.
+user's device"*. O código do OpenTxt não transmite nada: a varredura do
+`classes.dex` de release não encontrou nenhuma classe `java.net.*`,
+`javax.net.*`, `android.net.http.*` ou `okhttp3.*` no código do aplicativo, e o
+conteúdo dos documentos nunca sai do aparelho. O que existe, além disso, é
+leitura e gravação em um provedor de documentos escolhido pelo usuário, por IPC.
 
-A resposta é **provavelmente** "não", e não "não" com certeza, por causa da
-orientação oficial sobre armazenamento em nuvem. A FAQ do Google para esse caso
-começa por reconhecer que a resposta **depende da implementação**:
+**A partir da 0.3.0**, porém, o aplicativo empacota o Google Mobile Ads SDK, que
+transmite ao Google o identificador de publicidade e as informações de
+dispositivo descritas na seção 1.8. É transmissão de dado para fora do aparelho,
+ainda que feita pelo SDK de anúncios e não pelo código do editor — e é por isso
+que a resposta à primeira pergunta do formulário passa a ser "Sim" (seção 6).
+
+Uma segunda questão, independente dessa, é se a gravação em provedor de nuvem
+conta como coleta. A FAQ do Google para esse caso começa por reconhecer que a
+resposta **depende da implementação**:
 
 > *"It depends on the particular implementation. If the user chooses to upload
 > their data directly to their own external drive or cloud storage account [...]
@@ -208,16 +216,22 @@ aplicativos que apenas encaminham o usuário a um serviço externo, e não para 
 editor que produz o conteúdo e o escreve no provedor escolhido.
 
 A dispensa, portanto, existe, mas não cobre este caso de forma inequívoca. A
-análise completa está na **seção 8**, e é ela que sustenta a recomendação.
+análise completa está na **seção 8**, e é ela que sustenta a recomendação de
+**não** marcar *Files and docs*.
 
-### Compartilhamento — **Não**
+### Compartilhamento — **sim, com o Google**
 
 *"Sharing refers to transferring user data collected from your app to a third
-party."* A resposta se sustenta por **dois fundamentos independentes**, cada um
-suficiente por si:
+party."* **A partir da 0.3.0 a resposta é "Sim"**: o ID de publicidade coletado
+pelo SDK de anúncios é transferido ao Google, que é terceiro. É o que a seção 6
+recomenda marcar.
 
-1. **Não há dado coletado pelo aplicativo.** O compartilhamento pressupõe dado
-   coletado; não havendo coleta, não há o que compartilhar.
+Os dois fundamentos abaixo descrevem o **conteúdo dos documentos**, que continua
+não sendo compartilhado pelo aplicativo:
+
+1. **Não há dado do documento coletado pelo aplicativo.** O compartilhamento
+   pressupõe dado coletado; não havendo coleta do conteúdo, não há o que
+   compartilhar.
 2. **A entrega ao provedor decorre de ação específica do usuário.** Ainda que se
    adotasse a leitura estrita e a gravação em nuvem fosse tratada como coleta, a
    transferência resultaria de uma **ação específica iniciada pelo usuário** — a
@@ -282,7 +296,7 @@ declaração mínima coerente seria:
 
 Isso **não** deve ser preenchido por precaução sem decisão: declarar coleta
 inexistente também é imprecisão, e contradiria a política publicada, que afirma
-que o aplicativo não transmite dados.
+que o conteúdo dos documentos não é enviado ao desenvolvedor nem a terceiros.
 
 ---
 
@@ -290,13 +304,15 @@ que o aplicativo não transmite dados.
 
 | Resposta | Evidência |
 |---|---|
-| Nenhuma coleta | Manifesto sem permissões; sem `INTERNET`; DEX sem SDK de coleta; nenhum cliente HTTP |
-| Nenhum compartilhamento | Sem `ACTION_SEND`, sem `createChooser`, sem API de compartilhamento no código |
+| Coleta — ID de publicidade | Empacota o Google Mobile Ads SDK (`play-services-ads`); manifesto com `INTERNET`; DEX contém as classes do SDK |
+| Coleta — nenhuma do aplicativo | Nenhum cliente HTTP no código do editor; varredura do `classes.dex` sem `java.net.*`, `javax.net.*`, `android.net.http.*` ou `okhttp3.*` próprios |
+| Compartilhamento — ID de publicidade | O SDK de anúncios transfere o ID de publicidade ao Google, terceiro |
+| Compartilhamento — nenhum do aplicativo | Sem `ACTION_SEND`, sem `createChooser`, sem API de compartilhamento no código |
 | Files and docs não é coletado | O conteúdo é lido e gravado localmente via `ContentResolver`; não há upload para servidor do desenvolvedor |
 | Processamento local | DataStore privado, SharedPreferences privado e memória; `allowBackup="false"` e regras de extração excluem tudo |
 | Nome de arquivo | Guardado em `recent_files` **apenas no aparelho**; não é transmitido |
 | Concessão persistente de URI | `takePersistableUriPermission` — é permissão de acesso, não coleta de dado |
-| Link da política | `ACTION_VIEW` para o navegador externo; o app não abre conexão |
+| Link da política | `ACTION_VIEW` para o navegador externo; quem abre a conexão é o navegador, não o app |
 
 ---
 

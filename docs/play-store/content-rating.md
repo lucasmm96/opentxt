@@ -53,9 +53,9 @@ gerado pelo usuário, e é o ponto mais sensível do questionário.
 | Pergunta | Resposta | Justificativa |
 |---|---|---|
 | O app permite que usuários interajam ou troquem conteúdo entre si? | **Não** | Não há contas, perfis, mensagens, comentários nem qualquer canal entre usuários. Verificado: nenhum `ACTION_SEND`, nenhum `createChooser`, nenhuma API de compartilhamento no código. |
-| O app compartilha a localização física do usuário com outros usuários? | **Não** | Nenhuma permissão de localização; nenhum acesso a localização em qualquer forma. |
+| O app compartilha a localização física do usuário com outros usuários? | **Não** | Nenhuma permissão de localização e nenhum acesso à localização do dispositivo. O parceiro de anúncios estima uma localização aproximada pelo endereço IP (seção 6 da política), mas ela não é compartilhada com outros usuários. |
 | O app permite comprar bens digitais? | **Não** | Nenhuma biblioteca de cobrança, nenhuma compra no app. |
-| O app dá acesso irrestrito à internet? | **Não** | Não há `WebView`, não há navegador embutido e o aplicativo não possui permissão `INTERNET`. A política de privacidade é lida dentro do próprio aplicativo; o único link externo é o do rodapé dessa política, que entrega a URL ao navegador do sistema — um aplicativo à parte — e só por toque explícito. |
+| O app dá acesso irrestrito à internet? | **Não** | Não há `WebView` nem navegador embutido. A permissão `INTERNET` existe, mas é usada apenas pelo SDK de anúncios para pedir e exibir anúncios — não dá acesso livre à web. A política de privacidade é lida dentro do próprio aplicativo; o único link externo é o do rodapé dessa política, que entrega a URL ao navegador do sistema — um aplicativo à parte — e só por toque explícito. |
 | O app contém ou gera conteúdo de IA? | **Não** | Nenhum modelo, nenhuma API de IA, nenhuma geração de conteúdo. |
 
 ## Conteúdo gerado pelo usuário

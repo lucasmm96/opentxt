@@ -23,44 +23,44 @@ OpenTxt
 
 ## Descrição curta
 
-**Português (Brasil)** — 79 caracteres
+**Português (Brasil)** — 77 caracteres
 
 ```
-Editor de texto offline: abra, edite e salve arquivos sem conta e sem anúncios.
+Editor de texto offline: edite e salve arquivos sem conta e sem rastreamento.
 ```
 
-**English (en-US)** — 72 caracteres
+**English (en-US)** — 77 caracteres
 
 ```
-Offline text editor: open, edit and save text files. No account, no ads.
+Offline text editor: open, edit and save text files. No account, no tracking.
 ```
 
-**Español (es-ES)** — 73 caracteres
+**Español (es-ES)** — 72 caracteres
 
 ```
-Editor de texto sin conexión: abre, edita y guarda archivos sin anuncios.
+Editor de texto sin conexión: abre, edita y guarda archivos sin rastreo.
 ```
 
 ---
 
 ## Descrição completa
 
-### Português (Brasil) — 3.284 caracteres
+### Português (Brasil) — 3.493 caracteres
 
 ```
 O OpenTxt é um editor de texto simples para Android. Ele abre, edita e salva arquivos de texto direto de onde eles estiverem, sem etapa de importação e sem criar uma biblioteca paralela dentro do aplicativo.
 
-O aplicativo funciona sem conexão com a internet. Não é preciso criar conta, não há login e não há anúncios.
+O aplicativo funciona sem conexão com a internet. Não é preciso criar conta e não há login. Ele exibe anúncios veiculados pelo Google AdMob — a única finalidade para a qual usa a rede.
 
 COMO SEUS ARQUIVOS SÃO TRATADOS
 Você escolhe o arquivo pelo seletor do próprio Android. O sistema concede acesso somente àquele arquivo, e o OpenTxt lê e grava nele. O conteúdo não é copiado para dentro do aplicativo: o arquivo continua exatamente onde estava, e ao salvar o conteúdo anterior daquele arquivo é substituído.
 
 PRIVACIDADE
-• O aplicativo não solicita nenhuma permissão de acesso a dados ou recursos do aparelho, e não possui acesso à internet.
-• Não há anúncios, análise de uso, telemetria ou relatório de falhas.
+• O aplicativo não solicita nenhuma permissão perigosa de acesso a dados ou recursos do aparelho. Usa a internet apenas para pedir e exibir os anúncios do Google AdMob.
+• Há anúncios, veiculados pelo Google AdMob. Fora isso, não há análise de uso, telemetria ou relatório de falhas.
 • O conteúdo dos documentos é processado apenas no seu aparelho e não é enviado a servidores do desenvolvedor.
 • Se você escolher salvar em um serviço de armazenamento externo, como uma pasta na nuvem, o arquivo é entregue ao provedor responsável por ele — como aconteceria em qualquer aplicativo do sistema. A escolha do provedor é sua, e vale a política de privacidade dele.
-• O aplicativo guarda localmente apenas quatro informações: sua preferência de tema, sua escolha de idioma, se o tutorial de primeiro uso já foi exibido e uma lista dos últimos dez arquivos abertos, com o nome de cada um.
+• O aplicativo guarda localmente apenas cinco informações: sua preferência de tema, sua escolha de idioma, se o tutorial de primeiro uso já foi exibido, se o aplicativo já foi aberto alguma vez e uma lista dos últimos dez arquivos abertos, com o nome de cada um.
 • O aplicativo está fora do backup automático do Google e da transferência entre aparelhos.
 
 RECURSOS DE EDIÇÃO
@@ -90,22 +90,22 @@ IDIOMAS
 Português, inglês e espanhol, escolhidos dentro do aplicativo — inclusive a opção de seguir o idioma do aparelho.
 ```
 
-### English (en-US) — 2.874 caracteres
+### English (en-US) — 3.082 caracteres
 
 ```
 OpenTxt is a simple text editor for Android. It opens, edits and saves text files right where they live — no import step, and no parallel library created inside the app.
 
-The app works without an internet connection. There is no account to create, no login and no ads.
+The app works without an internet connection. There is no account to create and no login. It shows ads served by Google AdMob — the only purpose for which it uses the network.
 
 HOW YOUR FILES ARE HANDLED
 You pick the file through Android's own file picker. The system grants access to that one file, and OpenTxt reads and writes it. Nothing is copied into the app: the file stays exactly where it was, and saving replaces the previous contents of that file.
 
 PRIVACY
-• The app requests no permission to access data or device features, and has no internet access.
-• No ads, no usage analytics, no telemetry, no crash reporting.
+• The app requests no dangerous permission to access data or device features. It uses the internet only to request and show Google AdMob ads.
+• There are ads, served by Google AdMob. Beyond them, no usage analytics, no telemetry, no crash reporting.
 • Document content is processed only on your device and is not sent to the developer's servers.
 • If you choose to save to an external storage service, such as a cloud folder, the file is handed to the provider that owns it — as it would be by any system app. The choice of provider is yours, and the provider's privacy policy applies.
-• The app stores four things locally: your theme preference, your language choice, whether the first-run tour has already been shown, and a list of the last ten files you opened, including each file name.
+• The app stores five things locally: your theme preference, your language choice, whether the first-run tour has already been shown, whether the app has been opened before, and a list of the last ten files you opened, including each file name.
 • The app is excluded from Google's automatic backup and from device-to-device transfer.
 
 EDITING
@@ -135,22 +135,22 @@ LANGUAGES
 Portuguese, English and Spanish, chosen inside the app — including the option to follow the device language.
 ```
 
-### Español (es-ES) — 3.337 caracteres
+### Español (es-ES) — 3.535 caracteres
 
 ```
 OpenTxt es un editor de texto sencillo para Android. Abre, edita y guarda archivos de texto justo donde están, sin paso de importación y sin crear una biblioteca paralela dentro de la aplicación.
 
-La aplicación funciona sin conexión a internet. No hay que crear cuenta, no hay inicio de sesión y no hay anuncios.
+La aplicación funciona sin conexión a internet. No hay que crear cuenta y no hay inicio de sesión. Muestra anuncios servidos por Google AdMob, el único uso que hace de la red.
 
 CÓMO SE TRATAN TUS ARCHIVOS
 Eliges el archivo con el selector del propio Android. El sistema concede acceso solo a ese archivo, y OpenTxt lo lee y lo escribe. El contenido no se copia dentro de la aplicación: el archivo sigue exactamente donde estaba y, al guardar, se sustituye el contenido anterior de ese archivo.
 
 PRIVACIDAD
-• La aplicación no solicita ningún permiso de acceso a datos ni a recursos del dispositivo, y no tiene acceso a internet.
-• No hay anuncios, análisis de uso, telemetría ni informes de fallos.
+• La aplicación no solicita ningún permiso peligroso de acceso a datos ni a recursos del dispositivo. Usa internet solo para solicitar y mostrar los anuncios de Google AdMob.
+• Hay anuncios, servidos por Google AdMob. Fuera de ellos, no hay análisis de uso, telemetría ni informes de fallos.
 • El contenido de los documentos se procesa solo en tu dispositivo y no se envía a servidores del desarrollador.
 • Si eliges guardar en un servicio de almacenamiento externo, como una carpeta en la nube, el archivo se entrega al proveedor responsable de él, como ocurriría con cualquier aplicación del sistema. La elección del proveedor es tuya y se aplica la política de privacidad de ese proveedor.
-• La aplicación guarda localmente cuatro cosas: tu preferencia de tema, tu elección de idioma, si el tutorial de primer uso ya se mostró y una lista de los últimos diez archivos abiertos, con el nombre de cada uno.
+• La aplicación guarda localmente cinco cosas: tu preferencia de tema, tu elección de idioma, si el tutorial de primer uso ya se mostró, si la app ya se ha abierto alguna vez y una lista de los últimos diez archivos abiertos, con el nombre de cada uno.
 • La aplicación queda excluida de la copia de seguridad automática de Google y de la transferencia entre dispositivos.
 
 EDICIÓN
@@ -193,7 +193,18 @@ Portugués, inglés y español, elegidos dentro de la aplicación — incluida l
 
 ## Novidades da versão (What's new)
 
-A Play exige este texto para cada versão enviada. Texto para a 0.2.0:
+A Play exige este texto para cada versão enviada. A versão publicada é a 0.1.0,
+então o próximo envio (0.3.0) leva de uma vez as novidades da 0.2.0 e da 0.3.0.
+
+**Para a 0.3.0:**
+
+```
+- Anúncio em tela cheia ao abrir o app, fechável na hora e pulado na primeira abertura.
+- Banner discreto no rodapé da maioria das telas.
+- Política de privacidade atualizada, com o parceiro de anúncios e como cancelar a personalização.
+```
+
+**Para a 0.2.0** (caso a 0.3.0 vá em um envio separado):
 
 ```
 - Tela inicial com atalhos para novo documento, abrir arquivo e recentes.
@@ -205,11 +216,15 @@ A Play exige este texto para cada versão enviada. Texto para a 0.2.0:
 - Botão de voltar na gaveta de arquivos recentes.
 ```
 
-O texto acima é uma versão condensada do histórico embutido no aplicativo
+Os textos acima espelham o histórico embutido no aplicativo
 (`values/changelog.xml`, `values-pt/changelog.xml`, `values-es/changelog.xml`).
-A condensação é necessária: a Play limita este campo a 500 caracteres, e a lista
-embutida em português tem 528. As duas listas precisam descrever a mesma versão
-— nenhuma deve anunciar algo que a outra não tenha.
+As duas listas precisam descrever a mesma versão — nenhuma deve anunciar algo
+que a outra não tenha.
+
+A condensação foi necessária na 0.2.0: a Play limita este campo a 500
+caracteres, e a lista embutida em português tinha 528. A da 0.3.0 tem 288, então
+cabe inteira. Se o envio juntar as duas versões, os dois blocos acima vão
+concatenados, ainda dentro do limite.
 
 Para a primeira publicação (0.1.0), o texto sugerido era `Primeira versão.`
 
@@ -221,5 +236,6 @@ Estas formulações foram descartadas por não serem sustentadas pelo código:
 |---|---|---|
 | "Não usa nenhuma permissão" | O acesso a arquivos existe e passa pelo Storage Access Framework e por concessões de URI | "não solicita nenhuma permissão de acesso a dados ou recursos do aparelho" |
 | "Nenhum dado é enviado a nenhum servidor" | Se o usuário escolher um provedor em nuvem, o conteúdo gravado chega a esse provedor | O texto separa a ausência de servidores próprios da entrega ao provedor escolhido pelo usuário |
-| "Não guarda nenhuma informação" | Guarda quatro itens: preferência de tema, escolha de idioma, se o tutorial já foi exibido e até dez registros de arquivos recentes, com nome e data | A descrição informa exatamente esses quatro itens |
+| "Não guarda nenhuma informação" | Guarda cinco itens: preferência de tema, escolha de idioma, se o tutorial já foi exibido, se o aplicativo já foi aberto e até dez registros de arquivos recentes, com nome e data | A descrição informa exatamente esses cinco itens |
+| "Sem anúncios" / "sem rastreamento de terceiros" | O aplicativo exibe anúncios do Google AdMob, que processa o identificador de publicidade | A descrição diz que há anúncios do Google AdMob e remete à política de privacidade |
 | "100% seguro" / "criptografia" | O aplicativo não acrescenta criptografia própria | O texto não faz afirmação alguma sobre isso |

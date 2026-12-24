@@ -129,30 +129,35 @@ release, não presumida):
 - `targetSdk` 36 — atende à exigência vigente para novos apps e atualizações.
 - 16 KB — os 8 arquivos `.so` empacotados têm alinhamento de segmento `0x4000`.
 - Formato AAB, assinado com a upload key; Play App Signing é aceito no Console.
-- DEX descomprimido de 2,47 MB, abaixo do limite que aciona o requisito de
+- DEX descomprimido de 5,91 MB, abaixo do limite que aciona o requisito de
   otimização de fevereiro de 2027.
 
-### Como esses números foram medidos — e o que ainda falta medir
+### Como esses números foram medidos
 
-As medidas saem do único AAB em disco,
-`app/build/outputs/bundle/release/app-release.aab`, gerado em 23/12/2026 e lido
-em 24/12/2026:
+As medidas saem do AAB em disco,
+`app/build/outputs/bundle/release/app-release.aab`, regerado em 24/12/2026 para a
+0.3.0 e lido no mesmo dia:
 
 | Medida | Valor | Como foi obtida |
 |---|---|---|
 | Arquivos `.so` | 8 | `base/lib/<abi>/` dentro do AAB — `libdatastore_shared_counter.so` e `libandroidx.graphics.path.so`, em quatro ABIs |
-| DEX descomprimido | 2.589.512 bytes (2,47 MiB) | tamanho de `base/dex/classes.dex` dentro do AAB |
-| Bibliotecas empacotadas | 126 | `BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb` |
+| DEX descomprimido | 6.201.904 bytes (5,91 MiB) | tamanho de `base/dex/classes.dex` dentro do AAB |
+| Bibliotecas empacotadas | 162 | `BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb` |
 
-**Esse AAB não é um artefato limpo da 0.1.0.** O manifesto dele ainda diz
-`versionCode` 1 / `versionName` 0.1.0, mas o DEX e o `mapping.txt` já contêm as
-telas da 0.2.0 (tela inicial, configurações, privacidade, tutorial e histórico de
-versões): é o conteúdo da 0.2.0 com o carimbo de versão antigo. As três medidas
-acima, portanto, descrevem o código atual, não o da 0.1.0.
+**Este é um artefato limpo da 0.3.0.** O manifesto diz `versionCode` 3 /
+`versionName` 0.3.0, e o DEX já contém o Google Mobile Ads SDK — o oposto do que a
+medição anterior registrava. O SDK de anúncios responde pela maior parte do
+crescimento: o DEX passou de 2,47 MiB para 5,91 MiB, e as bibliotecas empacotadas
+de 126 para 162.
 
-**Antes do upload:** regerar o AAB com `versionCode` 2 / `versionName` 0.2.0 e
-refazer as três medições nesse artefato, para que a ficha e esta tabela falem do
-arquivo que vai de fato para a Play.
+Permissões no manifesto de release, conferidas com `aapt2 dump badging`:
+`INTERNET` e `ACCESS_NETWORK_STATE`, declaradas pelo próprio app, mais `AD_ID`,
+`ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`,
+`ACCESS_ADSERVICES_TOPICS`, `WAKE_LOCK` e `FOREGROUND_SERVICE`, mescladas pelo
+SDK de anúncios.
+
+**Antes do upload:** se o código mudar, regerar o AAB e refazer estas medições,
+para que a ficha e esta tabela falem do arquivo que vai de fato para a Play.
 
 ---
 

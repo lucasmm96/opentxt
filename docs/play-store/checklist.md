@@ -14,7 +14,7 @@ contra o código da 0.2.0.
 | Capturas de tela (4) | `store/screenshots/phone-light-01.jpg`, `phone-light-02.jpg`, `phone-dark-01.jpg`, `phone-dark-02.jpg` | JPEG 1080 × 2082 — dentro do intervalo aceito (320–3840 px, lado maior ≤ 2,3× o menor), mas com **conteúdo desatualizado** (ver a nota abaixo) |
 | README dos assets | `store/README.md` | Explica o corte das capturas e o porquê das dimensões |
 | Política de privacidade | `docs/privacy/index.html` | Publicada em `https://lucasmm96.github.io/opentxt/privacy/`, HTTP 200, data de vigência registrada |
-| AAB de release | `app/build/outputs/bundle/release/app-release.aab` | Gerado em 23/12/2026 e **desatualizado**: o manifesto ainda diz `versionCode` 1 / `versionName` 0.1.0, mas o código já declara `versionCode` 2 / `versionName` 0.2.0. Precisa ser regerado antes do upload |
+| AAB de release | `app/build/outputs/bundle/release/app-release.aab` | Regerado em 24/12/2026: `versionCode` 3 / `versionName` 0.3.0, com os IDs reais do AdMob no bloco `release` |
 
 > **As capturas são pendência.** Elas existem e estão versionadas, mas foram
 > tiradas na 0.1.0: mostram a barra do editor anterior, com desfazer, refazer,
@@ -128,10 +128,12 @@ política):
   arquivo UTF-16 e um arquivo Latin-1.
 - `versionName` `0.2.0` (item 5 da seção 3) — superado: o código já está em
   `0.3.0` (`versionCode` 3), por causa da introdução de anúncios.
-- O AAB em disco foi gerado antes da mudança de versão e antes dos anúncios: o
-  manifesto dele diz `versionCode` 1 / `versionName` 0.1.0. É preciso regerar o
-  AAB (os IDs reais do AdMob já estão no build) e refazer as medições de
-  `sources.md` — agora incluindo a confirmação de que o Google Mobile Ads SDK
-  aparece no DEX e a permissão `AD_ID` no manifesto, o oposto do que a medição
-  anterior registrava.
+- O AAB em disco foi regerado em 24/12/2026 para a 0.3.0 (`versionCode` 3), com
+  os IDs reais do AdMob. As medições de `sources.md` foram refeitas nesse
+  artefato: o Google Mobile Ads SDK aparece no DEX e a permissão `AD_ID` no
+  manifesto, o oposto do que a medição anterior registrava.
+- `assembleRelease` falhou repetidamente no Codespace durante o
+  `minifyReleaseWithR8`, por falta de memória do contêiner, até os daemons
+  antigos do Gradle serem encerrados (`./gradlew --stop`). Em uma máquina com
+  mais memória o problema não deve aparecer.
 - As capturas da ficha são da 0.1.0 e precisam ser refeitas (seção 1).
