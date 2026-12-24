@@ -33,6 +33,7 @@ captures/
 *.jks
 *.keystore
 keystore.properties
+keystore.base64
 
 # Profiling
 *.hprof
@@ -40,3 +41,5 @@ keystore.properties
 # OS
 .DS_Store
 Thumbs.db
+keystore.base64
+.gitignore
