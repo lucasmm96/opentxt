@@ -6,7 +6,7 @@
 
 Um editor de texto pequeno, offline e sem complicações para Android. Abre `.txt`
 e outros arquivos de texto plano diretamente de onde estiverem, usando o
-Storage Access Framework — sem permissões, sem etapa de importação, sem cópia
+Storage Access Framework — sem permissões de armazenamento, sem etapa de importação, sem cópia
 deixada no armazenamento do app.
 
 Site do projeto: <https://lucasmm96.github.io/opentxt/> ·
@@ -20,7 +20,7 @@ Play Store: [OpenTxt](https://play.google.com/store/apps/details?id=io.github.lu
 | Linguagem | Kotlin |
 | UI | Jetpack Compose + Material 3 |
 | Arquitetura | MVVM — `ViewModel` + `StateFlow`, sem framework de DI |
-| Persistência | DataStore Preferences (tema, recentes, tour) + `SharedPreferences` (idioma) |
+| Persistência | DataStore Preferences (tema, recentes, tour, primeira abertura) + `SharedPreferences` (idioma) |
 | minSdk / targetSdk / compileSdk | 26 / 36 / 37.2 |
 | AGP / Gradle / Kotlin | 9.5.3 / 9.9.3 / 2.3.21 |
 
@@ -44,7 +44,7 @@ Play Store: [OpenTxt](https://play.google.com/store/apps/details?id=io.github.lu
 - Tela inicial, com Novo documento, Abrir arquivo e a lista de recentes
 - Configurações — tema, idioma, o tour, as novidades, a política de privacidade e a versão instalada
 - Tour de primeiro uso, de sete páginas, revisitável a qualquer momento em "Como usar"
-- Novidades embutidas, com o histórico de 0.2.0 e 0.1.0 e o selo da versão instalada
+- Novidades embutidas, com o histórico de 0.3.0, 0.2.0 e 0.1.0 e o selo da versão instalada
 - Política de privacidade embutida, lida dos próprios recursos — sem rede
 
 **Idioma**
@@ -279,7 +279,8 @@ modificada.
 
 A small, offline, no-nonsense text editor for Android. Opens `.txt` and other
 plain-text files straight from wherever they live, using the Storage Access
-Framework — no permissions, no import step, no copy left behind in app storage.
+Framework — no storage permissions, no import step, no copy left behind in app
+storage.
 
 Project site: <https://lucasmm96.github.io/opentxt/en/> ·
 Documentation: [wiki](https://github.com/lucasmm96/opentxt/wiki/en-Home) ·
@@ -292,7 +293,7 @@ Play Store: [OpenTxt](https://play.google.com/store/apps/details?id=io.github.lu
 | Language | Kotlin |
 | UI | Jetpack Compose + Material 3 |
 | Architecture | MVVM — `ViewModel` + `StateFlow`, no DI framework |
-| Persistence | DataStore Preferences (theme, recents, tour) + `SharedPreferences` (language) |
+| Persistence | DataStore Preferences (theme, recents, tour, first launch) + `SharedPreferences` (language) |
 | minSdk / targetSdk / compileSdk | 26 / 36 / 37.2 |
 | AGP / Gradle / Kotlin | 9.5.3 / 9.9.3 / 2.3.21 |
 
@@ -316,7 +317,7 @@ Play Store: [OpenTxt](https://play.google.com/store/apps/details?id=io.github.lu
 - Start screen, with New document, Open file and the list of recents
 - Settings — theme, language, the tour, what's new, the privacy policy and the installed version
 - First-run tour, seven pages, revisitable at any time under "How to use"
-- Built-in release notes, with the history of 0.2.0 and 0.1.0 and the badge of the installed version
+- Built-in release notes, with the history of 0.3.0, 0.2.0 and 0.1.0 and the badge of the installed version
 - Built-in privacy policy, read from the app's own resources — no network
 
 **Language**
@@ -549,7 +550,7 @@ the product's identity and must not be used to identify a modified version.
 
 Un editor de texto pequeño, sin conexión y sin complicaciones para Android. Abre
 `.txt` y otros archivos de texto plano directamente desde donde estén, usando el
-Storage Access Framework — sin permisos, sin paso de importación, sin copia que
+Storage Access Framework — sin permisos de almacenamiento, sin paso de importación, sin copia que
 quede en el almacenamiento de la app.
 
 Sitio del proyecto: <https://lucasmm96.github.io/opentxt/es/> ·
@@ -563,7 +564,7 @@ Play Store: [OpenTxt](https://play.google.com/store/apps/details?id=io.github.lu
 | Lenguaje | Kotlin |
 | UI | Jetpack Compose + Material 3 |
 | Arquitectura | MVVM — `ViewModel` + `StateFlow`, sin framework de DI |
-| Persistencia | DataStore Preferences (tema, recientes, tutorial) + `SharedPreferences` (idioma) |
+| Persistencia | DataStore Preferences (tema, recientes, tutorial, primera apertura) + `SharedPreferences` (idioma) |
 | minSdk / targetSdk / compileSdk | 26 / 36 / 37.2 |
 | AGP / Gradle / Kotlin | 9.5.3 / 9.9.3 / 2.3.21 |
 
@@ -587,7 +588,7 @@ Play Store: [OpenTxt](https://play.google.com/store/apps/details?id=io.github.lu
 - Pantalla inicial, con Nuevo documento, Abrir archivo y la lista de recientes
 - Ajustes — tema, idioma, el tutorial, las novedades, la política de privacidad y la versión instalada
 - Tutorial de primer uso, de siete páginas, que se puede volver a ver en cualquier momento en «Cómo usar»
-- Novedades integradas, con el historial de 0.2.0 y 0.1.0 y el sello de la versión instalada
+- Novedades integradas, con el historial de 0.3.0, 0.2.0 y 0.1.0 y el sello de la versión instalada
 - Política de privacidad integrada, leída de los propios recursos — sin red
 
 **Idioma**

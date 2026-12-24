@@ -9,9 +9,9 @@
  * look like the same product. Light and dark follow the reader's system
  * preference, exactly as the app's "follow system" theme does.
  *
- * No web fonts and no CDN: the app's whole premise is that it needs no network,
- * and a page that pulls assets from a third party to advertise it would be
- * making the opposite argument. System fonts only.
+ * No web fonts and no CDN: the app edits offline, and a page that pulls assets
+ * from a third party to advertise it would be making the opposite argument.
+ * System fonts only.
  */
 
 /* ---------------------------------------------------------------- tokens -- */

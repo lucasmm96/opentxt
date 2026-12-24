@@ -42,7 +42,8 @@ Estas son limitaciones reales y documentadas de la app, basadas en el código:
 
 ## 7. Sin sincronización en la nube
 
-- **Causa**: la app no tiene permiso `INTERNET`, no tiene cuenta y no tiene backend.
+- **Causa**: la app no tiene cuenta ni backend propio. La red se usa solo para
+  solicitar y mostrar los anuncios de Google AdMob.
 - **Efecto**: ninguna sincronización de archivos ni de ajustes entre dispositivos.
 - **Alternativa**: no hay.
 

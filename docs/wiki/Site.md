@@ -31,7 +31,7 @@ docs/
 
 Cada idioma é um arquivo próprio, não um seletor em JavaScript: assim o texto
 certo chega ao leitor e ao buscador sem executar nada, e a página continua
-funcionando sem rede — que é o argumento que ela mesma faz sobre o app.
+funcionando sem rede.
 
 ## Como publica
 

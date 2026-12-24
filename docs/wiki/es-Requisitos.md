@@ -38,4 +38,6 @@ El dev container de Codespaces aprovisiona JDK 21 y los componentes del SDK
 La app **no declara ningún permiso peligroso** en el manifiesto. El acceso a los
 archivos se concede caso por caso con el selector de Android (Storage Access
 Framework). No hay `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` ni
-`INTERNET`.
+`MANAGE_EXTERNAL_STORAGE`. Los permisos `INTERNET` y `ACCESS_NETWORK_STATE` se
+declaran, pero se usan solo para solicitar y mostrar los anuncios de Google
+AdMob.

@@ -4,18 +4,24 @@
 
 ## Permisos declarados en el manifiesto
 
-**Ningún permiso peligroso.** El manifiesto declara solo:
+**Ningún permiso peligroso.** El manifiesto de la app declara:
 
 ```xml
 <manifest ...>
-    <!-- ningún permiso de almacenamiento ni de internet -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 </manifest>
 ```
 
+- `INTERNET` y `ACCESS_NETWORK_STATE`: se usan **solo** para solicitar y mostrar
+  los anuncios de Google AdMob. La edición de archivos no depende de la red.
 - Sin `READ_EXTERNAL_STORAGE`
 - Sin `WRITE_EXTERNAL_STORAGE`
-- Sin `INTERNET`
 - Sin `MANAGE_EXTERNAL_STORAGE`
+
+El SDK de Google Mobile Ads combina automáticamente otros permisos no
+peligrosos: `AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`,
+`ACCESS_ADSERVICES_TOPICS`, `WAKE_LOCK` y `FOREGROUND_SERVICE`.
 
 ## Cómo funciona el acceso
 
@@ -65,7 +71,8 @@ Cuando otra app envía un archivo vía "Abrir con" / "Editar con":
 - Explorar el almacenamiento (sin `QUERY_ALL_PACKAGES`, sin acceso directo al
   sistema de archivos).
 - Acceder a archivos sin que el usuario los elija con el selector.
-- Sincronizar/hacer copias de seguridad de archivos (sin `INTERNET`, sin cuenta).
+- Sincronizar o hacer copias de seguridad de archivos (sin cuenta y sin
+  servidor propio; la red se usa solo para los anuncios).
 - Revocar el permiso del sistema al eliminar de la lista de recientes.
 
 > **Importante**: eliminar un archivo de la lista de recientes **borra solo el
@@ -79,7 +86,8 @@ Cuando otra app envía un archivo vía "Abrir con" / "Editar con":
 |---|---|---|
 | `READ_EXTERNAL_STORAGE` | No declarada | |
 | `WRITE_EXTERNAL_STORAGE` | No declarada | |
-| `INTERNET` | No declarada | App 100% offline |
+| `INTERNET`, `ACCESS_NETWORK_STATE` | Declaradas | Solo para solicitar y mostrar anuncios (Google AdMob) |
+| `AD_ID`, `ACCESS_ADSERVICES_*`, `WAKE_LOCK`, `FOREGROUND_SERVICE` | Combinadas por el SDK de anuncios | No peligrosas |
 | `MANAGE_EXTERNAL_STORAGE` | No declarada | |
 | Concesiones SAF | Por archivo | Vía `ACTION_OPEN_DOCUMENT` / `ACTION_CREATE_DOCUMENT` |
 | Concesiones persistentes | Best effort | `takePersistableUriPermission` si el proveedor lo soporta |

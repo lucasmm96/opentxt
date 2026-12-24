@@ -42,7 +42,8 @@ These are real, documented limitations of the app, based on the code:
 
 ## 7. No cloud sync
 
-- **Cause**: the app has no `INTERNET` permission, no account and no backend.
+- **Cause**: the app has no account and no backend of its own. The network is
+  used only to request and show the Google AdMob ads.
 - **Effect**: no synchronisation of files or settings between devices.
 - **Alternative**: none.
 

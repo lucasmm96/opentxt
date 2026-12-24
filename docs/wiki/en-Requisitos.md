@@ -37,4 +37,7 @@ The Codespaces dev container provisions JDK 21 and the SDK components
 
 The app **declares no dangerous permission** in the manifest. File access is
 granted case by case by the Android picker (Storage Access Framework). There is
-no `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` or `INTERNET`.
+no `READ_EXTERNAL_STORAGE`, `WRITE_EXTERNAL_STORAGE` or
+`MANAGE_EXTERNAL_STORAGE`. The `INTERNET` and `ACCESS_NETWORK_STATE`
+permissions are declared, but used only to request and show the Google AdMob
+ads.

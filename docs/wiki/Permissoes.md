@@ -4,18 +4,24 @@
 
 ## Permissões declaradas no manifesto
 
-**Nenhuma permissão perigosa.** O manifesto declara apenas:
+**Nenhuma permissão perigosa.** O manifesto do app declara:
 
 ```xml
 <manifest ...>
-    <!-- nenhuma permissão de armazenamento ou internet -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 </manifest>
 ```
 
+- `INTERNET` e `ACCESS_NETWORK_STATE`: usadas **apenas** para pedir e exibir os
+  anúncios do Google AdMob. A edição de arquivos não depende da rede.
 - Sem `READ_EXTERNAL_STORAGE`
 - Sem `WRITE_EXTERNAL_STORAGE`
-- Sem `INTERNET`
 - Sem `MANAGE_EXTERNAL_STORAGE`
+
+O SDK do Google Mobile Ads mescla automaticamente outras permissões não
+perigosas: `AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`,
+`ACCESS_ADSERVICES_TOPICS`, `WAKE_LOCK` e `FOREGROUND_SERVICE`.
 
 ## Como o acesso funciona
 
@@ -63,7 +69,8 @@ Quando outro app envia um arquivo via "Abrir com" / "Editar com":
 - Varrer o armazenamento (sem `QUERY_ALL_PACKAGES`, sem acesso direto ao
   sistema de arquivos).
 - Acessar arquivos sem o usuário escolher via seletor.
-- Sincronizar/backup de arquivos (sem `INTERNET`, sem conta).
+- Sincronizar ou fazer backup de arquivos (sem conta e sem servidor próprio;
+  a rede é usada apenas para os anúncios).
 - Revogar a permissão do sistema ao remover da lista de recentes.
 
 > **Importante**: remover um arquivo da lista de recentes **apaga apenas o
@@ -77,7 +84,8 @@ Quando outro app envia um arquivo via "Abrir com" / "Editar com":
 |---|---|---|
 | `READ_EXTERNAL_STORAGE` | Não declarada | |
 | `WRITE_EXTERNAL_STORAGE` | Não declarada | |
-| `INTERNET` | Não declarada | App 100% offline |
+| `INTERNET`, `ACCESS_NETWORK_STATE` | Declaradas | Apenas para pedir e exibir anúncios (Google AdMob) |
+| `AD_ID`, `ACCESS_ADSERVICES_*`, `WAKE_LOCK`, `FOREGROUND_SERVICE` | Mescladas pelo SDK de anúncios | Não perigosas |
 | `MANAGE_EXTERNAL_STORAGE` | Não declarada | |
 | SAF grants | Por arquivo | Via `ACTION_OPEN_DOCUMENT` / `ACTION_CREATE_DOCUMENT` |
 | Persistable grants | Best effort | `takePersistableUriPermission` se provedor suportar |

@@ -4,18 +4,24 @@
 
 ## Permissions declared in the manifest
 
-**No dangerous permissions.** The manifest declares only:
+**No dangerous permissions.** The app manifest declares:
 
 ```xml
 <manifest ...>
-    <!-- no storage or internet permission -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 </manifest>
 ```
 
+- `INTERNET` and `ACCESS_NETWORK_STATE`: used **only** to request and show the
+  Google AdMob ads. Editing files does not depend on the network.
 - No `READ_EXTERNAL_STORAGE`
 - No `WRITE_EXTERNAL_STORAGE`
-- No `INTERNET`
 - No `MANAGE_EXTERNAL_STORAGE`
+
+The Google Mobile Ads SDK automatically merges other non-dangerous
+permissions: `AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`,
+`ACCESS_ADSERVICES_TOPICS`, `WAKE_LOCK` and `FOREGROUND_SERVICE`.
 
 ## How access works
 
@@ -65,7 +71,8 @@ When another app sends a file via "Open with" / "Edit with":
 - Scan the storage (no `QUERY_ALL_PACKAGES`, no direct access to the file
   system).
 - Access files without the user choosing via the picker.
-- Sync/back up files (no `INTERNET`, no account).
+- Sync or back up files (no account and no server of its own; the network
+  is used only for ads).
 - Revoke the system permission when removing from the recents list.
 
 > **Important**: removing a file from the recents list **deletes only the app's
@@ -78,7 +85,8 @@ When another app sends a file via "Open with" / "Edit with":
 |---|---|---|
 | `READ_EXTERNAL_STORAGE` | Not declared | |
 | `WRITE_EXTERNAL_STORAGE` | Not declared | |
-| `INTERNET` | Not declared | 100% offline app |
+| `INTERNET`, `ACCESS_NETWORK_STATE` | Declared | Only to request and show ads (Google AdMob) |
+| `AD_ID`, `ACCESS_ADSERVICES_*`, `WAKE_LOCK`, `FOREGROUND_SERVICE` | Merged by the ads SDK | Not dangerous |
 | `MANAGE_EXTERNAL_STORAGE` | Not declared | |
 | SAF grants | Per file | Via `ACTION_OPEN_DOCUMENT` / `ACTION_CREATE_DOCUMENT` |
 | Persistable grants | Best effort | `takePersistableUriPermission` if the provider supports it |
