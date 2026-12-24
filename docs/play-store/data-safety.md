@@ -2,7 +2,8 @@
 
 Onde: **Política e programas → Conteúdo do app → Segurança dos dados**.
 
-Análise baseada no código em `main` (`7d9c77d`) e na política publicada em
+Análise baseada no código em `main` (`7d9c77d`), revista em 24/12/2026 contra o
+código da 0.2.0, e na política publicada em
 `https://lucasmm96.github.io/opentxt/privacy/`. Definições oficiais em
 `sources.md`.
 
@@ -22,7 +23,7 @@ texto. A URI devolvida pelo seletor do sistema é entregue a
 `EditorViewModel.openDocument`, que:
 
 1. chama `takePersistableUriPermission` com leitura e escrita
-   (`EditorViewModel.kt:387`);
+   (`EditorViewModel.kt:431`);
 2. consulta `DISPLAY_NAME` e `SIZE` pelo `ContentResolver`;
 3. lê o conteúdo com `openInputStream` e o decodifica em memória
    (`DocumentCodec.read`).
@@ -33,7 +34,7 @@ copia o arquivo para o próprio armazenamento.
 ### 1.2. Salvar um arquivo
 
 - Documento já aberto: grava na mesma URI com `openOutputStream(uri, "wt")`
-  (`EditorViewModel.kt:337`).
+  (`EditorViewModel.kt:386`).
 - Documento novo, ou codificação não reconhecida: `ACTION_CREATE_DOCUMENT`
   (`PersistableDocumentContracts.kt:36-44`) deixa o usuário escolher onde criar.
 
@@ -57,12 +58,19 @@ a desinstalação ou com a revogação nas configurações do sistema.
 
 ### 1.5. Armazenamento local
 
-DataStore privado do aplicativo (`data/AppDataStore.kt`, arquivo `settings`):
+Quatro itens, todos na área privada do aplicativo:
 
-| Chave | Conteúdo |
-|---|---|
-| `theme_mode` | `light`, `dark` ou `system` |
-| `recent_files` | Até 10 registros JSON, cada um com **URI, nome do arquivo e data/hora do último acesso** |
+| Onde | Chave | Conteúdo |
+|---|---|---|
+| DataStore privado (`data/AppDataStore.kt`, arquivo `settings`) | `theme_mode` | `light`, `dark` ou `system` |
+| DataStore privado, arquivo `settings` | `recent_files` | Até 10 registros JSON, cada um com **URI, nome do arquivo e data/hora do último acesso** |
+| DataStore privado, arquivo `settings` | `has_seen_tutorial` | `true` depois que o tutorial de primeiro uso foi exibido (`data/OnboardingRepository.kt`) |
+| **SharedPreferences** privado (`data/LanguageRepository.kt`, arquivo `language`) | `app_language` | `system`, `pt-BR`, `es` ou `en` |
+
+A escolha de idioma é a **única** preferência guardada fora do DataStore, e a
+exceção tem motivo: ela é lida de forma síncrona em `Activity.attachBaseContext`,
+antes de os recursos da Activity existirem — uma leitura de DataStore ali
+bloquearia a thread principal em I/O de disco na abertura do aplicativo.
 
 Nada disso sai do aparelho, e tudo é excluído do backup do Google e da
 transferência entre aparelhos (`allowBackup="false"` + regras de extração).
@@ -73,18 +81,33 @@ O texto em edição vive em `EditorState.text` e no `TextFieldState` do Compose,
 é espelhado no `SavedStateHandle` (até 100 000 caracteres) para sobreviver à
 morte de processo. É memória, nunca disco.
 
-### 1.7. Link da política de privacidade
+### 1.7. Política de privacidade
 
-O item "Política de privacidade" do menu dispara `ACTION_VIEW` com a URL da
-política (`EditorScreen.kt:311`). **Quem acessa a rede é o navegador**, não o
-OpenTxt — o aplicativo não tem permissão de internet.
+A política é exibida **dentro do aplicativo**. O item "Política de privacidade"
+do menu do editor e da tela de configurações empurra a tela `Screen.Privacy`
+(`OpentxtApp.kt:96` e `OpentxtApp.kt:101`), renderizada por
+`ui/privacy/PrivacyScreen.kt` a partir das strings de `values/privacy.xml` e das
+traduções. Nenhuma conexão é aberta para mostrá-la.
+
+O único ponto que sai do aplicativo é o link no rodapé da própria política, que
+dispara `ACTION_VIEW` com a URL publicada (`PrivacyScreen.kt:270`) e só é
+acionado por toque explícito do usuário. **Quem acessa a rede é o navegador**,
+não o OpenTxt — o aplicativo não tem permissão de internet.
 
 ### 1.8. Ausência de transmissão própria
 
-- Nenhuma permissão declarada no manifesto, incluindo `INTERNET`.
+- Nenhuma permissão de acesso a dados, e nenhuma `INTERNET`. A única
+  `uses-permission` do manifesto mesclado é
+  `io.github.lucasmm96.opentxt.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`, de
+  nível de assinatura, acrescentada automaticamente pelas bibliotecas AndroidX;
+  ela não dá acesso a nenhum dado nem à rede.
 - Zero ocorrências de `googleapis`, `firebase`, `crashlytics`, `admob`,
   `analytics`, `okhttp` ou `retrofit` no DEX de release.
-- 60 dependências empacotadas, todas AndroidX ou kotlinx.
+- 126 bibliotecas na metadata de dependências do AAB
+  (`BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb`), todas
+  AndroidX, kotlinx ou utilitárias transitivas (`okio`, `listenablefuture`,
+  `jspecify`); nenhuma é SDK de anúncios, de análise ou de rede. As que não são
+  usadas são removidas do DEX pelo R8. Ver a nota de medição em `sources.md`.
 - Nenhum `WebView`, nenhum cliente HTTP.
 
 ---
@@ -108,6 +131,8 @@ localmente e não é enviado para fora do aparelho não precisa ser declarado**:
 
 - conteúdo dos documentos enquanto estão abertos (memória);
 - preferência de tema;
+- escolha de idioma da interface;
+- se o tutorial de primeiro uso já foi exibido;
 - lista de até dez arquivos recentes, incluindo nome e data;
 - estado de sessão no `SavedStateHandle`.
 
@@ -243,7 +268,7 @@ que o aplicativo não transmite dados.
 | Nenhuma coleta | Manifesto sem permissões; sem `INTERNET`; DEX sem SDK de coleta; nenhum cliente HTTP |
 | Nenhum compartilhamento | Sem `ACTION_SEND`, sem `createChooser`, sem API de compartilhamento no código |
 | Files and docs não é coletado | O conteúdo é lido e gravado localmente via `ContentResolver`; não há upload para servidor do desenvolvedor |
-| Processamento local | DataStore privado + memória; `allowBackup="false"` e regras de extração excluem tudo |
+| Processamento local | DataStore privado, SharedPreferences privado e memória; `allowBackup="false"` e regras de extração excluem tudo |
 | Nome de arquivo | Guardado em `recent_files` **apenas no aparelho**; não é transmitido |
 | Concessão persistente de URI | `takePersistableUriPermission` — é permissão de acesso, não coleta de dado |
 | Link da política | `ACTION_VIEW` para o navegador externo; o app não abre conexão |

@@ -60,7 +60,7 @@ confirmação.**
 
 | Pergunta | Resposta recomendada | Justificativa |
 |---|---|---|
-| O app pode atrair crianças inadvertidamente? | **Não** | Não há personagens, cores infantis, jogos, mascotes ou qualquer elemento de apelo infantil. A interface é um editor com barra de ferramentas e menu. |
+| O app pode atrair crianças inadvertidamente? | **Não** | Não há personagens, cores infantis, jogos, mascotes ou qualquer elemento de apelo infantil. A interface são telas utilitárias — tela inicial, editor com barra de ferramentas e menu, configurações e um tutorial de primeiro uso — sem animações de recompensa, linguagem infantil ou qualquer elemento de apelo a esse público. |
 | Presença na loja / programa Teacher Approved | **Não se candidatar** | O programa é para aplicativos destinados a crianças e salas de aula. |
 | O app é um aplicativo de notícias? | **Não** | Não publica nem agrega notícias. |
 

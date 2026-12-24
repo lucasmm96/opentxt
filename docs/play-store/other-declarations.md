@@ -1,7 +1,8 @@
 # Outras declarações do Play Console
 
 Onde: **Política e programas → Conteúdo do app**. Todas as respostas abaixo foram
-conferidas no código de `main` (`7d9c77d`).
+conferidas no código de `main` (`7d9c77d`) e revistas em 24/12/2026 contra o
+código da 0.2.0.
 
 ---
 
@@ -11,9 +12,9 @@ conferidas no código de `main` (`7d9c77d`).
 |---|---|
 | O app contém anúncios? | **Não** |
 
-**Justificativa:** nenhum SDK de publicidade nas 60 dependências empacotadas no
-AAB; zero ocorrências de `admob`, `ads` ou similares no DEX de release. A ficha
-não exibirá o selo "Contém anúncios".
+**Justificativa:** nenhum SDK de publicidade entre as 126 bibliotecas listadas na
+metadata de dependências do AAB; zero ocorrências de `admob`, `ads` ou similares
+no DEX de release. A ficha não exibirá o selo "Contém anúncios".
 
 ---
 
@@ -25,7 +26,10 @@ não exibirá o selo "Contém anúncios".
 
 **Justificativa:** não há login, cadastro, assinatura, área paga ou restrição por
 região. Confirmado no código atual: nenhum fluxo de autenticação em `app/src/`,
-nenhuma tela de conta. O aplicativo abre direto no editor.
+nenhuma tela de conta. O aplicativo abre na tela inicial, com atalhos para novo
+documento, abrir arquivo, recentes e configurações; ele só abre direto no editor
+quando um arquivo chega de outro aplicativo ou quando a sessão anterior foi
+restaurada com conteúdo (`OpentxtApp.kt:47-51`).
 
 Se o formulário pedir instruções de acesso, basta registrar que não são
 necessárias credenciais.
@@ -66,8 +70,11 @@ necessárias credenciais.
 | URL | `https://lucasmm96.github.io/opentxt/privacy/` |
 
 Publicada, acessível publicamente (HTTP 200), sem autenticação e com data de
-vigência registrada. O aplicativo também oferece o link internamente, no menu
-"Mais opções", conforme exigido pela Play.
+vigência registrada. O aplicativo também oferece a política internamente, como
+exigido pela Play: o item "Política de privacidade" está no menu do editor e na
+tela de configurações, e abre a política **dentro do aplicativo**
+(`ui/privacy/PrivacyScreen.kt`), sem depender do navegador. O link no rodapé da
+política, esse sim, entrega a URL ao navegador do sistema.
 
 ---
 

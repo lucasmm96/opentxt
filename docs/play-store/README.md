@@ -39,7 +39,8 @@ Levantadas durante a análise; a justificativa está em `checklist.md`, seção
    política; a Play exibe o nome da conta, que pode diferir.
 4. **Países/regiões de distribuição** — define obrigações adicionais, como a
    declaração de *trader status* para UE/Reino Unido.
-5. **`versionName` `0.1.0`** — mantido até agora; é decisão de produto.
+5. **`versionName` `0.2.0` (`versionCode` 2)** — já definido no código; a decisão
+   pendente é se o primeiro lançamento público deve sair como `1.0.0`.
 6. **Site oficial** — opcional na ficha; a Play aceita apenas o e-mail.
 
 ## Convenções

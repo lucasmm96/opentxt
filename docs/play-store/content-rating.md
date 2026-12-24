@@ -14,10 +14,14 @@ segue são as seções que se aplicam ao OpenTxt, com a resposta recomendada.
 
 ## Contexto que orienta as respostas
 
-O OpenTxt é um editor de texto. Ele **não traz conteúdo próprio**: não tem
-catálogo, feed, mídia, texto de terceiros ou qualquer conteúdo embarcado além de
-rótulos de interface. O que ele exibe é o arquivo que o próprio usuário escolheu
-abrir, no aparelho dele.
+O OpenTxt é um editor de texto. Ele **não traz conteúdo próprio de terceiros**:
+não tem catálogo, feed, mídia nem texto de terceiros. O único texto que o
+aplicativo embarca é escrito pelo próprio desenvolvedor: rótulos de interface,
+as páginas do tutorial de primeiro uso, o histórico de versões e o texto da
+política de privacidade. Nada disso é conteúdo de entretenimento ou de
+terceiros, e nenhuma dessas páginas trata de violência, sexo, drogas, apostas ou
+qualquer tema classificado. O que o aplicativo realmente exibe é o arquivo que o
+próprio usuário escolheu abrir, no aparelho dele.
 
 E ele **não é um canal de publicação**. Não existe envio, compartilhamento,
 feed, perfil, comentário ou qualquer mecanismo pelo qual um usuário veja o
@@ -38,7 +42,7 @@ gerado pelo usuário, e é o ponto mais sensível do questionário.
 | Violência sexual | **Não** | Idem. |
 | Nudez | **Não** | Idem. |
 | Conteúdo sexual | **Não** | Idem. |
-| Linguagem imprópria | **Não** | O aplicativo não contém texto próprio além de rótulos de interface. |
+| Linguagem imprópria | **Não** | O texto que o aplicativo embarca é do desenvolvedor — rótulos de interface, tutorial, histórico de versões e política de privacidade — e não contém linguagem imprópria. |
 | Drogas, álcool e tabaco | **Não** | Idem. |
 | Apostas com dinheiro real | **Não** | Não há apostas nem qualquer mecânica de azar. |
 | Apostas simuladas | **Não** | Idem. |
@@ -51,7 +55,7 @@ gerado pelo usuário, e é o ponto mais sensível do questionário.
 | O app permite que usuários interajam ou troquem conteúdo entre si? | **Não** | Não há contas, perfis, mensagens, comentários nem qualquer canal entre usuários. Verificado: nenhum `ACTION_SEND`, nenhum `createChooser`, nenhuma API de compartilhamento no código. |
 | O app compartilha a localização física do usuário com outros usuários? | **Não** | Nenhuma permissão de localização; nenhum acesso a localização em qualquer forma. |
 | O app permite comprar bens digitais? | **Não** | Nenhuma biblioteca de cobrança, nenhuma compra no app. |
-| O app dá acesso irrestrito à internet? | **Não** | Não há `WebView`, não há navegador embutido e o aplicativo não possui permissão `INTERNET`. O único link externo é a política de privacidade, entregue ao navegador do sistema — um aplicativo à parte. |
+| O app dá acesso irrestrito à internet? | **Não** | Não há `WebView`, não há navegador embutido e o aplicativo não possui permissão `INTERNET`. A política de privacidade é lida dentro do próprio aplicativo; o único link externo é o do rodapé dessa política, que entrega a URL ao navegador do sistema — um aplicativo à parte — e só por toque explícito. |
 | O app contém ou gera conteúdo de IA? | **Não** | Nenhum modelo, nenhuma API de IA, nenhuma geração de conteúdo. |
 
 ## Conteúdo gerado pelo usuário

@@ -45,7 +45,7 @@ Editor de texto sin conexión: abre, edita y guarda archivos sin anuncios.
 
 ## Descrição completa
 
-### Português (Brasil) — 2.511 caracteres
+### Português (Brasil) — 3.284 caracteres
 
 ```
 O OpenTxt é um editor de texto simples para Android. Ele abre, edita e salva arquivos de texto direto de onde eles estiverem, sem etapa de importação e sem criar uma biblioteca paralela dentro do aplicativo.
@@ -60,7 +60,7 @@ PRIVACIDADE
 • Não há anúncios, análise de uso, telemetria ou relatório de falhas.
 • O conteúdo dos documentos é processado apenas no seu aparelho e não é enviado a servidores do desenvolvedor.
 • Se você escolher salvar em um serviço de armazenamento externo, como uma pasta na nuvem, o arquivo é entregue ao provedor responsável por ele — como aconteceria em qualquer aplicativo do sistema. A escolha do provedor é sua, e vale a política de privacidade dele.
-• O aplicativo guarda localmente apenas sua preferência de tema e uma lista dos últimos dez arquivos abertos, com o nome de cada um.
+• O aplicativo guarda localmente apenas quatro informações: sua preferência de tema, sua escolha de idioma, se o tutorial de primeiro uso já foi exibido e uma lista dos últimos dez arquivos abertos, com o nome de cada um.
 • O aplicativo está fora do backup automático do Google e da transferência entre aparelhos.
 
 RECURSOS DE EDIÇÃO
@@ -72,6 +72,14 @@ RECURSOS DE EDIÇÃO
 • Tema claro, escuro ou seguindo o sistema
 • Abre arquivos enviados por outros aplicativos, pelo menu "Abrir com"
 
+TELA INICIAL E AJUSTES
+• Tela inicial com atalhos para criar um documento, abrir um arquivo e reabrir os recentes
+• Tela de configurações com tema, idioma, tutorial, histórico de versões e política de privacidade
+• Seletor de idioma: português, inglês, espanhol ou o idioma do aparelho, independente da configuração do sistema
+• Tutorial de primeiro uso, que pode ser revisto a qualquer momento em Configurações
+• Histórico de versões e política de privacidade dentro do aplicativo, sem abrir o navegador
+• Barra do editor mais enxuta, com um único menu, deixando mais espaço para o nome do arquivo
+
 CUIDADO COM OS ARQUIVOS
 • A codificação do arquivo é preservada ao salvar: arquivos em UTF-8 e em UTF-16 com marca de ordem de bytes são regravados na mesma codificação.
 • Um arquivo em codificação não reconhecida abre normalmente, mas não é sobrescrito — você escolhe onde salvar uma cópia em UTF-8.
@@ -79,10 +87,10 @@ CUIDADO COM OS ARQUIVOS
 • Arquivos acima de 5 MB são recusados com uma mensagem, em vez de travarem o aplicativo.
 
 IDIOMAS
-Português, inglês e espanhol.
+Português, inglês e espanhol, escolhidos dentro do aplicativo — inclusive a opção de seguir o idioma do aparelho.
 ```
 
-### English (en-US) — 2.176 caracteres
+### English (en-US) — 2.874 caracteres
 
 ```
 OpenTxt is a simple text editor for Android. It opens, edits and saves text files right where they live — no import step, and no parallel library created inside the app.
@@ -97,7 +105,7 @@ PRIVACY
 • No ads, no usage analytics, no telemetry, no crash reporting.
 • Document content is processed only on your device and is not sent to the developer's servers.
 • If you choose to save to an external storage service, such as a cloud folder, the file is handed to the provider that owns it — as it would be by any system app. The choice of provider is yours, and the provider's privacy policy applies.
-• The app stores only your theme preference and a list of the last ten files you opened, including each file name.
+• The app stores four things locally: your theme preference, your language choice, whether the first-run tour has already been shown, and a list of the last ten files you opened, including each file name.
 • The app is excluded from Google's automatic backup and from device-to-device transfer.
 
 EDITING
@@ -109,6 +117,14 @@ EDITING
 • Light, dark or follow-system theme
 • Opens files sent by other apps through "Open with"
 
+START SCREEN AND SETTINGS
+• A start screen with shortcuts to create a document, open a file and reopen recent files
+• A settings screen for theme, language, the tour, release notes and the privacy policy
+• Language picker: Portuguese, English, Spanish, or the device language, independent of the system setting
+• A first-run tour you can revisit at any time from Settings
+• Release notes and the privacy policy inside the app, without opening a browser
+• A leaner editor bar with a single menu, leaving more room for the file name
+
 LOOKING AFTER YOUR FILES
 • The file's encoding is preserved when saving: UTF-8 and UTF-16 files with a byte order mark are written back in the same encoding.
 • A file in an unrecognised encoding opens normally but is never overwritten — you choose where to save a UTF-8 copy.
@@ -116,10 +132,10 @@ LOOKING AFTER YOUR FILES
 • Files above 5 MB are refused with a message instead of freezing the app.
 
 LANGUAGES
-Portuguese, English and Spanish.
+Portuguese, English and Spanish, chosen inside the app — including the option to follow the device language.
 ```
 
-### Español (es-ES) — 2.549 caracteres
+### Español (es-ES) — 3.337 caracteres
 
 ```
 OpenTxt es un editor de texto sencillo para Android. Abre, edita y guarda archivos de texto justo donde están, sin paso de importación y sin crear una biblioteca paralela dentro de la aplicación.
@@ -134,7 +150,7 @@ PRIVACIDAD
 • No hay anuncios, análisis de uso, telemetría ni informes de fallos.
 • El contenido de los documentos se procesa solo en tu dispositivo y no se envía a servidores del desarrollador.
 • Si eliges guardar en un servicio de almacenamiento externo, como una carpeta en la nube, el archivo se entrega al proveedor responsable de él, como ocurriría con cualquier aplicación del sistema. La elección del proveedor es tuya y se aplica la política de privacidad de ese proveedor.
-• La aplicación guarda localmente solo tu preferencia de tema y una lista de los últimos diez archivos abiertos, con el nombre de cada uno.
+• La aplicación guarda localmente cuatro cosas: tu preferencia de tema, tu elección de idioma, si el tutorial de primer uso ya se mostró y una lista de los últimos diez archivos abiertos, con el nombre de cada uno.
 • La aplicación queda excluida de la copia de seguridad automática de Google y de la transferencia entre dispositivos.
 
 EDICIÓN
@@ -146,6 +162,14 @@ EDICIÓN
 • Tema claro, oscuro o según el sistema
 • Abre archivos enviados por otras aplicaciones desde "Abrir con"
 
+PANTALLA INICIAL Y AJUSTES
+• Pantalla inicial con atajos para crear un documento, abrir un archivo y reabrir los recientes
+• Pantalla de ajustes con tema, idioma, tutorial, historial de versiones y política de privacidad
+• Selector de idioma: portugués, inglés, español o el idioma del dispositivo, independiente de la configuración del sistema
+• Tutorial de primer uso, que puedes volver a ver cuando quieras desde Ajustes
+• Historial de versiones y política de privacidad dentro de la aplicación, sin abrir el navegador
+• Barra del editor más compacta, con un único menú, dejando más espacio para el nombre del archivo
+
 CUIDADO DE TUS ARCHIVOS
 • La codificación del archivo se conserva al guardar: los archivos UTF-8 y UTF-16 con marca de orden de bytes se reescriben en la misma codificación.
 • Un archivo con codificación no reconocida se abre con normalidad, pero nunca se sobrescribe: eliges dónde guardar una copia en UTF-8.
@@ -153,7 +177,7 @@ CUIDADO DE TUS ARCHIVOS
 • Los archivos de más de 5 MB se rechazan con un mensaje en lugar de bloquear la aplicación.
 
 IDIOMAS
-Portugués, inglés y español.
+Portugués, inglés y español, elegidos dentro de la aplicación — incluida la opción de seguir el idioma del dispositivo.
 ```
 
 ---
@@ -173,12 +197,19 @@ A Play exige este texto para cada versão enviada. Texto para a 0.2.0:
 
 ```
 - Tela inicial com atalhos para novo documento, abrir arquivo e recentes.
-- Tela de configurações para tema, idioma, tutorial e privacidade.
+- Tela de configurações para tema, idioma, tutorial, novidades e política de privacidade.
 - Seletor de idioma: português, espanhol e inglês, independente do aparelho.
 - Tutorial de primeiro uso.
 - Histórico de versões e política de privacidade dentro do app.
 - Barra do editor mais enxuta, com mais espaço para o nome do arquivo.
+- Botão de voltar na gaveta de arquivos recentes.
 ```
+
+O texto acima é uma versão condensada do histórico embutido no aplicativo
+(`values/changelog.xml`, `values-pt/changelog.xml`, `values-es/changelog.xml`).
+A condensação é necessária: a Play limita este campo a 500 caracteres, e a lista
+embutida em português tem 528. As duas listas precisam descrever a mesma versão
+— nenhuma deve anunciar algo que a outra não tenha.
 
 Para a primeira publicação (0.1.0), o texto sugerido era `Primeira versão.`
 
@@ -190,5 +221,5 @@ Estas formulações foram descartadas por não serem sustentadas pelo código:
 |---|---|---|
 | "Não usa nenhuma permissão" | O acesso a arquivos existe e passa pelo Storage Access Framework e por concessões de URI | "não solicita nenhuma permissão de acesso a dados ou recursos do aparelho" |
 | "Nenhum dado é enviado a nenhum servidor" | Se o usuário escolher um provedor em nuvem, o conteúdo gravado chega a esse provedor | O texto separa a ausência de servidores próprios da entrega ao provedor escolhido pelo usuário |
-| "Não guarda nenhuma informação" | Guarda a preferência de tema e até dez registros de arquivos recentes, com nome e data | A descrição informa exatamente esses dois itens |
+| "Não guarda nenhuma informação" | Guarda quatro itens: preferência de tema, escolha de idioma, se o tutorial já foi exibido e até dez registros de arquivos recentes, com nome e data | A descrição informa exatamente esses quatro itens |
 | "100% seguro" / "criptografia" | O aplicativo não acrescenta criptografia própria | O texto não faz afirmação alguma sobre isso |

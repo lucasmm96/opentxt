@@ -110,6 +110,28 @@ release, não presumida):
 - DEX descomprimido de 2,47 MB, abaixo do limite que aciona o requisito de
   otimização de fevereiro de 2027.
 
+### Como esses números foram medidos — e o que ainda falta medir
+
+As medidas saem do único AAB em disco,
+`app/build/outputs/bundle/release/app-release.aab`, gerado em 23/12/2026 e lido
+em 24/12/2026:
+
+| Medida | Valor | Como foi obtida |
+|---|---|---|
+| Arquivos `.so` | 8 | `base/lib/<abi>/` dentro do AAB — `libdatastore_shared_counter.so` e `libandroidx.graphics.path.so`, em quatro ABIs |
+| DEX descomprimido | 2.589.512 bytes (2,47 MiB) | tamanho de `base/dex/classes.dex` dentro do AAB |
+| Bibliotecas empacotadas | 126 | `BUNDLE-METADATA/com.android.tools.build.libraries/dependencies.pb` |
+
+**Esse AAB não é um artefato limpo da 0.1.0.** O manifesto dele ainda diz
+`versionCode` 1 / `versionName` 0.1.0, mas o DEX e o `mapping.txt` já contêm as
+telas da 0.2.0 (tela inicial, configurações, privacidade, tutorial e histórico de
+versões): é o conteúdo da 0.2.0 com o carimbo de versão antigo. As três medidas
+acima, portanto, descrevem o código atual, não o da 0.1.0.
+
+**Antes do upload:** regerar o AAB com `versionCode` 2 / `versionName` 0.2.0 e
+refazer as três medições nesse artefato, para que a ficha e esta tabela falem do
+arquivo que vai de fato para a Play.
+
 ---
 
 ## Obrigatório × recomendação
