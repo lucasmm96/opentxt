@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Privacy Policy, as text, for reading inside the app.
+
+  NOTE: this copy MIRRORS the official version published at
+  https://lucasmm96.github.io/opentxt/privacy/ (source: docs/privacy/index.html in
+  this repository). The two are not synchronised automatically: when the policy
+  changes, update both places — the HTML and all three privacy.xml files
+  (values, values-pt, values-es).
+
+  Block order is fixed by PRIVACY_BLOCKS in ui/privacy/PrivacyScreen.kt; adding a
+  section means an entry there and the matching keys here in all three locales.
+-->
+<resources>
+    <string name="privacy_title">Privacy Policy</string>
+    <string name="privacy_open_web">Open the official version in a browser</string>
+    <string name="privacy_meta">App: OpenTxt (Android) · Package: io.github.lucasmm96.opentxt\nApp owner: Lucas Menezes\nEffective date: 2 December 2026</string>
+    <string name="privacy_footer">Privacy Policy for the OpenTxt app. The official and most recent version is published at lucasmm96.github.io/opentxt/privacy.</string>
+
+    <string name="privacy_summary_lead">OpenTxt is a text editor that works entirely on your device. It neither collects nor transmits personal data to the developer or to third parties.</string>
+    <string-array name="privacy_summary_bullets">
+        <item>No account is required and there is no login.</item>
+        <item>The app has no internet access.</item>
+        <item>There are no ads, usage analytics, crash reports or tracking.</item>
+        <item>Your documents stay where you put them: the app makes no copies of them.</item>
+        <item>The app stores locally only your theme preference and a list of up to ten recent files, with each file name.</item>
+    </string-array>
+
+    <string name="privacy_s1_title">1. About this document and the app</string>
+    <string name="privacy_s1_p1">This Privacy Policy describes how the OpenTxt app, for the Android platform, handles information. It applies to the app distributed under the package identifier io.github.lucasmm96.opentxt.</string>
+    <string name="privacy_s1_p2">OpenTxt is a simple text editor. Its purpose is to let you create, open, read, edit and save text files (.txt and similar text formats) that are already on your device or in a storage service you use. The app is designed to work without an internet connection and without user accounts.</string>
+    <string name="privacy_s1_p3">OpenTxt is the product\'s trade name. The package identifier (io.github.lucasmm96.opentxt) and the other internal technical identifiers are written in lower case and are not part of the trade name.</string>
+    <string name="privacy_s1_p4">The party responsible for the app, as the controller of decisions about data processing in this app, is Lucas Menezes. This policy was drafted with reference to Brazilian personal data protection law, in particular the General Personal Data Protection Law (LGPD — Law No. 13.709/2018). The contact channel for privacy matters is given in section 11.</string>
+
+    <string name="privacy_s2_title">2. Intended audience</string>
+    <string name="privacy_s2_p1">OpenTxt is a general-purpose text editor, intended for the general public — anyone who wants to create or edit text files.</string>
+    <string name="privacy_s2_p2">The app was not developed specifically for children and is not a service directed at a child audience. The age ranges and content rating shown on Google Play are set separately, during the store publishing process.</string>
+
+    <string name="privacy_s3_title">3. Information the app processes</string>
+    <string name="privacy_s3_1_title">3.1. What the app does not do</string>
+    <string name="privacy_s3_1_p1">OpenTxt does not collect and does not transmit personal data to the developer or to third parties.</string>
+    <string name="privacy_s3_1_p2">The app does not require registration and does not ask you to provide identifying details in order to use it. In particular, the app does not collect or access:</string>
+    <string-array name="privacy_s3_1_bullets">
+        <item>your name, e-mail address, phone number or other details you provide for identification;</item>
+        <item>contacts, calendar, messages, calls or location;</item>
+        <item>device identifiers, advertising identifiers or user identifiers;</item>
+        <item>usage statistics, events, telemetry or crash reports.</item>
+    </string-array>
+    <string name="privacy_s3_1_p3">File metadata. To display and organise documents, the app processes locally the metadata of the files you choose — in particular the file name and the address that identifies it. That metadata is different from user identification data: it describes the file, not you. Even so, a file name may, by your own choice, contain personal information. That metadata is used only on your device and is not transmitted by the app to the developer or to third parties.</string>
+    <string name="privacy_s3_1_p4">The content of your documents is likewise not used by the app for any external purpose. The app requests no permission to access data or device resources, and it does not hold the internet permission, which technically prevents it from sending information over the network itself. There is no account creation and no user authentication.</string>
+
+    <string name="privacy_s3_2_title">3.2. What the app stores on your device</string>
+    <string name="privacy_s3_2_p1">In order to work, OpenTxt stores two pieces of information in the app\'s own private area — an area Android protects and other apps cannot reach:</string>
+    <string-array name="privacy_s3_2_bullets">
+        <item>Your theme preference (light, dark or follow system).</item>
+        <item>The list of recent files, with at most ten items. For each item the app stores the file address, the file name and the date and time of the last access. That list is what allows a document used a short while ago to be reopened quickly. Each item can be removed individually from inside the app.</item>
+    </string-array>
+    <string name="privacy_s3_2_p2">This information is not sent to the developer or to third parties, and it is not included in cloud backup or in transfer to another device (see section 5).</string>
+    <string name="privacy_s3_2_callout">An important distinction. Removing a file from the recent files list erases the record of that file — address, name and date — kept by the app. That removal does not automatically revoke the file access permission granted by Android when you opened it. They are two different things: the record the app keeps and the permission granted by the operating system. See section 4.</string>
+
+    <string name="privacy_s3_3_title">3.3. What stays in memory only, temporarily</string>
+    <string name="privacy_s3_3_p1">While you are editing, the content of the open document stays in the device\'s memory. So that your work is not lost when the screen rotates or when the system needs to free memory, Android may keep a temporary copy of the text being edited — also in memory only, never on disk. That temporary copy is discarded when the app is closed. Owing to a technical limitation, documents over 100,000 characters are not included in that temporary copy.</string>
+
+    <string name="privacy_s4_title">4. How your documents are handled</string>
+    <string name="privacy_s4_p1">OpenTxt does not copy your files into the app and keeps no document library of its own. The content of your documents remains under your control: the file stays exactly where it is, and the app only reads it and writes it back to its original location. The app does not send document content to the developer or to third-party servers.</string>
+    <string name="privacy_s4_p2">The flow works like this:</string>
+    <string-array name="privacy_s4_bullets">
+        <item>You choose the file. The selection is made with Android\'s own file picker (Storage Access Framework). The app does not scan device storage looking for files.</item>
+        <item>Android grants access to that file only. Permission is given by the system, file by file, not as broad access to storage.</item>
+        <item>The app reads the content directly from the file and displays it on screen. Reading, word, character and line counting, and find and replace all happen entirely on your device.</item>
+        <item>When you save, the app writes to the chosen file. The write replaces the previous content of that file. The app creates no backups and keeps no previous versions.</item>
+        <item>The app may retain access to a file it has already opened. So that the recent files list works, the app asks Android to keep the access permission for that specific file, when the file provider allows this kind of lasting permission. While it exists, the app can re-read and rewrite that file without asking for confirmation again. That permission is managed by the operating system and is independent of the recent files list. Removing an item from the list erases only the record kept by the app and does not automatically end the permission granted by Android. The permission ceases to apply when you uninstall the app or revoke it in Android settings, in the permissions and file access section. The app discards from the recent files list any items whose files can no longer be read.</item>
+    </string-array>
+    <string name="privacy_s4_sub_title">Files received from other apps</string>
+    <string name="privacy_s4_sub_p1">OpenTxt can be opened by other apps through the “Open with” or “Edit with” options. In that case it receives from the source app the address of a file and displays it for editing, using Android\'s own file-sharing mechanism. The app receives nothing beyond the file you decided to open.</string>
+    <string name="privacy_s4_sub_p2">If you edit and save that document, the write goes to the file indicated by the address received, through the provider responsible for it. Depending on the provider and the source app, that change may be visible to the app that sent the file. OpenTxt does not control that behaviour, which follows from how Android shares files between apps.</string>
+    <string name="privacy_s4_sub_p3">That integration is different from a sharing feature. OpenTxt does not have a function of its own for sending or sharing documents with other apps or services: it can receive files, but it does not send them anywhere.</string>
+
+    <string name="privacy_s5_title">5. Storage and retention</string>
+    <string-array name="privacy_s5_bullets">
+        <item>Theme preference and recent files list: these stay in the app\'s private area. The list holds at most ten records. A record can cease to exist in three ways: manual removal of the item inside the app; automatic discarding of items whose files can no longer be read, checked when the list is opened; and removal of all app data in Android settings or by uninstalling.</item>
+        <item>File access permission: this is managed by Android, not by the app, and it is independent of the recent files list. Removing an item from the list does not revoke it. It remains valid while the app is installed, unless you revoke it in Android settings. Uninstalling the app ends it.</item>
+        <item>Document content: the app keeps no persistent copy of document content in its own internal files or in a database. While a document is open for editing, its content stays temporarily in the device\'s memory, as described in section 3.3.</item>
+        <item>Backup and transfer: the app is excluded from Google\'s automatic cloud backup and from data transfer between devices. This means that, when you uninstall the app or change device, the theme preference and the recent files list are not restored.</item>
+        <item>Uninstalling: when you uninstall OpenTxt, the information it kept on the device is removed by Android itself.</item>
+    </string-array>
+
+    <string name="privacy_s6_title">6. Data sharing</string>
+    <string name="privacy_s6_p1">OpenTxt does not share, sell, rent or transfer data to third parties. The app sends no data to the developer\'s servers or to analytics, advertising or tracking tools. That does not prevent, however, the content of a document from reaching an external service by another route: if you open and save a file made available by an external provider — including a cloud storage service — chosen by you in Android\'s file picker, the content written is delivered to the provider responsible for that file. That transfer follows from your choice of provider and from how Android works, not from a transmission made by OpenTxt on its own initiative.</string>
+    <string name="privacy_s6_p2">The app also does not control and does not prevent data processing carried out by other parties, among them: other apps installed on your device, the file providers you choose in Android\'s picker, and the operating system itself. Those parties follow their own policies and settings, over which OpenTxt has no influence.</string>
+
+    <string name="privacy_s7_title">7. Third-party libraries and services</string>
+    <string name="privacy_s7_p1">The following were not identified in the version of the app examined:</string>
+    <string-array name="privacy_s7_bullets">
+        <item>advertising SDKs or any form of advertising;</item>
+        <item>usage analytics, telemetry or tracking tools;</item>
+        <item>crash reporting or error monitoring services;</item>
+        <item>social networks, third-party authentication or login services;</item>
+        <item>the developer\'s own cloud storage services;</item>
+        <item>data transmission mechanisms implemented by the app.</item>
+    </string-array>
+    <string name="privacy_s7_p2">The software libraries identified in the app belong to the AndroidX and Kotlin ecosystem. This description is limited to the dependencies actually verified in this version of the app and is not a statement about the behaviour of every existing library or external service.</string>
+    <string name="privacy_s7_p3">Android\'s file picker. When you choose a document, the app delegates the selection to the system. If you choose a file hosted in an external service, such as a cloud storage service, it is that service that provides the file to Android, under its own privacy policies. OpenTxt sends nothing to that service.</string>
+    <string name="privacy_s7_p4">Google Play. When the app is obtained through Google Play, Google processes data related to the distribution and use of the store — such as download, installation and crash information — under the company\'s own policies. That processing takes place in the context of the store and is independent of how the app works, and the app sends no data to Google. The developer has no control over that processing, but can consult aggregate metrics about the app in the Play Console.</string>
+    <string name="privacy_s7_p5">This page. This policy is published through GitHub Pages. GitHub may record technical access data for the page, such as IP address and visit date, under GitHub\'s own policies. That hosting concerns only this policy\'s website and has no relation to how the app works.</string>
+
+    <string name="privacy_s8_title">8. Information security</string>
+    <string-array name="privacy_s8_bullets">
+        <item>No network access. The app does not hold the internet permission, which technically prevents it from sending any information over the network itself.</item>
+        <item>The app\'s private area. The little information stored stays in OpenTxt\'s private area, protected by Android\'s app isolation.</item>
+        <item>Device protection. Protecting the information also depends on the device\'s own features, such as Android storage encryption and screen lock. The app adds no encryption of its own to the information it stores.</item>
+        <item>No automatic backup. Since the app does not back up, keep your own copies of important files. A saved file replaces the previous content and there is no version history.</item>
+    </string-array>
+
+    <string name="privacy_s9_title">9. Your controls and responsibilities</string>
+    <string name="privacy_s9_1_title">9.1. What you control</string>
+    <string name="privacy_s9_1_p1">Since OpenTxt does not collect data and does not transmit it to the developer, there is no personal data held by the developer relating to use of the app. The information that exists stays on your device and you control it directly. At any time you can:</string>
+    <string-array name="privacy_s9_1_bullets">
+        <item>remove items from the recent files list inside the app — which erases the record kept by the app but does not revoke the access permission granted by Android (see section 4);</item>
+        <item>revoke, in Android settings, the access permission for specific files — this is the operation that actually ends the app\'s access to those files;</item>
+        <item>change the theme preference;</item>
+        <item>clear the app\'s data in Android settings;</item>
+        <item>uninstall the app, which removes everything it kept and ends the permissions granted.</item>
+    </string-array>
+    <string name="privacy_s9_1_p2">Questions or requests relating to the privacy of this app can be sent through the channel given in section 11.</string>
+    <string name="privacy_s9_2_title">9.2. Your responsibilities</string>
+    <string-array name="privacy_s9_2_bullets">
+        <item>You are responsible for the files you open and edit. When you save, the previous content of that file is replaced, with no possibility of undoing it after the app is closed.</item>
+        <item>You are responsible for your own backups. The app backs up neither your documents nor the recent files list.</item>
+        <item>You are responsible for the content of your files. The app only displays and writes what you provide; it does not filter, classify or analyse the content.</item>
+        <item>You are responsible for the security of your device. Keeping the system up to date and the screen locked with a password, biometrics or another available method is recommended.</item>
+    </string-array>
+
+    <string name="privacy_s10_title">10. Changes to this policy</string>
+    <string name="privacy_s10_p1">This policy may be updated to reflect changes in the app or in applicable law. The effective date of the version in force will always be shown at the top of this document. We recommend that you consult this page periodically.</string>
+    <string name="privacy_s10_p2">There are currently no plans to implement data collection in the app. Should a future change come to involve data collection or transmission by the app, this policy will be updated before the corresponding version of the app is published.</string>
+
+    <string name="privacy_s11_title">11. Contact</string>
+    <string name="privacy_s11_p1">For questions, requests or complaints relating to privacy and data processing in this app, please get in touch:</string>
+    <string name="privacy_s11_p2">E-mail: contato.lmmapps@outlook.com.br\nApp owner: Lucas Menezes</string>
+</resources>

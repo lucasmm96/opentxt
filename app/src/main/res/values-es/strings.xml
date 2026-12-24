@@ -12,11 +12,41 @@
     <string name="action_redo">Rehacer</string>
     <string name="action_search">Buscar</string>
     <string name="action_privacy_policy">Política de privacidad</string>
+    <string name="action_back">Atrás</string>
 
     <!-- Theme picker -->
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
     <string name="theme_system">Seguir el sistema</string>
+
+    <!-- Start screen -->
+    <string name="start_new_document">Nuevo documento</string>
+    <string name="start_open_file">Abrir archivo</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_tutorial">Cómo usar</string>
+    <string name="settings_changelog">Novedades</string>
+    <string name="settings_about">Acerca de</string>
+    <string name="settings_version">Versión %1$s</string>
+    <string name="settings_contact">Contacto: contato.lmmapps@outlook.com.br</string>
+
+    <!-- Language picker. Each language is named in its own language, in every
+         locale: a user who picked the wrong one must still recognise the way back. -->
+    <string name="language_system">Seguir el sistema</string>
+    <string name="language_portuguese">Português (Brasil)</string>
+    <string name="language_spanish">Español</string>
+    <string name="language_english">English</string>
+
+    <!-- Release notes -->
+    <string name="changelog_current">Versión actual</string>
+
+    <!-- First-run tour -->
+    <string name="tutorial_skip">Omitir</string>
+    <string name="tutorial_next">Siguiente</string>
+    <string name="tutorial_start">Empezar</string>
 
     <!-- Recents drawer -->
     <string name="recents_title">Archivos recientes</string>

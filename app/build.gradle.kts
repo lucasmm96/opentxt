@@ -82,6 +82,16 @@ android {
         }
     }
 
+    bundle {
+        language {
+            // The app has its own language picker (see LanguageRepository), so it
+            // cannot rely on Play delivering only the device's language split: a
+            // user who switches to Spanish on a Portuguese phone would otherwise
+            // fall back to English. Shipping all three locales costs a few KB.
+            enableSplit = false
+        }
+    }
+
     lint {
         lintConfig = file("lint.xml")
         // Warnings should not silently accumulate, but they should not break

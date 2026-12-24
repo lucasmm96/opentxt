@@ -1,7 +1,5 @@
 package com.opentxt.app.ui
 
-import android.content.Context
-import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -25,9 +23,9 @@ import androidx.compose.material.icons.automirrored.filled.Redo
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.automirrored.outlined.InsertDriveFile
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.FolderOpen
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material.icons.outlined.Search
@@ -70,7 +68,6 @@ import androidx.compose.ui.input.key.isShiftPressed
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -86,18 +83,11 @@ import kotlinx.coroutines.launch
 /** Suggested name for a document that has never been saved. */
 private const val DEFAULT_FILE_NAME = "untitled.txt"
 
-/**
- * Where the published privacy policy lives. The same address is recorded in the
- * Play listing, and the app links to it rather than shipping a copy so the two
- * cannot drift apart.
- */
-private const val PRIVACY_POLICY_URL = "https://lucasmm96.github.io/opentxt/privacy/"
-
 /** What the user asked for that had to wait on the unsaved-changes dialog. */
 private sealed interface PendingAction {
     data object NewDocument : PendingAction
     data object OpenDocument : PendingAction
-    data object Exit : PendingAction
+    data object Close : PendingAction
     data class OpenIncoming(val uri: Uri) : PendingAction
 }
 
@@ -110,7 +100,8 @@ private sealed interface PendingAction {
 fun EditorScreen(
     viewModel: EditorViewModel,
     incomingFile: IncomingFile?,
-    onExit: () -> Unit,
+    onClose: () -> Unit,
+    onOpenPrivacy: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -118,7 +109,6 @@ fun EditorScreen(
     // LocalResources, not LocalContext.getString: only the former invalidates on
     // a configuration change, so messages pick up a new locale or theme.
     val resources = LocalResources.current
-    val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val drawerState = rememberDrawerState(DrawerValue.Closed)
@@ -169,7 +159,13 @@ fun EditorScreen(
         when (action) {
             PendingAction.NewDocument -> viewModel.newDocument()
             PendingAction.OpenDocument -> openLauncher.launch(arrayOf("text/*"))
-            PendingAction.Exit -> onExit()
+            // Closing the document, not just the screen: the start screen
+            // underneath must never be shown over unsaved work.
+            PendingAction.Close -> {
+                viewModel.newDocument()
+                onClose()
+            }
+
             is PendingAction.OpenIncoming -> viewModel.openDocument(action.uri)
         }
     }
@@ -179,7 +175,7 @@ fun EditorScreen(
         if (state.isDirty) blockedAction = action else run(action)
     }
 
-    BackHandler { request(PendingAction.Exit) }
+    BackHandler { request(PendingAction.Close) }
 
     // Files pushed in from other apps (file managers, mail clients…).
     LaunchedEffect(incomingFile) {
@@ -229,6 +225,7 @@ fun EditorScreen(
         drawerContent = {
             RecentFilesDrawer(
                 recentFiles = recentFiles,
+                onClose = { scope.launch { drawerState.close() } },
                 onOpen = { file ->
                     scope.launch { drawerState.close() }
                     // Going through request() means a recents tap gets the same
@@ -261,7 +258,7 @@ fun EditorScreen(
                 },
                 onSearch = { searchVisible = true },
                 onThemeChange = viewModel::setThemeMode,
-                onPrivacyPolicy = { context.openWebPage(PRIVACY_POLICY_URL) },
+                onPrivacyPolicy = onOpenPrivacy,
             ),
             modifier = Modifier.imePadding(),
         )
@@ -297,18 +294,6 @@ fun EditorScreen(
             },
         )
     }
-}
-
-/**
- * Hands [url] to whatever the system uses for web links.
- *
- * The policy is a web page, so it is opened by the browser rather than rendered
- * inside the app: the editor keeps working offline and needs no network
- * permission of its own. A device with no browser to handle the link simply does
- * nothing, which is not worth interrupting the user over.
- */
-private fun Context.openWebPage(url: String) {
-    runCatching { startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
 }
 
 /**
@@ -384,14 +369,6 @@ private fun EditorScaffold(
         snackbarHost = { SnackbarHost(snackbarHostState) },
         topBar = {
             TopAppBar(
-                navigationIcon = {
-                    IconButton(onClick = actions.onOpenRecents) {
-                        Icon(
-                            imageVector = Icons.Filled.Menu,
-                            contentDescription = stringResource(R.string.recents_title),
-                        )
-                    }
-                },
                 title = {
                     Text(
                         text = state.titleText(),
@@ -442,6 +419,20 @@ private fun EditorScaffold(
                             expanded = overflowOpen,
                             onDismissRequest = { overflowOpen = false },
                         ) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.recents_title)) },
+                                onClick = {
+                                    overflowOpen = false
+                                    actions.onOpenRecents()
+                                },
+                                leadingIcon = {
+                                    Icon(
+                                        Icons.Outlined.History,
+                                        contentDescription = null,
+                                    )
+                                },
+                            )
+                            HorizontalDivider()
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.action_new)) },
                                 onClick = {

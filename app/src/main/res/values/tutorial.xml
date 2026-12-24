@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  First-run tour copy. The page order is fixed by TUTORIAL_PAGES in
+  ui/tutorial/TutorialData.kt; adding a page means a new pair here in all three
+  locales plus an entry there.
+-->
+<resources>
+    <string name="tutorial_p1_title">Welcome to opentxt</string>
+    <string name="tutorial_p1_body">A simple text editor that works entirely on your device. No account, no ads, no internet access.</string>
+
+    <string name="tutorial_p2_title">Create and open</string>
+    <string name="tutorial_p2_body">Start a blank document or open a text file that is already on your device. Your files stay where they are: the app never copies them.</string>
+
+    <string name="tutorial_p3_title">Edit</string>
+    <string name="tutorial_p3_body">Write with live word, character and line counts, and undo or redo whenever you need to.</string>
+
+    <string name="tutorial_p4_title">Find and replace</string>
+    <string name="tutorial_p4_body">Find passages in the text and replace them all at once, with an option to match case.</string>
+
+    <string name="tutorial_p5_title">Recent files</string>
+    <string name="tutorial_p5_body">Reopen your latest files straight from the start screen, or from the editor\'s menu.</string>
+
+    <string name="tutorial_p6_title">Theme and language</string>
+    <string name="tutorial_p6_body">Choose light, dark or follow system, and change the app\'s language in Settings.</string>
+
+    <string name="tutorial_p7_title">Privacy</string>
+    <string name="tutorial_p7_body">No data collection and no network access. Read the full privacy policy in Settings.</string>
+</resources>

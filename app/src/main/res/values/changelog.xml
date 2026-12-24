@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Release notes, one string-array per version. The version number itself lives
+  in ui/changelog/ChangelogData.kt and must match `versionName` in
+  app/build.gradle.kts, because that is what the "current version" badge
+  compares against.
+-->
+<resources>
+    <string-array name="changelog_0_1_0">
+        <item>Text editor with live word, character and line counts.</item>
+        <item>Find and replace, with an option to match case.</item>
+        <item>Undo and redo, including Ctrl+Z and Ctrl+Y on a physical keyboard.</item>
+        <item>Files are opened and written in place through the Android file picker, with no copies kept inside the app.</item>
+        <item>A list of up to ten recent files, reopened in one tap.</item>
+        <item>Light, dark or follow-system theme, with dynamic colour on Android 12 and above.</item>
+        <item>UTF-8 files, plus legacy text encodings.</item>
+        <item>A start screen with shortcuts for a new document, opening a file, and recent files.</item>
+        <item>Privacy policy and release notes built into the app.</item>
+        <item>A first-run tour you can revisit at any time.</item>
+        <item>Language picker: Portuguese, Spanish and English, independent of the device language.</item>
+        <item>No data collection, no ads and no internet access.</item>
+    </string-array>
+</resources>

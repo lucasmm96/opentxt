@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Texto do tutorial de primeiro uso. A ordem das páginas é definida por
+  TUTORIAL_PAGES em ui/tutorial/TutorialData.kt; adicionar uma página exige um
+  novo par aqui nos três idiomas e uma entrada lá.
+-->
+<resources>
+    <string name="tutorial_p1_title">Bem-vindo ao opentxt</string>
+    <string name="tutorial_p1_body">Um editor de texto simples, que funciona inteiramente no seu aparelho. Sem conta, sem anúncios e sem acesso à internet.</string>
+
+    <string name="tutorial_p2_title">Criar e abrir</string>
+    <string name="tutorial_p2_body">Comece um documento em branco ou abra um arquivo de texto que já está no seu aparelho. Seus arquivos continuam onde estão: o app não faz cópias deles.</string>
+
+    <string name="tutorial_p3_title">Editar</string>
+    <string name="tutorial_p3_body">Escreva com contadores de palavras, caracteres e linhas, além de desfazer e refazer quando precisar.</string>
+
+    <string name="tutorial_p4_title">Buscar e substituir</string>
+    <string name="tutorial_p4_body">Encontre trechos no texto e substitua todos de uma vez, com a opção de diferenciar maiúsculas e minúsculas.</string>
+
+    <string name="tutorial_p5_title">Arquivos recentes</string>
+    <string name="tutorial_p5_body">Reabra rapidamente os últimos arquivos, direto da tela inicial ou pelo menu do editor.</string>
+
+    <string name="tutorial_p6_title">Tema e idioma</string>
+    <string name="tutorial_p6_body">Escolha entre claro, escuro ou seguir o sistema, e mude o idioma do app nas configurações.</string>
+
+    <string name="tutorial_p7_title">Privacidade</string>
+    <string name="tutorial_p7_body">Sem coleta de dados e sem acesso à rede. Leia a política de privacidade completa nas configurações.</string>
+</resources>
