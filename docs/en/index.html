@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenTxt — offline text editor for Android</title>
+<meta name="description" content="A simple text editor for Android that opens, edits and saves files right where they are. No account, no ads, no permissions and no internet access.">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="pt-BR" href="https://lucasmm96.github.io/opentxt/">
+<link rel="alternate" hreflang="en" href="https://lucasmm96.github.io/opentxt/en/">
+<link rel="alternate" hreflang="es" href="https://lucasmm96.github.io/opentxt/es/">
+<link rel="alternate" hreflang="x-default" href="https://lucasmm96.github.io/opentxt/">
+</head>
+<body>
+
+<a class="skip-link" href="#content">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="../">open<span>txt</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#documentation">Documentation</a>
+      <a href="#privacy">Privacy</a>
+      <a href="https://github.com/lucasmm96/opentxt">GitHub</a>
+    </nav>
+    <div class="lang-switch" aria-label="Language">
+      <a href="../" lang="pt-BR" hreflang="pt-BR">PT</a>
+      <span aria-current="true" lang="en">EN</span>
+      <a href="../es/" lang="es" hreflang="es">ES</a>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Android · offline · open source</p>
+        <h1>Your text, where it already is.</h1>
+        <p class="lede">
+          OpenTxt opens, edits and saves text files right where they live. No
+          import step, no parallel library inside the app, and no copy left
+          behind.
+        </p>
+        <div class="actions">
+          <a class="button button--primary" href="https://play.google.com/store/apps/details?id=io.github.lucasmm96.opentxt&amp;hl=en">
+            Get it on Google Play
+          </a>
+          <a class="button button--ghost" href="#documentation">Read the documentation</a>
+        </div>
+        <p class="hero-note">
+          Android 8.0 or newer · Portuguese, Spanish and English · No account, no
+          ads, no permissions
+        </p>
+      </div>
+      <div class="phone">
+        <img src="../assets/screenshots/start-light.png" width="540" height="1041"
+             alt="OpenTxt start screen, with the New document and Open file buttons and the list of recent files.">
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <h2>Why it is different</h2>
+      <p class="lede">
+        Most Android text editors either ask for broad storage access, copy your
+        files into a folder of their own, or depend on a connection. OpenTxt does
+        one thing, and does it without any of that.
+      </p>
+      <ul class="cards cards--four">
+        <li class="card">
+          <span class="icon" aria-hidden="true">⊘</span>
+          <h3>No permissions</h3>
+          <p>
+            The app declares no dangerous permissions. Access comes from Android's
+            own file picker, file by file, and applies only to the file you chose.
+          </p>
+        </li>
+        <li class="card">
+          <span class="icon" aria-hidden="true">⌁</span>
+          <h3>Truly offline</h3>
+          <p>
+            The app has no internet permission — which technically prevents it
+            from sending anything over the network. There are no ads, no usage
+            analytics and no crash reporting.
+          </p>
+        </li>
+        <li class="card">
+          <span class="icon" aria-hidden="true">⇄</span>
+          <h3>The file does not move</h3>
+          <p>
+            Nothing is copied into the app. You edit the original file and save to
+            it. If you uninstall OpenTxt one day, your documents stay exactly
+            where they were.
+          </p>
+        </li>
+        <li class="card">
+          <span class="icon" aria-hidden="true">⌘</span>
+          <h3>Three languages</h3>
+          <p>
+            Portuguese, Spanish and English, chosen inside the app and independent
+            of the device language. The documentation is in all three too.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>What you can do</h2>
+
+      <div class="feature-group">
+        <h3>Editing</h3>
+        <ul class="feature-list feature-list--two">
+          <li>Full-screen editor in a monospaced font, so columns line up</li>
+          <li>Undo and redo, with <kbd>Ctrl+Z</kbd>, <kbd>Ctrl+Shift+Z</kbd> and <kbd>Ctrl+Y</kbd> on a physical keyboard</li>
+          <li>Find and replace, with an option to match case and a match counter</li>
+          <li>Word, character and line counts updated as you type</li>
+          <li>Light, dark or follow-system theme, with dynamic colour on Android 12 or newer</li>
+          <li>A first-run tour, which you can revisit at any time in Settings</li>
+        </ul>
+      </div>
+
+      <div class="feature-group">
+        <h3>Files</h3>
+        <ul class="feature-list feature-list--two">
+          <li>New, open, save and save as, all through Android's file picker</li>
+          <li>A list of the last ten files, on the start screen and in a drawer in the editor</li>
+          <li>Opens files sent by other apps, through the “Open with” menu</li>
+          <li>A warning before discarding unsaved changes, on any path that switches document</li>
+          <li>The text being edited survives screen rotation and process death</li>
+          <li>Built-in release notes, with what's new in each release</li>
+        </ul>
+      </div>
+
+      <div class="feature-group">
+        <h3>Looking after your files</h3>
+        <ul class="feature-list feature-list--two">
+          <li>The encoding is preserved when saving: UTF-8 and UTF-16 with a byte order mark are written back in the same encoding</li>
+          <li>A file in an unrecognised encoding opens normally but is never overwritten — you choose where to save the UTF-8 copy</li>
+          <li>Every write is confirmed by reading the file back, so the app never reports a save that did not happen</li>
+          <li>Files above 5 MB are refused with a message instead of freezing the app</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <div class="wrap">
+      <h2>What it looks like</h2>
+      <ul class="shots">
+        <li>
+          <figure>
+            <div class="phone">
+              <img src="../assets/screenshots/start-light.png" width="540" height="1041" loading="lazy"
+                   alt="Start screen: New document, Open file and the list of recent files.">
+            </div>
+            <figcaption>Start screen</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <div class="phone">
+              <img src="../assets/screenshots/editor-light.png" width="540" height="1041" loading="lazy"
+                   alt="Editor with a document open and the word, character and line counts in the status bar.">
+            </div>
+            <figcaption>Editor, light theme</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <div class="phone">
+              <img src="../assets/screenshots/settings-light.png" width="540" height="1041" loading="lazy"
+                   alt="Settings screen, with the theme options and the language picker.">
+            </div>
+            <figcaption>Settings</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <div class="phone">
+              <img src="../assets/screenshots/editor-dark.png" width="540" height="1041" loading="lazy"
+                   alt="The same editor in the dark theme.">
+            </div>
+            <figcaption>Editor, dark theme</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="documentation">
+    <div class="wrap">
+      <h2>Documentation</h2>
+      <p class="lede">
+        The project wiki is the single source of truth: every page was written
+        from the code's real behaviour, and anything that is not implemented is
+        recorded as a limitation, never as a feature.
+      </p>
+
+      <div class="index-grid">
+        <div>
+          <h3>Using the app</h3>
+          <ul>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Overview">Overview and goals</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Requisitos">Requirements and compatibility</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Instalacao">Installation and first steps</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Interface">Interface and navigation</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Documentos">Creating, opening, editing and saving</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-FluxosArquivos">File flows</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Recentes">Recent files</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Preferencias">Preferences and settings</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Permissoes">Permissions and file access</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Armazenamento">Storage and providers</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Internacionalizacao">Available languages</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Acessibilidade">Accessibility</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Understanding the limits</h3>
+          <ul>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Codificacoes">Text encodings</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-CodificacoesLegadas">Files with legacy encodings</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-LimitesTamanho">File size limits</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-LimitesEscrita">Reading and writing limitations</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-LimitesConhecidas">Known limitations</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Erros">Error handling</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-SolucaoProblemas">Troubleshooting</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Developing</h3>
+          <ul>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Arquitetura">Architecture and internal organisation</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Componentes">Components and responsibilities</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-FluxosInternos">Internal flows</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Testes">Automated tests</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Desenvolvimento">Development environment</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Emulador">Emulator for manual testing</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Build">Build process</a></li>
+            <li><a href="https://github.com/lucasmm96/opentxt/wiki/en-Release">Release process</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Other languages</h3>
+          <ul>
+            <li><a href="../">Versão em português</a></li>
+            <li><a href="../es/">Versión en español</a></li>
+            <li>
+              <a href="https://github.com/lucasmm96/opentxt/wiki/en-Home">Documentation in English</a>
+              <span class="hint">Wiki pages with the <code>en-</code> prefix</span>
+            </li>
+            <li>
+              <a href="https://github.com/lucasmm96/opentxt/wiki/es-Home">Documentación en español</a>
+              <span class="hint">Wiki pages with the <code>es-</code> prefix</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2>Privacy</h2>
+      <div class="callout">
+        <p>
+          <strong>OpenTxt neither collects nor transmits personal data</strong> —
+          not to the developer, and not to third parties.
+        </p>
+        <ul>
+          <li>No account is required and there is no login.</li>
+          <li>The app has no internet access, which technically prevents it from sending anything over the network.</li>
+          <li>There are no ads, usage analytics, crash reports or tracking.</li>
+          <li>Your documents stay where you put them: the app makes no copies of them.</li>
+          <li>Locally, the app stores only your theme preference, your language, a list of up to ten recent files and whether the tour has been seen.</li>
+          <li>The app is excluded from Google's automatic backup and from device-to-device transfer.</li>
+        </ul>
+        <p>
+          <a href="../privacy/en/"><strong>Read the full privacy policy</strong></a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Project links">
+      <a href="https://play.google.com/store/apps/details?id=io.github.lucasmm96.opentxt&amp;hl=en">Google Play</a>
+      <a href="https://github.com/lucasmm96/opentxt">Repository</a>
+      <a href="https://github.com/lucasmm96/opentxt/issues">Issues and suggestions</a>
+      <a href="https://github.com/lucasmm96/opentxt/wiki">Wiki</a>
+      <a href="../privacy/en/">Privacy policy</a>
+      <a href="../">Português</a>
+      <a href="../es/">Español</a>
+    </nav>
+    <p>
+      OpenTxt is licensed under the MIT licence. The app name and icon are not
+      covered by the licence. The release history is on the wiki's
+      <a href="https://github.com/lucasmm96/opentxt/wiki/en-Release">release page</a>.
+    </p>
+    <p>
+      Contact: <a href="mailto:contato.lmmapps@outlook.com.br">contato.lmmapps@outlook.com.br</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
