@@ -8,7 +8,7 @@
 
 ```xml
 <manifest ...>
-    <!-- nenhuma permissão de armazenamento ou internet -->
+    <!-- ningún permiso de almacenamiento ni de internet -->
 </manifest>
 ```
 

@@ -163,7 +163,8 @@ Android al archivo. Son dos cosas distintas.
 
 ### Solución
 
-1. Escribe de vuelta hasta el contenido guardado o.
+1. Escribe de vuelta hasta el contenido guardado (la comparación
+   `text != savedText` vuelve a ser falsa y el aviso desaparece).
 2. Descarta los cambios con el diálogo (o acepta el aviso si hay cambios nuevos).
 
 ## La app consume mucha memoria en documentos grandes

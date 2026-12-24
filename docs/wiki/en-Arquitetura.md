@@ -1,6 +1,6 @@
 [[Português|Arquitetura]] · [[English|en-Arquitetura]] · [[Español|es-Arquitetura]]
 
-# Architecture and Internal Organization
+# Architecture and Internal Organisation
 
 ## Overview
 

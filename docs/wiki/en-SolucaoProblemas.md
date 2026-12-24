@@ -155,7 +155,8 @@ authorisation to the file. They are two distinct things.
 
 ### Solution
 
-1. Type back to the saved content or.
+1. Type back to the saved content (the `text != savedText` comparison becomes
+   false again and the warning disappears).
 2. Discard the changes via the dialog (or accept the warning if there are new
    changes).
 

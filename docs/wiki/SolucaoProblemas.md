@@ -137,7 +137,8 @@ O papel de parede do usuário gerou uma paleta de cores com baixo contraste em c
 
 ### Solução
 
-1. Digitar de volta ao conteúdo salvo ou.
+1. Digitar de volta ao conteúdo salvo (a comparação `text != savedText` volta a
+   dar falso e o aviso desaparece).
 2. Descartar alterações via diálogo (ou aceitar o aviso se houver mudanças novas).
 
 ## O app consome muita memória em documentos grandes
