@@ -5,6 +5,11 @@
   app/build.gradle.kts, porque é com ele que o selo "versão atual" compara.
 -->
 <resources>
+    <string-array name="changelog_0_3_0">
+        <item>Um anúncio em tela cheia ao abrir o app — não aparece na primeiríssima abertura, e pode ser fechado na hora a partir da segunda.</item>
+        <item>Um banner discreto no rodapé da maioria das telas.</item>
+        <item>Política de privacidade atualizada, revelando o parceiro de anúncios e como cancelar a personalização.</item>
+    </string-array>
     <string-array name="changelog_0_2_0">
         <item>Tela inicial com atalhos para novo documento, abrir arquivo e recentes.</item>
         <item>Tela de configurações para tema, idioma, tutorial, novidades e política de privacidade.</item>

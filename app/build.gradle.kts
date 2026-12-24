@@ -36,8 +36,8 @@ android {
         applicationId = "io.github.lucasmm96.opentxt"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
     }
 
     signingConfigs {
@@ -55,6 +55,14 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             isMinifyEnabled = false
+
+            // Google's published sample IDs for the App Open and Banner
+            // formats. They always serve test creatives, so debug builds never
+            // touch the real AdMob account, whether or not it has ad units
+            // configured yet.
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+            buildConfigField("String", "APP_OPEN_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/9257395921\"")
+            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/9214589741\"")
         }
         release {
             isMinifyEnabled = true
@@ -64,6 +72,13 @@ android {
                 "proguard-rules.pro",
             )
             signingConfig = signingConfigs.findByName("release")
+
+            // Real AdMob identifiers. Not secrets like the keystore — they only
+            // identify where ad requests are billed — so they live here rather
+            // than in a git-ignored properties file.
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-REPLACE_WITH_REAL_APP_ID~0000000000"
+            buildConfigField("String", "APP_OPEN_AD_UNIT_ID", "\"ca-app-pub-REPLACE_WITH_REAL_AD_UNIT_ID/0000000000\"")
+            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-REPLACE_WITH_REAL_AD_UNIT_ID/0000000000\"")
         }
     }
 
@@ -74,6 +89,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     packaging {
@@ -106,7 +122,9 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.datastore.preferences)
+    implementation(libs.play.services.ads)
 
     val composeBom = platform(libs.androidx.compose.bom)
     implementation(composeBom)

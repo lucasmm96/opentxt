@@ -5,6 +5,11 @@
   app/build.gradle.kts, porque es con él que compara la insignia "versión actual".
 -->
 <resources>
+    <string-array name="changelog_0_3_0">
+        <item>Un anuncio a pantalla completa al abrir la app — no aparece en la primerísima apertura, y se puede cerrar de inmediato a partir de la segunda.</item>
+        <item>Un banner discreto en la parte inferior de la mayoría de las pantallas.</item>
+        <item>Política de privacidad actualizada, con el socio publicitario revelado y cómo cancelar la personalización de anuncios.</item>
+    </string-array>
     <string-array name="changelog_0_2_0">
         <item>Pantalla inicial con accesos a documento nuevo, abrir archivo y recientes.</item>
         <item>Pantalla de ajustes para tema, idioma, tutorial, novedades y política de privacidad.</item>

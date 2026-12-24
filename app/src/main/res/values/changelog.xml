@@ -6,6 +6,11 @@
   compares against.
 -->
 <resources>
+    <string-array name="changelog_0_3_0">
+        <item>A full-screen ad when you open the app — skipped on your very first launch, and closable right away on every later one.</item>
+        <item>A small banner at the bottom of most screens.</item>
+        <item>Privacy policy updated to disclose the advertising partner and how to opt out of personalized ads.</item>
+    </string-array>
     <string-array name="changelog_0_2_0">
         <item>A start screen with shortcuts for a new document, opening a file, and recent files.</item>
         <item>A settings screen for theme, language, the tour, release notes and the privacy policy.</item>
