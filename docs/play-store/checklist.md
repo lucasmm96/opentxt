@@ -54,7 +54,7 @@ contra o código da 0.2.0.
 | 6 | **Site oficial** | Opcional. A Play aceita só o e-mail. |
 | 7 | **Decisão sobre a ambiguidade de Data safety** | Ver seção 8 de `data-safety.md`. Recomendação: responder "Não" e, se quiser segurança, abrir caso no suporte de políticas antes de preencher. |
 | 8 | **Faixa etária além de "18 ou mais"** | A recomendação é marcar apenas 18+. Ampliar exige decisão de produto. |
-| 9 | **IDs reais do AdMob** (App ID, bloco App Open, bloco Banner) | `app/build.gradle.kts` tem placeholders (`REPLACE_WITH_REAL_...`) no `buildType release`; precisam ser substituídos pelos IDs criados na conta AdMob do responsável antes de gerar o AAB de produção — ver `other-declarations.md`. |
+| 9 | **IDs reais do AdMob** (App ID, bloco App Open, bloco Banner) | Resolvido: já estão no `buildType release` de `app/build.gradle.kts`. |
 
 ---
 
@@ -81,9 +81,8 @@ política):
    `sources.md`, seção Anúncios).
 6. **Verificação de identidade do desenvolvedor** — se ainda não concluída,
    bloqueia a submissão para revisão.
-7. **Criar o app e os blocos de anúncio no AdMob** (App Open e Banner) e
-   substituir os IDs de teste (`app/build.gradle.kts`, bloco `release`) pelos
-   IDs reais antes de gerar o AAB de produção.
+7. **Criar o app e os blocos de anúncio no AdMob** (App Open e Banner) —
+   feito; os IDs reais estão no bloco `release` de `app/build.gradle.kts`.
 
 ---
 
@@ -131,7 +130,7 @@ política):
   `0.3.0` (`versionCode` 3), por causa da introdução de anúncios.
 - O AAB em disco foi gerado antes da mudança de versão e antes dos anúncios: o
   manifesto dele diz `versionCode` 1 / `versionName` 0.1.0. É preciso regerar o
-  AAB com os IDs reais do AdMob (item 9 da seção 3) e refazer as medições de
+  AAB (os IDs reais do AdMob já estão no build) e refazer as medições de
   `sources.md` — agora incluindo a confirmação de que o Google Mobile Ads SDK
   aparece no DEX e a permissão `AD_ID` no manifesto, o oposto do que a medição
   anterior registrava.

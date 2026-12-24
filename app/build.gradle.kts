@@ -76,9 +76,9 @@ android {
             // Real AdMob identifiers. Not secrets like the keystore — they only
             // identify where ad requests are billed — so they live here rather
             // than in a git-ignored properties file.
-            manifestPlaceholders["admobAppId"] = "ca-app-pub-REPLACE_WITH_REAL_APP_ID~0000000000"
-            buildConfigField("String", "APP_OPEN_AD_UNIT_ID", "\"ca-app-pub-REPLACE_WITH_REAL_AD_UNIT_ID/0000000000\"")
-            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-REPLACE_WITH_REAL_AD_UNIT_ID/0000000000\"")
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-9593288970646557~5970031335"
+            buildConfigField("String", "APP_OPEN_AD_UNIT_ID", "\"ca-app-pub-9593288970646557/8696099153\"")
+            buildConfigField("String", "BANNER_AD_UNIT_ID", "\"ca-app-pub-9593288970646557/8547236988\"")
         }
     }
 

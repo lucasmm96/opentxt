@@ -171,9 +171,9 @@ death. The banner is mounted once, in `ui/OpentxtApp.kt`, below the screen
 
 Ad unit and app IDs differ per `buildType` in `app/build.gradle.kts`: `debug`
 always uses Google's published test IDs, so a clone with no AdMob account
-still builds and shows test creatives; `release` has placeholders
-(`REPLACE_WITH_REAL_...`) that must be swapped for the real AdMob IDs before
-producing a production AAB — see `docs/play-store/checklist.md`.
+still builds and shows test creatives; `release` carries the real AdMob IDs.
+Test ads only with `debug`: tapping live ads in your own app can get the AdMob
+account suspended.
 
 The app now declares `INTERNET` and `ACCESS_NETWORK_STATE`, and
 `play-services-ads` merges the signature-level `AD_ID` permission
