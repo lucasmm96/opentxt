@@ -31,6 +31,7 @@ captures/
 
 # Signing material — keys and their passwords must never be committed
 *.jks
+keystore
 *.keystore
 keystore.*
 
