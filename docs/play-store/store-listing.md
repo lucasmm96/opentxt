@@ -193,10 +193,99 @@ Portugués, inglés y español, elegidos dentro de la aplicación — incluida l
 
 ## Novidades da versão (What's new)
 
-A Play exige este texto para cada versão enviada. A versão publicada é a 0.1.0,
-então o próximo envio (0.3.0) leva de uma vez as novidades da 0.2.0 e da 0.3.0.
+Onde: na tela de envio da versão, campo **Novidades desta versão**. É um campo
+**por idioma da ficha**, e a Play o limita a **500 caracteres**. A ficha está
+publicada nos três idiomas (verificado na listagem pública em 27/12/2026), então
+são três textos.
 
-**Para a 0.3.0:**
+A versão publicada é a **0.1.0** — conferido na listagem pública em 27/12/2026
+("Atualizado em 20 de dez. de 2026", versão 0.1.0). O envio da 0.3.0 leva,
+portanto, as novidades da **0.2.0 e da 0.3.0 juntas**. Os três blocos abaixo já
+são essa lista combinada: **é o que vai no envio da 0.3.0**, não os blocos
+separados por versão do fim desta seção.
+
+> **Decisão do responsável (27/12/2026): pular da 0.1.0 direto para a 0.3.0**,
+> sem publicar a 0.2.0 no intervalo. É o que os blocos combinados pressupõem, e
+> o que torna a seção de blocos por versão apenas referência histórica. Não é
+> preciso mexer no `versionCode`: o 3 já é maior que o 1 que está no ar.
+
+**Português (Brasil)** — 488 caracteres
+
+```
+- Anúncio em tela cheia ao abrir o app, fechável na hora; não aparece na primeira abertura.
+- Banner discreto no rodapé da maioria das telas.
+- Política de privacidade atualizada: parceiro de anúncios e como cancelar a personalização.
+- Tela inicial nova, com atalhos para novo documento, abrir arquivo e recentes.
+- Configurações para tema, idioma, tutorial, novidades e privacidade — o idioma independe do aparelho.
+- Barra do editor mais enxuta, com mais espaço para o nome do arquivo.
+```
+
+**English (en-US)** — 481 caracteres
+
+```
+- Full-screen ad on opening the app, closable right away; skipped on your first launch.
+- A discreet banner at the bottom of most screens.
+- Privacy policy updated: the ad partner and how to opt out of personalized ads.
+- A new start screen with shortcuts for a new document, opening a file and recent files.
+- Settings for theme, language, the tour, release notes and privacy — the language is independent of the device.
+- A leaner editor bar, leaving more room for the file name.
+```
+
+**Español (es-ES)** — 495 caracteres
+
+```
+- Anuncio a pantalla completa al abrir la app, cerrable enseguida; no aparece la primera vez.
+- Un banner discreto al pie de casi todas las pantallas.
+- Política de privacidad actualizada: socio publicitario y cómo cancelar la personalización.
+- Pantalla inicial con atajos a documento nuevo, abrir archivo y recientes.
+- Ajustes para tema, idioma, tutorial, novedades y privacidad; el idioma no depende del dispositivo.
+- Barra del editor más ligera, con más espacio para el nombre del archivo.
+```
+
+### Pronto para colar (formato por idioma da Console)
+
+A Console pede um campo por idioma. Este bloco é o mesmo texto acima, já no
+formato de colagem:
+
+```
+<pt-BR>
+- Anúncio em tela cheia ao abrir o app, fechável na hora; não aparece na primeira abertura.
+- Banner discreto no rodapé da maioria das telas.
+- Política de privacidade atualizada: parceiro de anúncios e como cancelar a personalização.
+- Tela inicial nova, com atalhos para novo documento, abrir arquivo e recentes.
+- Configurações para tema, idioma, tutorial, novidades e privacidade — o idioma independe do aparelho.
+- Barra do editor mais enxuta, com mais espaço para o nome do arquivo.
+</pt-BR>
+<en-US>
+- Full-screen ad on opening the app, closable right away; skipped on your first launch.
+- A discreet banner at the bottom of most screens.
+- Privacy policy updated: the ad partner and how to opt out of personalized ads.
+- A new start screen with shortcuts for a new document, opening a file and recent files.
+- Settings for theme, language, the tour, release notes and privacy — the language is independent of the device.
+- A leaner editor bar, leaving more room for the file name.
+</en-US>
+<es-ES>
+- Anuncio a pantalla completa al abrir la app, cerrable enseguida; no aparece la primera vez.
+- Un banner discreto al pie de casi todas las pantallas.
+- Política de privacidad actualizada: socio publicitario y cómo cancelar la personalización.
+- Pantalla inicial con atajos a documento nuevo, abrir archivo y recientes.
+- Ajustes para tema, idioma, tutorial, novedades y privacidad; el idioma no depende del dispositivo.
+- Barra del editor más ligera, con más espacio para el nombre del archivo.
+</es-ES>
+```
+
+As tags delimitadoras não entram no campo de cada idioma; só o conteúdo conta
+para o limite de 500 caracteres.
+
+### Blocos por versão (referência histórica)
+
+Os recortes abaixo valeriam se a 0.2.0 fosse publicada antes, ou se a 0.3.0
+fosse enviada sozinha. Com a decisão de pular da 0.1.0 para a 0.3.0, **não são
+usados**: o envio usa os blocos combinados acima. Ficam registrados porque o
+histórico embutido no app lista as versões separadas e porque servem de modelo
+caso um envio futuro precise de recorte por versão.
+
+**Só a 0.3.0** — 236 caracteres
 
 ```
 - Anúncio em tela cheia ao abrir o app, fechável na hora e pulado na primeira abertura.
@@ -204,7 +293,7 @@ então o próximo envio (0.3.0) leva de uma vez as novidades da 0.2.0 e da 0.3.0
 - Política de privacidade atualizada, com o parceiro de anúncios e como cancelar a personalização.
 ```
 
-**Para a 0.2.0** (caso a 0.3.0 vá em um envio separado):
+**Só a 0.2.0** — 453 caracteres
 
 ```
 - Tela inicial com atalhos para novo documento, abrir arquivo e recentes.
@@ -216,17 +305,39 @@ então o próximo envio (0.3.0) leva de uma vez as novidades da 0.2.0 e da 0.3.0
 - Botão de voltar na gaveta de arquivos recentes.
 ```
 
-Os textos acima espelham o histórico embutido no aplicativo
-(`values/changelog.xml`, `values-pt/changelog.xml`, `values-es/changelog.xml`).
-As duas listas precisam descrever a mesma versão — nenhuma deve anunciar algo
-que a outra não tenha.
+### Regras que valem para qualquer envio
 
-A condensação foi necessária na 0.2.0: a Play limita este campo a 500
-caracteres, e a lista embutida em português tinha 528. A da 0.3.0 tem 288, então
-cabe inteira. Se o envio juntar as duas versões, os dois blocos acima vão
-concatenados, ainda dentro do limite.
+- Os textos espelham o histórico embutido no aplicativo
+  (`values/changelog.xml`, `values-pt/changelog.xml`, `values-es/changelog.xml`).
+  As duas listas precisam descrever a mesma versão — nenhuma deve anunciar algo
+  que a outra não tenha. O histórico embutido mostra as versões **separadas**
+  (0.3.0, 0.2.0, 0.1.0), o que é coerente: ele é um histórico, enquanto o campo
+  da Play é o que mudou desde a versão que o usuário tem instalada.
+- A lista embutida em português na 0.2.0 tinha 528 caracteres, acima do limite
+  da Play; por isso o campo da Play usa uma versão condensada dela.
+- O campo é texto simples: a Play não renderiza Markdown. As linhas começam com
+  `- ` por legibilidade, não viram lista com marcador.
+- Para a primeira publicação (0.1.0), o texto usado foi `Primeira versão.`
 
-Para a primeira publicação (0.1.0), o texto sugerido era `Primeira versão.`
+### A ficha publicada ainda diz que o app não tem anúncios
+
+Pendência que **precisa entrar no mesmo envio da 0.3.0**, senão a ficha
+contradiz o aplicativo: a listagem no ar (0.1.0) afirma "sem anúncios" nos três
+idiomas.
+
+| Onde | Texto no ar hoje | Texto já corrigido neste documento |
+|---|---|---|
+| Descrição curta pt-BR | "…sem conta e **sem anúncios**" | "…sem conta e sem rastreamento" |
+| Descrição curta en | "No account, **no ads**" | "No account, no tracking" |
+| Descrição curta es | "…guarda archivos **sin anuncios**" | "…guarda archivos sin rastreo" |
+| Descrição completa pt-BR | "não há login e **não há anúncios**" e "**não possui acesso à internet**" | "Exibe anúncios veiculados pelo Google AdMob — a única finalidade para a qual usa a rede" |
+| Descrição completa pt-BR | "**Não há anúncios**, análise de uso, telemetria…" | "Há anúncios, veiculados pelo Google AdMob. Fora isso…" |
+| Descrição completa en/es | mesmas afirmações ("no ads", "no internet access") | mesmas correções, nos textos de cada idioma |
+
+As descrições corrigidas estão na seção **Descrição curta** e **Descrição
+completa** acima, prontas para colar. Como a declaração de anúncios no Play
+Console também precisa passar a "contém anúncios" (ver `other-declarations.md`),
+as duas mudanças devem ir no mesmo envio.
 
 ## Afirmações de privacidade — o que foi deliberadamente evitado
 

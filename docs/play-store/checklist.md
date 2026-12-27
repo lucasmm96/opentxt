@@ -26,6 +26,15 @@ contra o código da 0.2.0.
 > `docs/assets/screenshots/`) usam o mesmo recorte, então uma captura serve às
 > duas.
 
+> **Os textos da ficha no ar também são pendência, e são os mais urgentes.** A
+> listagem pública está na 0.1.0 (conferida em 27/12/2026) e afirma, nos três
+> idiomas, que o aplicativo não tem anúncios e não acessa a internet — descrição
+> curta ("sem anúncios", "no ads", "sin anuncios") e descrição completa
+> ("não há anúncios", "não possui acesso à internet"). A partir da 0.3.0 isso
+> deixa de ser verdade. As versões corrigidas estão em `store-listing.md`, e a
+> atualização precisa entrar **no mesmo envio** da 0.3.0, junto com a declaração
+> de anúncios no Play Console.
+
 ---
 
 ## 2. Conteúdos preparados nesta tarefa
@@ -127,7 +136,10 @@ política):
   de publicar, vale rodar o fluxo abrir → editar → salvar → reabrir, incluindo um
   arquivo UTF-16 e um arquivo Latin-1.
 - `versionName` `0.2.0` (item 5 da seção 3) — superado: o código já está em
-  `0.3.0` (`versionCode` 3), por causa da introdução de anúncios.
+  `0.3.0` (`versionCode` 3), por causa da introdução de anúncios. Decisão do
+  responsável em 27/12/2026: **publicar a 0.3.0 direto, pulando da 0.1.0**, sem
+  enviar a 0.2.0. As notas da versão combinam as duas (`store-listing.md`), e o
+  `versionCode` 3 já é maior que o 1 que está no ar.
 - O AAB em disco foi regerado em 24/12/2026 para a 0.3.0 (`versionCode` 3), com
   os IDs reais do AdMob. As medições de `sources.md` foram refeitas nesse
   artefato: o Google Mobile Ads SDK aparece no DEX e a permissão `AD_ID` no

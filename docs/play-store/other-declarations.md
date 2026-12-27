@@ -23,9 +23,38 @@ exibir o selo "Contém anúncios", e o formulário "Público-alvo e conteúdo" e
 marcar que o app usa o ID de publicidade — ver `data-safety.md` para o detalhe
 de quais dados o AdMob processa e `sources.md` para a medição refeita no AAB.
 
-**Pendência de antes do upload:** o AAB de release precisa ser regerado e
-remedido (contagem de bibliotecas, presença do SDK de anúncios no DEX), já que
-os números registrados em `sources.md` são de antes desta mudança.
+**Resolvido em 24/12/2026:** o AAB de release foi regerado e remedido — é o
+artefato da 0.3.0 (`versionCode` 3) com o SDK de anúncios no DEX, registrado em
+`sources.md`. Se o código mudar de novo, regerar e refazer a medição.
+
+---
+
+## ID de publicidade (Android 13+)
+
+Onde: a mesma tela de declaração, no bloco sobre o ID de publicidade. Ela é
+**obrigatória** para qualquer artefato com `targetSdk` ≥ 33 — o app está em 36.
+
+| Campo | Valor |
+|---|---|
+| Seu app usa um ID de publicidade? | **Sim** |
+| Por que o app precisa de um ID de publicidade? | Apenas **Publicidade ou marketing** |
+| Desativar os erros de lançamento | **Desmarcado** |
+
+**Justificativa:** o `play-services-ads` lê o ID de publicidade para selecionar e
+medir anúncios, e a biblioteca mescla `com.google.android.gms.permission.AD_ID`
+ao manifesto. Verificado no manifesto mesclado do AAB da 0.3.0
+(`versionCode` 3, `targetSdk` 36). Responder "Não" seria declaração incorreta.
+
+Das finalidades oferecidas, só **Publicidade ou marketing** se aplica: o app não
+tem análise de uso, telemetria ou relatório de falhas próprios, não envia
+mensagens, não autentica ninguém e não personaliza conteúdo. A medição de
+desempenho de anúncio já está dentro da opção de publicidade, e a opção
+**Personalização** é sobre personalizar o app, não sobre anúncio personalizado.
+
+A caixa **"Desativar os erros de lançamento"** fica desmarcada. Ela serve a quem
+declara que não precisa do ID e quer silenciar o erro mesmo assim — o texto dela
+fala em "não incluir a permissão". Como a permissão está no manifesto, não há
+erro a desativar, e marcá-la contradiria a resposta "Sim".
 
 ---
 
