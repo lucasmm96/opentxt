@@ -85,9 +85,9 @@ fun OpentxtApp(
 
     val currentScreen = stack.last()
 
-    // One funnel for every screen but the two that should stay free of ads:
-    // the first-run tour and the privacy policy itself are trust-building
-    // moments, not places to monetize.
+    // The banner is mounted once, here, rather than inside each screen: every
+    // screen gets the same one, and moving between screens does not tear it
+    // down and request a fresh ad.
     Column(modifier = Modifier.fillMaxSize()) {
         Box(modifier = Modifier.weight(1f)) {
             when (currentScreen) {
@@ -129,8 +129,6 @@ fun OpentxtApp(
             }
         }
 
-        if (currentScreen != Screen.Tutorial && currentScreen != Screen.Privacy) {
-            BannerAdView()
-        }
+        BannerAdView()
     }
 }
