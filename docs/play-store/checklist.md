@@ -14,7 +14,7 @@ contra o código da 0.2.0.
 | Capturas de tela (4) | `store/screenshots/phone-light-01.jpg`, `phone-light-02.jpg`, `phone-dark-01.jpg`, `phone-dark-02.jpg` | JPEG 1080 × 2082 — dentro do intervalo aceito (320–3840 px, lado maior ≤ 2,3× o menor), mas com **conteúdo desatualizado** (ver a nota abaixo) |
 | README dos assets | `store/README.md` | Explica o corte das capturas e o porquê das dimensões |
 | Política de privacidade | `docs/privacy/index.html` | Publicada em `https://lucasmm96.github.io/opentxt/privacy/`, HTTP 200, data de vigência registrada |
-| AAB de release | `app/build/outputs/bundle/release/app-release.aab` | Regerado em 24/12/2026: `versionCode` 3 / `versionName` 0.3.0, com os IDs reais do AdMob no bloco `release` |
+| AAB de release | `app/build/outputs/bundle/release/app-release.aab` | Regerado em 24/12/2026: `versionCode` 3 / `versionName` 0.3.0, com os IDs reais do AdMob no bloco `release`. **Desatualizado**: precisa ser regerado para a 0.3.1 (`versionCode` 4) — ver a nota abaixo |
 
 > **As capturas são pendência.** Elas existem e estão versionadas, mas foram
 > tiradas na 0.1.0: mostram a barra do editor anterior, com desfazer, refazer,
@@ -32,8 +32,16 @@ contra o código da 0.2.0.
 > curta ("sem anúncios", "no ads", "sin anuncios") e descrição completa
 > ("não há anúncios", "não possui acesso à internet"). A partir da 0.3.0 isso
 > deixa de ser verdade. As versões corrigidas estão em `store-listing.md`, e a
-> atualização precisa entrar **no mesmo envio** da 0.3.0, junto com a declaração
-> de anúncios no Play Console.
+> atualização precisa entrar **no mesmo envio** do aplicativo, junto com a
+> declaração de anúncios no Play Console.
+
+> **O envio passa a ser o da 0.3.1.** Em 28/12/2026 o `versionName` foi para
+> 0.3.1 e o `versionCode` para 4, por causa do travamento de inicialização do
+> build de release da 0.3.0 (R8 removia construtores que o `androidx.work` e o
+> `androidx.room` instanciam por reflexão — ver `app/proguard-rules.pro`). Como a
+> listagem no ar é a 0.1.0, o campo **Novidades desta versão** descreve 0.2.0,
+> 0.3.0 e 0.3.1 juntas; os blocos já atualizados estão em `store-listing.md`.
+> O AAB desta linha precisa ser regerado antes do envio.
 
 ---
 
