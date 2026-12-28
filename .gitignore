@@ -43,3 +43,6 @@ keystore.*
 Thumbs.db
 .gitignore
 .vscode
+
+# Scratch files
+.temp
