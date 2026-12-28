@@ -162,12 +162,22 @@ there was no `Application` subclass before this. `AppOpenAdManager` listens to
 `ProcessLifecycleOwner.onStart` fires once per background-to-foreground
 transition and *not* on Activity recreation (rotation, theme or language
 change) — hooking it to the Activity would reshow the ad on every
-configuration change. Whether the App Open ad is skipped is tracked by
-`AdsRepository` (`has_opened_before` in the shared DataStore, same pattern as
-`OnboardingRepository`), not by any in-memory flag, so it survives process
-death. The banner is mounted once, in `ui/OpentxtApp.kt`, below the screen
-`when` — not inside individual screens — and is hidden only for
-`Screen.Tutorial` and `Screen.Privacy`.
+configuration change.
+
+The App Open ad is shown on **every** foreground transition, the first launch
+after installing included — there is no "already opened" flag in the DataStore,
+and no repository behind it. Two things make that work, and both are easy to
+break. The show and the load are racing: `loadAd()` runs from
+`Application.onCreate`, but the ad takes a second or two to arrive while
+`onStart` fires a few hundred milliseconds into a cold start. So
+`showAdIfAvailable()` has to be attempted a second time from `onAdLoaded`, or a
+cold start never shows anything. `isWaitingForAd` is what keeps that second
+attempt from showing the ad twice, or from showing the ad that `loadAd()`
+re-requests after a dismissal.
+
+The banner is mounted once, in `ui/OpentxtApp.kt`, below the screen `when` —
+not inside individual screens — and appears on every screen, with no
+exceptions.
 
 Ad unit and app IDs differ per `buildType` in `app/build.gradle.kts`: `debug`
 always uses Google's published test IDs, so a clone with no AdMob account

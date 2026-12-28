@@ -20,7 +20,7 @@ Play Store: [OpenTxt](https://play.google.com/store/apps/details?id=io.github.lu
 | Linguagem | Kotlin |
 | UI | Jetpack Compose + Material 3 |
 | Arquitetura | MVVM — `ViewModel` + `StateFlow`, sem framework de DI |
-| Persistência | DataStore Preferences (tema, recentes, tour, primeira abertura) + `SharedPreferences` (idioma) |
+| Persistência | DataStore Preferences (tema, recentes, tour) + `SharedPreferences` (idioma) |
 | minSdk / targetSdk / compileSdk | 26 / 36 / 37.2 |
 | AGP / Gradle / Kotlin | 9.5.3 / 9.9.3 / 2.3.21 |
 
@@ -44,7 +44,7 @@ Play Store: [OpenTxt](https://play.google.com/store/apps/details?id=io.github.lu
 - Tela inicial, com Novo documento, Abrir arquivo e a lista de recentes
 - Configurações — tema, idioma, o tour, as novidades, a política de privacidade e a versão instalada
 - Tour de primeiro uso, de sete páginas, revisitável a qualquer momento em "Como usar"
-- Novidades embutidas, com o histórico de 0.3.0, 0.2.0 e 0.1.0 e o selo da versão instalada
+- Novidades embutidas, com o histórico de 0.3.1, 0.3.0, 0.2.0 e 0.1.0 e o selo da versão instalada
 - Política de privacidade embutida, lida dos próprios recursos — sem rede
 
 **Idioma**
@@ -53,8 +53,8 @@ Play Store: [OpenTxt](https://play.google.com/store/apps/details?id=io.github.lu
 
 **Anúncios**
 - Veiculados pelo Google AdMob — ver a política de privacidade para o que isso implica
-- Um anúncio em tela cheia ao abrir o app, pulado na primeiríssima abertura e fechável na hora a partir da segunda
-- Um banner discreto no rodapé, ausente apenas no tour de primeiro uso e na tela de privacidade
+- Um anúncio em tela cheia ao abrir o app, em toda abertura — inclusive a primeira —, fechável na hora
+- Um banner discreto no rodapé, presente em todas as telas, sem exceção
 
 ### Layout do projeto
 
@@ -293,7 +293,7 @@ Play Store: [OpenTxt](https://play.google.com/store/apps/details?id=io.github.lu
 | Language | Kotlin |
 | UI | Jetpack Compose + Material 3 |
 | Architecture | MVVM — `ViewModel` + `StateFlow`, no DI framework |
-| Persistence | DataStore Preferences (theme, recents, tour, first launch) + `SharedPreferences` (language) |
+| Persistence | DataStore Preferences (theme, recents, tour) + `SharedPreferences` (language) |
 | minSdk / targetSdk / compileSdk | 26 / 36 / 37.2 |
 | AGP / Gradle / Kotlin | 9.5.3 / 9.9.3 / 2.3.21 |
 
@@ -317,7 +317,7 @@ Play Store: [OpenTxt](https://play.google.com/store/apps/details?id=io.github.lu
 - Start screen, with New document, Open file and the list of recents
 - Settings — theme, language, the tour, what's new, the privacy policy and the installed version
 - First-run tour, seven pages, revisitable at any time under "How to use"
-- Built-in release notes, with the history of 0.3.0, 0.2.0 and 0.1.0 and the badge of the installed version
+- Built-in release notes, with the history of 0.3.1, 0.3.0, 0.2.0 and 0.1.0 and the badge of the installed version
 - Built-in privacy policy, read from the app's own resources — no network
 
 **Language**
@@ -326,8 +326,8 @@ Play Store: [OpenTxt](https://play.google.com/store/apps/details?id=io.github.lu
 
 **Ads**
 - Served by Google AdMob — see the privacy policy for what that involves
-- A full-screen ad when the app opens, skipped on the very first launch and closable right away from the second one on
-- A small banner at the bottom, absent only from the first-run tour and the privacy screen
+- A full-screen ad when the app opens, on every launch — the first one included — and closable right away
+- A small banner at the bottom, present on every screen, with no exceptions
 
 ### Project layout
 
@@ -564,7 +564,7 @@ Play Store: [OpenTxt](https://play.google.com/store/apps/details?id=io.github.lu
 | Lenguaje | Kotlin |
 | UI | Jetpack Compose + Material 3 |
 | Arquitectura | MVVM — `ViewModel` + `StateFlow`, sin framework de DI |
-| Persistencia | DataStore Preferences (tema, recientes, tutorial, primera apertura) + `SharedPreferences` (idioma) |
+| Persistencia | DataStore Preferences (tema, recientes, tutorial) + `SharedPreferences` (idioma) |
 | minSdk / targetSdk / compileSdk | 26 / 36 / 37.2 |
 | AGP / Gradle / Kotlin | 9.5.3 / 9.9.3 / 2.3.21 |
 
@@ -588,7 +588,7 @@ Play Store: [OpenTxt](https://play.google.com/store/apps/details?id=io.github.lu
 - Pantalla inicial, con Nuevo documento, Abrir archivo y la lista de recientes
 - Ajustes — tema, idioma, el tutorial, las novedades, la política de privacidad y la versión instalada
 - Tutorial de primer uso, de siete páginas, que se puede volver a ver en cualquier momento en «Cómo usar»
-- Novedades integradas, con el historial de 0.3.0, 0.2.0 y 0.1.0 y el sello de la versión instalada
+- Novedades integradas, con el historial de 0.3.1, 0.3.0, 0.2.0 y 0.1.0 y el sello de la versión instalada
 - Política de privacidad integrada, leída de los propios recursos — sin red
 
 **Idioma**
@@ -597,8 +597,8 @@ Play Store: [OpenTxt](https://play.google.com/store/apps/details?id=io.github.lu
 
 **Anuncios**
 - Servidos por Google AdMob — véase la política de privacidad para lo que eso implica
-- Un anuncio a pantalla completa al abrir la app, que se omite en la primerísima apertura y se puede cerrar de inmediato a partir de la segunda
-- Un banner discreto en la parte inferior, ausente solo en el tutorial de primer uso y en la pantalla de privacidad
+- Un anuncio a pantalla completa al abrir la app, en todas las aperturas — incluida la primera — y se puede cerrar de inmediato
+- Un banner discreto en la parte inferior, presente en todas las pantallas, sin excepción
 
 ### Estructura del proyecto
 
