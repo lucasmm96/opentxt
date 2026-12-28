@@ -5,6 +5,12 @@
   app/build.gradle.kts, porque é com ele que o selo "versão atual" compara.
 -->
 <resources>
+    <string-array name="changelog_0_3_1">
+        <item>Corrigido o travamento que impedia o app de abrir: ele fechava assim que era iniciado.</item>
+        <item>O anúncio de abertura agora aparece em toda abertura, inclusive na primeira depois de instalar.</item>
+        <item>O banner do rodapé agora aparece em todas as telas, sem exceção.</item>
+        <item>Política de privacidade atualizada: o app não registra mais se já foi aberto alguma vez.</item>
+    </string-array>
     <string-array name="changelog_0_3_0">
         <item>Um anúncio em tela cheia ao abrir o app — não aparece na primeiríssima abertura, e pode ser fechado na hora a partir da segunda.</item>
         <item>Um banner discreto no rodapé da maioria das telas.</item>

@@ -5,6 +5,12 @@
   app/build.gradle.kts, porque es con él que compara la insignia "versión actual".
 -->
 <resources>
+    <string-array name="changelog_0_3_1">
+        <item>Corregido el cierre inesperado que impedía abrir la app: se cerraba nada más iniciar.</item>
+        <item>El anuncio de apertura ahora aparece en todas las aperturas, incluida la primera tras instalar.</item>
+        <item>El banner inferior ahora aparece en todas las pantallas, sin excepción.</item>
+        <item>Política de privacidad actualizada: la app ya no registra si se ha abierto alguna vez.</item>
+    </string-array>
     <string-array name="changelog_0_3_0">
         <item>Un anuncio a pantalla completa al abrir la app — no aparece en la primerísima apertura, y se puede cerrar de inmediato a partir de la segunda.</item>
         <item>Un banner discreto en la parte inferior de la mayoría de las pantallas.</item>

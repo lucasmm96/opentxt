@@ -6,6 +6,12 @@
   compares against.
 -->
 <resources>
+    <string-array name="changelog_0_3_1">
+        <item>Fixed the crash that prevented the app from starting: it closed as soon as it was opened.</item>
+        <item>The opening ad now appears on every launch, including the first one after installing.</item>
+        <item>The bottom banner now appears on every screen, with no exceptions.</item>
+        <item>Privacy policy updated: the app no longer records whether it has been opened before.</item>
+    </string-array>
     <string-array name="changelog_0_3_0">
         <item>A full-screen ad when you open the app — skipped on your very first launch, and closable right away on every later one.</item>
         <item>A small banner at the bottom of most screens.</item>
